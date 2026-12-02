@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>اختبارات الجهاز العصبي الودي — الجلسة العملية الرابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000; --panel:#06060a; --line:rgba(148,163,184,.14);
+    --txt:#E8EAF3; --mut:#A6ACC0; --dim:#7C8398;
+    --v:#8B5CF6; --vs:#C4B5FD; --c:#22D3EE; --e:#34D399; --a:#FBBF24; --r:#FB7185;
+    --a1:#8B5CF6; --ag:rgba(139,92,246,.55);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);min-height:100vh;
+    font-family:'IBM Plex Sans Arabic','Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 88% -6%, rgba(139,92,246,.20), transparent 66%),
+      radial-gradient(820px 480px at 4% -2%, rgba(34,211,238,.10), transparent 62%),
+      radial-gradient(760px 560px at 50% 112%, rgba(52,211,153,.07), transparent 68%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.30;
+    background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(1100px 700px at 50% 0%,#000 20%,transparent 78%);
+    mask-image:radial-gradient(1100px 700px at 50% 0%,#000 20%,transparent 78%);
+  }
+  ::selection{background:rgba(139,92,246,.45);color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#050507}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#5B21B6,#22D3EE);border-radius:99px;border:2px solid #050507}
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:26px 18px 70px}
+  p{margin:0 0 10px;text-align:right;orphans:3;widows:3}
+  bdi{unicode-bidi:isolate}
+  .en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600;letter-spacing:0}
+  .mono{font-variant-numeric:tabular-nums}
+  a{color:var(--vs);text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+  /* ===== الترويسة ===== */
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;
+    background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.42);color:#C4B5FD;
+    font-size:12px;font-weight:700;box-shadow:0 0 20px -8px rgba(139,92,246,.9);
+  }
+  .badge.ghost{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.32);color:#A5F3FC;direction:ltr;letter-spacing:.12em;font-size:10.5px}
+  .eyebrow{direction:ltr;text-align:right;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#8E96AE;margin:0 0 4px;text-transform:uppercase}
+  h1{
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(27px,5vw,40px);
+    line-height:1.3;margin:4px 0 8px;color:#fff;letter-spacing:-.01em;
+    text-shadow:0 0 28px rgba(139,92,246,.42),0 0 70px rgba(139,92,246,.18);
+  }
+  h1 .grad{background:linear-gradient(110deg,#fff 8%,#C4B5FD 52%,#67E8F9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .sub{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 16px;max-width:680px}
+  .quickstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0 22px}
+  .qs{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);text-align:center}
+  .qs b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:21px;color:#fff;line-height:1.4;font-variant-numeric:tabular-nums}
+  .qs span{font-size:11px;color:var(--dim)}
+
+  /* ===== البطاقات ===== */
+  .card{
+    position:relative;padding:18px 20px;border-radius:15px;margin:14px 0;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    box-shadow:0 22px 45px -34px #000;
+  }
+  .card--accent{box-shadow:inset -4px 0 0 var(--a1),0 0 38px -20px var(--ag),0 22px 45px -34px #000}
+  .violet{--a1:#8B5CF6;--ag:rgba(139,92,246,.6)}
+  .cyan{--a1:#22D3EE;--ag:rgba(34,211,238,.55)}
+  .emerald{--a1:#34D399;--ag:rgba(52,211,153,.5)}
+  .amber{--a1:#FBBF24;--ag:rgba(251,191,36,.5)}
+  .rose{--a1:#FB7185;--ag:rgba(251,113,133,.55)}
+  .card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+  .card-title{font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;color:#fff;line-height:1.45;margin:0}
+  .spacer{flex:1}
+  .tag{
+    display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;
+    font-size:10px;font-weight:700;letter-spacing:.03em;line-height:1.8;
+    color:var(--a1);border:1px solid var(--a1);background:rgba(255,255,255,.03);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);color:#B9BED1;
+    font-size:11.5px;font-weight:600;
+  }
+  .ico{width:20px;height:20px;flex:0 0 20px}
+  .ico-sm{width:15px;height:15px;flex:0 0 15px}
+
+  /* ===== الأزرار ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:12px 18px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:800;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{cursor:not-allowed}
+  .btn-primary{
+    color:#07040d;background:linear-gradient(100deg,#A78BFA,#67E8F9);
+    box-shadow:0 0 32px -12px rgba(139,92,246,.95);
+  }
+  .btn-primary:hover:not(:disabled){box-shadow:0 0 44px -10px rgba(139,92,246,1);transform:translateY(-1px)}
+  .btn-ghost{color:#A5F3FC;background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.35)}
+  .btn-ghost:hover{border-color:var(--c);box-shadow:0 0 28px -14px rgba(34,211,238,1)}
+  .btn-soft{color:#DDD6FE;background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.4)}
+  .btn-soft:hover{border-color:var(--v);box-shadow:0 0 28px -14px rgba(139,92,246,1)}
+  .btn-line{color:#E4E7F1;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.14)}
+  .btn-line:hover{border-color:rgba(255,255,255,.3)}
+  .btn-sm{width:auto;padding:7px 14px;font-size:12.5px;border-radius:10px}
+  .icon-btn{
+    width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);color:#B9BED1;transition:.2s;
+  }
+  .icon-btn:hover{color:#fff;border-color:rgba(139,92,246,.5);box-shadow:0 0 22px -12px rgba(139,92,246,1)}
+
+  /* ===== الشاشة الرئيسية ===== */
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:stretch}
+  .home-grid>.card{margin:0;display:flex;flex-direction:column}
+  .home-grid .btn{margin-top:auto}
+  .type-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.3);color:#DDD6FE}
+  .pill.c{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3);color:#A5F3FC}
+  .pill.e{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3);color:#A7F3D0}
+  .pill.a{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3);color:#FDE68A}
+  .scope-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--dim);font-weight:700;margin-bottom:7px}
+  .scopes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .scope{
+    padding:4px 10px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#A9B0C4;transition:.2s;
+  }
+  .scope:hover{border-color:rgba(139,92,246,.5);color:#DDD6FE}
+  .scope[aria-pressed="true"]{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.6);color:#EDE9FE;box-shadow:0 0 20px -12px rgba(139,92,246,1)}
+  .hint{font-size:11px;color:var(--dim);margin:10px 0 0;line-height:1.7}
+  .mini{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.75;margin-top:10px}
+  .mini .ico-sm{margin-top:4px;flex:0 0 15px}
+  .mini.note{border:1.5px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.06);color:#FDE9B8}
+  .mini.note .ico-sm{color:var(--a)}
+  .mini.ok{border:1.5px dashed rgba(52,211,153,.4);background:rgba(52,211,153,.06);color:#BBF7D0}
+  .mini.ok .ico-sm{color:var(--e)}
+
+  /* ===== شاشة الاختبار ===== */
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .pbar{flex:1;height:8px;border-radius:99px;background:#0B0B12;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+  .pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22D3EE,#8B5CF6 55%,#FBBF24);box-shadow:0 0 14px rgba(139,92,246,.8);transition:width .35s ease}
+  .qcount{font-size:12.5px;font-weight:700;color:#C4B5FD;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .q-card{padding:20px 20px 22px;box-shadow:0 0 60px -40px rgba(139,92,246,1),0 22px 45px -34px #000}
+  .q-kicker{font-size:11px;font-weight:700;color:#7E869C;margin:0 0 4px}
+  .q-text{font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(17px,2.4vw,21px);line-height:1.6;color:#fff;margin:0 0 16px}
+  .options{display:grid;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 13px;
+    border-radius:11px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.09);
+    color:#E4E7F1;font-family:inherit;font-size:14px;font-weight:600;line-height:1.7;cursor:pointer;transition:.18s;
+  }
+  .opt:hover:not(:disabled){border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.07);box-shadow:0 0 26px -16px rgba(139,92,246,1)}
+  .opt:disabled{cursor:default}
+  .opt .k{
+    flex:0 0 27px;height:27px;border-radius:8px;display:grid;place-items:center;
+    font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#B9BFD4;
+  }
+  .opt .mark{margin-inline-start:auto;font-size:14px;font-weight:800;opacity:0;transition:.2s}
+  .opt.correct{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.10);color:#D1FAE5;box-shadow:0 0 30px -16px rgba(52,211,153,1)}
+  .opt.correct .k{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.55);color:#6EE7B7}
+  .opt.correct .mark{opacity:1;color:#6EE7B7}
+  .opt.wrong{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.09);color:#FFE4E6}
+  .opt.wrong .k{background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.55);color:#FDA4AF}
+  .opt.wrong .mark{opacity:1;color:#FDA4AF}
+  .opt.dim{opacity:.45}
+  .q-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .q-actions .btn{width:auto;padding:9px 18px;font-size:13px}
+
+  /* ===== التغذية الراجعة ===== */
+  .fb{margin-top:14px;border-radius:12px;padding:13px 15px;border:1px solid;font-size:13.5px;line-height:1.8;animation:pop .28s ease}
+  .fb.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.07);color:#D1FAE5}
+  .fb.no{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.06);color:#FECDD3}
+  .fb .head{display:flex;align-items:center;gap:7px;font-weight:800;margin-bottom:4px}
+  .fb .exp{color:#C9CFDF}
+  .fb .corr{color:#A7F3D0;font-weight:700}
+  .fb .actions{margin-top:10px}
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(4px)}50%{transform:translateX(-4px)}75%{transform:translateX(3px)}}
+
+  /* ===== النتائج ===== */
+  .result-card{text-align:center;padding:26px 22px}
+  .ring{position:relative;width:186px;height:186px;margin:2px auto 10px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .bgc{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9}
+  .ring .fg{fill:none;stroke:#8B5CF6;stroke-width:9;stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:339.292;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+  .ring.high .fg{stroke:#34D399;filter:drop-shadow(0 0 8px rgba(52,211,153,.9))}
+  .ring.mid .fg{stroke:#FBBF24;filter:drop-shadow(0 0 8px rgba(251,191,36,.8))}
+  .ring.low .fg{stroke:#FB7185;filter:drop-shadow(0 0 8px rgba(251,113,133,.8))}
+  .ring .txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .ring b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:40px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(139,92,246,.6)}
+  .ring span{font-size:11px;color:var(--dim)}
+  .r-title{font-family:'Cairo',sans-serif;font-size:22px;font-weight:800;margin:4px 0 4px;color:#fff}
+  .r-msg{color:var(--mut);font-size:13.5px;margin:0 auto 16px;max-width:520px}
+  .r-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin:16px 0 4px}
+  .r-stat{padding:10px 8px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid var(--line);text-align:center}
+  .r-stat b{display:block;font-family:'Cairo',sans-serif;font-size:17px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .r-stat span{font-size:10px;color:var(--dim)}
+  .r-stat.g b{color:#6EE7B7}.r-stat.r b{color:#FDA4AF}.r-stat.a b{color:#FDE68A}.r-stat.v b{color:#C4B5FD}
+  .breakdown{margin:18px 0 4px;text-align:right}
+  .bd-title{font-size:12px;font-weight:700;color:#8F97AE;margin-bottom:8px}
+  .bdrow{display:grid;grid-template-columns:64px 1fr 46px;gap:10px;align-items:center;font-size:12px;margin:7px 0;color:#B9BFD4}
+  .bdtrack{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bdfill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22D3EE,#8B5CF6);box-shadow:0 0 10px rgba(139,92,246,.7)}
+  .bdfill.high{background:linear-gradient(90deg,#34D399,#22D3EE)}
+  .bdfill.low{background:linear-gradient(90deg,#FB7185,#FBBF24)}
+  .bdval{text-align:left;font-variant-numeric:tabular-nums;color:#8F97AE}
+  .r-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .r-actions .btn{width:auto;padding:10px 18px;font-size:13px}
+  .review-item{border-bottom:1px solid rgba(255,255,255,.07);padding:13px 0}
+  .review-item:last-child{border-bottom:none;padding-bottom:0}
+  .review-item .rq{font-weight:700;color:#F1F3FA;font-size:13.8px;margin:0 0 4px}
+  .review-item .ra{font-size:12.8px;color:#FDA4AF;margin:0}
+  .review-item .rc{font-size:12.8px;color:#6EE7B7;margin:2px 0 0}
+  .review-item .re{font-size:12.4px;color:#9AA1B8;margin:4px 0 0}
+
+  /* ===== المطابقة ===== */
+  .match-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .match-card{padding:20px}
+  .match-title{font-family:'Cairo',sans-serif;font-size:clamp(17px,2.6vw,21px);font-weight:800;color:#fff;line-height:1.55;margin:2px 0 6px}
+  .match-hint{font-size:12px;color:var(--dim);margin:0 0 14px}
+  .bank-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#A5F3FC;margin:0 0 7px}
+  .match-bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;border:1px dashed rgba(34,211,238,.3);background:rgba(34,211,238,.035);min-height:58px}
+  .mchip{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;cursor:pointer;
+    background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.35);color:#E4DEFF;
+    font-family:inherit;font-size:12.6px;font-weight:600;line-height:1.6;text-align:right;transition:.18s;
+  }
+  .mchip:hover{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.65);box-shadow:0 0 24px -14px rgba(139,92,246,1)}
+  .mchip[aria-pressed="true"]{background:rgba(139,92,246,.28);border-color:#C4B5FD;box-shadow:0 0 0 2px rgba(139,92,246,.2),0 0 26px -12px rgba(139,92,246,1)}
+  .mchip:disabled{opacity:.5;cursor:default}
+  .match-slots{display:grid;gap:9px;margin-top:14px}
+  .mslot{
+    display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-radius:11px;
+    background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.075);
+  }
+  .mlabel{flex:1 1 250px;font-size:13.2px;color:#DDE1EE;line-height:1.65}
+  .drop{
+    flex:0 1 260px;min-height:40px;padding:8px 11px;border-radius:9px;cursor:pointer;
+    border:1.5px dashed rgba(148,163,184,.35);background:rgba(0,0,0,.25);color:#6F7789;
+    font-family:inherit;font-size:12.4px;font-weight:600;text-align:right;line-height:1.55;transition:.18s;
+  }
+  .drop:hover{border-color:rgba(139,92,246,.55);color:#C4B5FD}
+  .drop.filled{border-style:solid;border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.10);color:#EDE9FE}
+  .drop.correct{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.10);color:#D1FAE5}
+  .drop.wrong{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.09);color:#FFE4E6}
+  .drop.over{border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+  .match-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .match-actions .btn{width:auto;padding:9px 18px;font-size:13px}
+  .match-score{font-size:12px;color:#C4B5FD;font-weight:700;font-variant-numeric:tabular-nums}
+  .m-summary{padding:22px}
+  .m-summary .big{font-family:'Cairo',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+  .m-review{margin-top:16px;display:grid;gap:9px}
+  .m-review .mi{padding:10px 12px;border-radius:10px;border:1px solid rgba(251,113,133,.3);background:rgba(251,113,133,.05);font-size:12.7px;color:#FECDD3}
+  .m-review .mi b{color:#fff}
+  .m-review .mi span{display:block;color:#D9C9CF;margin-top:3px}
+
+  /* ===== الفلاش كاردز ===== */
+  .fc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .fc-scene{perspective:1400px;margin:8px 0 14px}
+  .fc-inner{
+    position:relative;height:400px;transform-style:preserve-3d;cursor:pointer;
+    transition:transform .62s cubic-bezier(.2,.8,.2,1);
+  }
+  .fc-inner.flip{transform:rotateY(180deg)}
+  .fc-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+    border:1px solid rgba(139,92,246,.35);
+    background:linear-gradient(165deg,rgba(24,20,40,.96),rgba(6,6,10,.98));
+    box-shadow:0 0 60px -34px rgba(139,92,246,.95),0 24px 50px -36px #000;
+  }
+  .fc-back{transform:rotateY(180deg);border-color:rgba(251,191,36,.45);background:linear-gradient(165deg,rgba(34,28,12,.96),rgba(6,6,10,.98));box-shadow:0 0 60px -34px rgba(251,191,36,.8),0 24px 50px -36px #000}
+  .fc-chip{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;color:#C4B5FD;border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1)}
+  .fc-body{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px 4px}
+  .fc-front-text{font-family:'Cairo',sans-serif;font-size:clamp(17px,2.6vw,22px);font-weight:800;color:#fff;line-height:1.65;margin:0}
+  .fc-back-text{font-size:14px;color:#F5EDD6;line-height:1.9;margin:0;text-align:right;max-height:250px;overflow:auto;padding:2px}
+  .fc-hint{margin-top:10px;font-size:11.5px;color:#FCD34D;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:9px;padding:5px 10px}
+  .fc-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);border-top:1px solid rgba(255,255,255,.07);padding-top:10px}
+  .fc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+  .fc-controls .btn{font-size:13px;padding:10px 12px}
+  .fc-nav{display:flex;gap:9px;margin-top:9px}
+  .fc-nav .btn{flex:1;font-size:13px;padding:9px 12px}
+
+  /* ===== الفوتر ===== */
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:#6F7789;font-size:11px;line-height:1.9}
+  .foot b{color:#A9B0C4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-4.2-4.2-5.9-4.2-9.4 0-1-.3-2-.8-3-2.1 2.6-3.4 4.4-3.4 6.4 0 1.6.8 2.4.8 3.4 0 1-.8 1.6-1.6 1.6-1 0-1.8-.8-2-2.2C5.9 13.4 6 15 6 15.4 6 18.6 8.4 21 12 21Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.4 17 4 11.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 2.6 20h18.8L12 3.2Z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4"/><path d="M3 17h4l10-10h4"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7 3 12l4 5"/><path d="m17 7 4 5-4 5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H4v2a3 3 0 0 0 4 3M16 5h4v2a3 3 0 0 1-4 3"/><path d="M12 13v4M9 21h6M10 21c0-2.2.7-4 2-4s2 1.8 2 4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M8 7h8M8 10.5h6"/></symbol>
+    <symbol id="i-match" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.6"/><rect x="14" y="13" width="7" height="7" rx="1.6"/><path d="M10 7.5h4a2 2 0 0 1 2 2v3.5M14 16.5h-4a2 2 0 0 1-2-2V11"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.6" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="18" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5A2.5 2.5 0 0 0 6.5 7 2.5 2.5 0 0 0 5 9.4a2.6 2.6 0 0 0 .8 6.6A2.5 2.5 0 0 0 8.5 20H9a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2Z"/><path d="M15 4.5A2.5 2.5 0 0 1 17.5 7a2.5 2.5 0 0 1 1.5 2.4 2.6 2.6 0 0 1-.8 6.6A2.5 2.5 0 0 1 15.5 20H15a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.6 12 21l-7.5-7.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 7.5 7Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 20.4 3.6 13.4a4.9 4.9 0 0 1 7-7l7 7a4.9 4.9 0 0 1-7 7Z"/><path d="m7.1 9.9 7 7"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v6.2L4.6 19a1.8 1.8 0 0 0 1.5 2.7h11.8a1.8 1.8 0 0 0 1.5-2.7l-5.9-9.8V3"/><path d="M7.4 14.5h9.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="badges">
+      <span class="badge"><svg class="ico-sm" aria-hidden="true"><use href="#i-target"/></svg> الجلسة العملية الرابعة · <bdi>Quiz Lab</bdi></span>
+      <span class="badge ghost">SYMPATHETIC NERVOUS SYSTEM</span>
+    </div>
+    <p class="eyebrow">Self-Assessment · MCQs · True/False · Matching · Flashcards</p>
+    <h1>مختبر تقييم <span class="grad">الجهاز العصبي الودي</span></h1>
+    <p class="sub">بنك تقييم شامل يغطي التشريح والفيزيولوجيا والمستقبلات الأدرينيرجية والناهضات والحاجبات وتجربة قلب الضفدع — مع تفسير علمي لكل إجابة، وتمارين مطابقة تفاعلية، وبطاقات مراجعة سريعة.</p>
+  </header>
+
+  <!-- ======================= الرئيسية ======================= -->
+  <section id="screen-home">
+    <div class="quickstats">
+      <div class="qs"><b id="qsQuestions">70</b><span>سؤالاً شاملاً</span></div>
+      <div class="qs"><b>14</b><span>تمرين مطابقة</span></div>
+      <div class="qs"><b>28</b><span>بطاقة مراجعة</span></div>
+      <div class="qs"><b>05</b><span>أقسام مغطاة</span></div>
+    </div>
+
+    <div class="home-grid">
+      <div class="card card--accent violet">
+        <div class="card-head">
+          <svg class="ico" style="color:#C4B5FD" aria-hidden="true"><use href="#i-target"/></svg>
+          <h2 class="card-title">الاختبار الشامل</h2>
+          <span class="spacer"></span>
+          <span class="tag">70 QUESTIONS</span>
+        </div>
+        <p style="color:#B9BFD4;font-size:13.6px">أسئلة اختيار من متعدد وصواب وخطأ من كل أقسام المحاضرة، مع شرح مختصر بعد كل إجابة حتى تتعلم أثناء الاختبار لا بعده فقط.</p>
+        <div class="type-pills">
+          <span class="pill">اختيار من متعدد</span>
+          <span class="pill c">صح / خطأ</span>
+          <span class="pill e">مراجعة فورية</span>
+        </div>
+        <div class="scope-label"><span>نطاق الأسئلة</span><span id="scopeCount" class="mono">70 سؤالاً</span></div>
+        <div class="scopes" id="scopes">
+          <button class="scope" data-scope="all" aria-pressed="true">الكل</button>
+          <button class="scope" data-scope="4.1" aria-pressed="false">4.1 التشريح</button>
+          <button class="scope" data-scope="4.2" aria-pressed="false">4.2 المستقبلات</button>
+          <button class="scope" data-scope="4.3" aria-pressed="false">4.3 الناهضات</button>
+          <button class="scope" data-scope="4.4" aria-pressed="false">4.4 الحاجبات</button>
+          <button class="scope" data-scope="4.5" aria-pressed="false">4.5 التجربة</button>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz()">
+          <svg class="ico-sm" aria-hidden="true" style="width:17px;height:17px"><use href="#i-target"/></svg>
+          ابدأ الاختبار الآن
+        </button>
+        <p class="hint">النسبة تُحسب على أول محاولة لكل سؤال — الإجابات الخاطئة لا تُحتسب مرتين.</p>
+      </div>
+
+      <div class="card card--accent cyan">
+        <div class="card-head">
+          <svg class="ico" style="color:#67E8F9" aria-hidden="true"><use href="#i-cards"/></svg>
+          <h2 class="card-title">بطاقات المراجعة</h2>
+          <span class="spacer"></span>
+          <span class="tag" style="color:#A5F3FC;border-color:rgba(34,211,238,.5)">28</span>
+        </div>
+        <p style="color:#B9BFD4;font-size:13.6px">راجع المفاهيم الأساسية سريعاً: اقلب البطاقة، تذكّر الإجابة، ثم انتقل للتالية. مثالية قبل الاختبار.</p>
+        <div class="mini note">
+          <svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>اضغط البطاقة لقلبها وقراءة الإجابة النموذجية.</span>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:14px" onclick="openFlashcards()">
+          <svg class="ico-sm" aria-hidden="true" style="width:17px;height:17px"><use href="#i-cards"/></svg>
+          افتح البطاقات
+        </button>
+      </div>
+    </div>
+
+    <div class="home-grid" style="margin-top:14px">
+      <div class="card card--accent emerald">
+        <div class="card-head">
+          <svg class="ico" style="color:#6EE7B7" aria-hidden="true"><use href="#i-match"/></svg>
+          <h2 class="card-title">مختبر المطابقة</h2>
+          <span class="spacer"></span>
+          <span class="tag" style="color:#6EE7B7;border-color:rgba(52,211,153,.5)">14</span>
+        </div>
+        <p style="color:#B9BFD4;font-size:13.6px">اربط كل مفهوم أو نسيج أو دواء بالاستجابة الصحيحة: سحب وإفلات على الحاسوب، أو اضغط العنصر ثم اضغط الفراغ.</p>
+        <div class="mini ok">
+          <svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>
+          <span>تصحيح فوري لكل فراغ، مع مراجعة التمارين التي لم تكتمل بشكل صحيح.</span>
+        </div>
+        <button class="btn btn-soft" style="margin-top:14px" onclick="openMatching()">
+          <svg class="ico-sm" aria-hidden="true" style="width:17px;height:17px"><use href="#i-match"/></svg>
+          ابدأ تمارين المطابقة
+        </button>
+      </div>
+
+      <div class="card card--accent amber">
+        <div class="card-head">
+          <svg class="ico" style="color:#FCD34D" aria-hidden="true"><use href="#i-info"/></svg>
+          <h3 class="card-title" style="font-size:16px">كيف تُحسب نسبتك؟</h3>
+          <span class="spacer"></span><span class="tag">SCORING</span>
+        </div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:13.4px;color:#D9C9A0">
+          <li style="margin:5px 0">• كل سؤال يُحسب مرة واحدة بنتيجته الأولى.</li>
+          <li style="margin:5px 0">• النسبة = عدد الإجابات الصحيحة ÷ إجمالي الأسئلة × <bdi>100</bdi>.</li>
+          <li style="margin:5px 0">• في المطابقة يُحتسب التمرين صحيحاً فقط إذا صحّت جميع فروعه.</li>
+          <li style="margin:5px 0">• تُخلط خيارات الاختبار تلقائياً في كل محاولة لمنع حفظ الموضع.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= الاختبار ======================= -->
+  <section id="screen-quiz" hidden>
+    <div class="quiz-top">
+      <button class="icon-btn" onclick="goHome()" aria-label="إنهاء والعودة">
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="pbar"><i id="qbar"></i></div>
+      <span class="qcount"><bdi id="qidx">1</bdi> / <bdi id="qtotal">70</bdi></span>
+    </div>
+    <div class="qmeta">
+      <span class="tag" id="qtype" style="color:#C4B5FD;border-color:rgba(139,92,246,.5)">سؤال</span>
+      <span class="chip" id="qsection">القسم</span>
+      <span class="chip mono" id="qtimer"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg><span id="qtimerVal">00:00</span></span>
+      <span class="chip" id="qstreak"><svg class="ico-sm" style="color:#FBBF24" aria-hidden="true"><use href="#i-flame"/></svg><span id="qstreakVal">0</span></span>
+    </div>
+    <div class="card q-card">
+      <p class="q-kicker">سؤال <bdi id="qnum">1</bdi> من <bdi id="qof">70</bdi></p>
+      <h2 class="q-text" id="qtext"></h2>
+      <div class="options" id="qbody"></div>
+      <div class="q-actions" id="qactions"></div>
+      <div id="qfb"></div>
+    </div>
+  </section>
+
+  <!-- ======================= النتائج ======================= -->
+  <section id="screen-result" hidden>
+    <div class="card result-card">
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="bgc" cx="60" cy="60" r="54"/>
+          <circle class="fg" id="ringfg" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="txt"><b id="rpercent">0%</b><span>إجابات صحيحة</span></div>
+      </div>
+      <h2 class="r-title" id="rtitle">نتيجتك</h2>
+      <p class="r-msg" id="rmsg"></p>
+      <div class="r-stats">
+        <div class="r-stat g"><b id="rCorrect">0</b><span>صحيحة</span></div>
+        <div class="r-stat r"><b id="rWrong">0</b><span>خاطئة</span></div>
+        <div class="r-stat a"><b id="rTime">00:00</b><span>الوقت</span></div>
+        <div class="r-stat v"><b id="rStreak">0</b><span>أطول تتابع</span></div>
+      </div>
+      <div class="breakdown">
+        <p class="bd-title">الأداء حسب أقسام المحاضرة</p>
+        <div id="rbreak"></div>
+      </div>
+      <div class="r-actions">
+        <button class="btn btn-primary" onclick="retakeQuiz()">
+          <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-refresh"/></svg>
+          إعادة الاختبار
+        </button>
+        <button class="btn btn-soft" id="btnReview" onclick="reviewWrong()">
+          <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-book"/></svg>
+          مراجعة الأخطاء فقط
+        </button>
+        <button class="btn btn-line" onclick="goHome()">الرئيسية</button>
+      </div>
+    </div>
+
+    <div class="card card--accent rose" id="wrongCard">
+      <div class="card-head">
+        <svg class="ico" style="color:#FDA4AF" aria-hidden="true"><use href="#i-alert"/></svg>
+        <h3 class="card-title">مراجعة الإجابات الخاطئة</h3>
+        <span class="spacer"></span>
+        <span class="tag" style="color:#FDA4AF;border-color:rgba(251,113,133,.5)" id="wrongCount">0</span>
+      </div>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+
+  <!-- ======================= المطابقة ======================= -->
+  <section id="screen-match" hidden>
+    <div class="match-top">
+      <button class="icon-btn" onclick="goHome()" aria-label="إنهاء والعودة">
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="pbar"><i id="mbar"></i></div>
+      <span class="qcount"><bdi id="mcount">1</bdi> / <bdi id="mtotal">14</bdi></span>
+      <span class="match-score">النقاط: <bdi id="mscore">0</bdi></span>
+    </div>
+    <div id="matchBody"></div>
+    <div id="matchDone" class="card m-summary" hidden></div>
+  </section>
+
+  <!-- ======================= الفلاش كاردز ======================= -->
+  <section id="screen-fc" hidden>
+    <div class="fc-top">
+      <button class="icon-btn" onclick="goHome()" aria-label="رجوع">
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+      </button>
+      <div class="pbar"><i id="fcbar"></i></div>
+      <span class="qcount" id="fccount">1 / 28</span>
+      <button class="icon-btn" onclick="shuffleCards()" aria-label="خلط البطاقات">
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-shuffle"/></svg>
+      </button>
+    </div>
+
+    <div class="fc-scene">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" role="button" tabindex="0" aria-label="اقلب البطاقة" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard()}">
+        <div class="fc-face fc-front">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="fc-chip" id="fcSection">القسم</span>
+            <span style="font-size:10px;color:#7C8398">الوجه الأمامي</span>
+          </div>
+          <div class="fc-body">
+            <p class="fc-front-text" id="fcFront"></p>
+            <p class="fc-hint" id="fcHint" hidden></p>
+          </div>
+          <div class="fc-foot"><span>اضغط البطاقة لكشف الإجابة</span><span>؟</span></div>
+        </div>
+        <div class="fc-face fc-back">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="fc-chip" style="color:#FDE68A;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.09)">الإجابة النموذجية</span>
+            <span style="font-size:10px;color:#7C8398">الوجه الخلفي</span>
+          </div>
+          <div class="fc-body"><p class="fc-back-text" id="fcBack"></p></div>
+          <div class="fc-foot"><span>اضغط للعودة إلى السؤال</span><span>✓</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <button class="btn btn-soft" onclick="flipCard()">
+        <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-flip"/></svg>
+        اقلب البطاقة
+      </button>
+      <button class="btn btn-line" onclick="shuffleCards()">
+        <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-shuffle"/></svg>
+        خلط عشوائي
+      </button>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-line" onclick="moveCard(-1)">
+        <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-arrow-r"/></svg>
+        السابقة
+      </button>
+      <button class="btn btn-primary" onclick="moveCard(1)">
+        التالية
+        <svg class="ico-sm" aria-hidden="true" style="width:16px;height:16px"><use href="#i-arrow-l"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p style="margin:0"><b>مختبر التقييم</b> · الجلسة العملية الرابعة — الجهاز العصبي الودي والناهضات والحاجبات الأدرينيرجية</p>
+    <p style="margin:3px 0 0">مبني على محتوى المحاضرة · الوضع الداكن <bdi class="en">AMOLED</bdi> مع إضاءة نيون</p>
+  </footer>
+</div>
+
+<script>
+/* ================= بيانات التقييم ================= */
+const SECTIONS = {
+  '4.1': 'التشريح والفيزيولوجيا',
+  '4.2': 'المستقبلات الأدرينيرجية',
+  '4.3': 'الناهضات الأدرينيرجية',
+  '4.4': 'الحاجبات الأدرينيرجية',
+  '4.5': 'التجربة العملية'
+};
+const TYPE_LABEL = { mcq:'اختيار من متعدد', tf:'صح / خطأ' };
+
+const MCQS = [
+  { id:1, s:'4.1', t:'mcq', q:'ما هو التوصيف التشريحي الدقيق لمنشأ وأطوال الألياف المكوّنة للجهاز العصبي الودي؟',
+    o:[
+      'تنشأ من المنطقتين الصدرية والقطنية، بألياف قبل عقدية قصيرة وألياف بعد عقدية طويلة.',
+      'تنشأ من النوى القحفية والقطعة العجزية، بألياف قبل عقدية طويلة وألياف بعد عقدية قصيرة.',
+      'تنشأ من النخاع الرقبي والمنطقة الصدرية، بألياف قبل عقدية متساوية الطول مع ألياف بعد العقد.',
+      'تنشأ من العقد العصبية المحيطية المستقلة، بألياف قصيرة جداً لا تتصل بأي مراكز نخاعية.'
+    ], c:0,
+    e:'تنشأ العصبونات الودية قبل العقدية من المنطقتين الصدرية والقطنية (Thoracolumbar outflow)، وتكون محاورها قبل العقدية قصيرة لتتشابك في سلاسل العقد جانب النخاع، بينما تكون محاور ما بعد العقد طويلة لتصل إلى الأعضاء. الوصف القحفي–العجزي يخص نظير الودي، ولا تنشأ ألياف الودي من النخاع الرقبي أو من عقد محيطية مستقلة.' },
+
+  { id:2, s:'4.1', t:'mcq', q:'أي من الاستجابات الفسيولوجية التالية يمثل تفعيلاً كلاسيكياً صريحاً للجملة العصبية الودية؟',
+    o:[
+      'توسع حدقة العين والقصبات، مع زيادة نتاج العضلة القلبية وتوجيه الدم نحو الهيكلية.',
+      'تقبض حدقة العين والقصبات، مع زيادة تدفق الدم للجلد والأحشاء وتنشيط الإفراز الغدي.',
+      'هبوط نتاج العضلة القلبية، مع زيادة حركة الأمعاء الدقيقة وتراكم الفضلات الاستقلابية.',
+      'ارتخاء العضلات الهيكلية، مع كبح مخازن الطاقة الحيوية وتنشيط إفراز العصارات الهضمية.'
+    ], c:0,
+    e:'تفعيل الودي أثناء الشدة يزيد نتاج القلب، ويحرك مخازن الطاقة، ويوسع الحدقة والقصبات، ويزيد تدفق الدم إلى العضلات الهيكلية والقلب ويقلله إلى الجلد والأحشاء. الخيارات الأخرى تصف استجابات نظير ودية أو تعاكس وظيفة الودي في الشدة.' },
+
+  { id:3, s:'4.2', t:'mcq', q:'ما هو النمط البروتيني المقترن بمستقبلات ألفا-1 (α1) الأدرينيرجية والنسيج المستجيب لتنبيهها؟',
+    o:[
+      'مقترنة بالبروتين Gq، ويؤدي تفعيلها إلى تقبض الأوعية الدموية وتوسع حدقة العين.',
+      'مقترنة بالبروتين Gi، ويؤدي تفعيلها إلى ارتخاء الأوعية الدموية وتضيق حدقة العين.',
+      'مقترنة بالبروتين Gs، ويؤدي تفعيلها إلى زيادة إفراز الرينين وتحفيز تقلص القلب.',
+      'مقترنة بقناة شاردية، ويؤدي تفعيلها إلى دخول الصوديوم وتثبيط العضلات الناصبة.'
+    ], c:0,
+    e:'مستقبلات α1 مقترنة ببروتين Gq؛ وتنبيهها يسبب تقلص العضلات الملساء الوعائية (تقبض وعائي)، وتقلص المصرات المعوية والبولية، وتقلص العضلة الشعاعية للعين مما يوسع الحدقة، وانتصاب الأشعار. الاقتران بـ Gs وزيادة الرينين من خصائص β1، والاقتران بـ Gi يخص α2.' },
+
+  { id:4, s:'4.2', t:'mcq', q:'كيف تؤثر مستقبلات ألفا-1 الأدرينيرجية على عضلات العين مسببة اتساع الحدقة (Mydriasis)؟',
+    o:[
+      'تسبب تقلص العضلات الشعاعية في القزحية، مؤدية لسحب حواف الحدقة نحو الخارج.',
+      'تسبب ارتخاء العضلات الدائرية في القزحية، متيحة للحدقة التوسع بشكل ارتدادي كامل.',
+      'تسبب شلل العضلة الهدبية بصورة تامة، معطلة التكيف البصري للأجسام البعيدة والضوء.',
+      'تسبب تنشيط قنوات الصوديوم العينية، محدثة نزع استقطاب سريع في العضلات المحيطة.'
+    ], c:0,
+    e:'تنبيه α1 في العضلات الشعاعية للعين يؤدي إلى تقلصها، فيتوسع الحدقة. أما ارتخاء العضلة الدائرية وشلل العضلة الهدبية فينتجان عن حجب مستقبلات M3 الموسكارينية، وα1 تعمل عبر Gq ولا تفتح قنوات صوديوم مباشرة.' },
+
+  { id:5, s:'4.2', t:'mcq', q:'ما هي الآلية الفسيولوجية والبروتين المقترن بمستقبلات ألفا-2 (α2) قبل المشبكية؟',
+    o:[
+      'مقترنة بالبروتين Gi، وتعمل كمنظم بالتلقيم الراجع السلبي لتثبيط تحرر النورأدرينالين.',
+      'مقترنة بالبروتين Gs، وتعمل كمنشط للإشارات العصبية لتحفيز تحرر النورأدرينالين وزيادته.',
+      'مقترنة بالبروتين Gq، وتعمل كقناة شاردية سريعة تسمح بتدفق الكالسيوم إلى داخل النهاية.',
+      'مقترنة بإنزيم الغوانيليل، وتعمل على إنتاج cGMP لتسريع انقسام الحويصلات المشبكية ونقلها.'
+    ], c:0,
+    e:'مستقبلات α2 مقترنة ببروتين Gi وتتواجد على النهايات قبل المشبكية، حيث تمارس تثبيطاً لتحرر النورأدرينالين عبر التلقيم الراجع السلبي. هي ليست Gs ولا Gq، ولا تقترن بإنزيم الغوانيليل سيكلاز.' },
+
+  { id:6, s:'4.2', t:'mcq', q:'أي من التأثيرات النسيجية التالية ينتج بصورة مباشرة عن تفعيل مستقبلات ألفا-2 (α2)؟',
+    o:[
+      'تثبيط تحرر الأنسولين بالبنكرياس، وتنبيه تكدس الصفيحات وتثبيط تحلل الشحوم بالنسج.',
+      'تحفيز إفراز الأنسولين بالبنكرياس، وتثبيط تكدس الصفيحات وتنشيط تحلل الشحوم بالنسج.',
+      'تنشيط إفراز الرينين بالكليتين، وارتخاء جدران الأوعية وتثبيط حركية الأمعاء الإفرازية.',
+      'تحلل الغليكوجين الكبدي بكثافة، وتوسع القصبات الهوائية وزيادة قلوصية خلايا القلب.'
+    ], c:0,
+    e:'تنبيه α2 يثبط تحرر الأنسولين من البنكرياس، وينبه التكدس الصفيحي، ويثبط تحلل الشحوم في الأنسجة الشحمية. إفراز الرينين يخص β1، وتوسع القصبات وتحلل الغليكوجين يخصان β2، وزيادة القلوصية تخص β1.' },
+
+  { id:7, s:'4.2', t:'mcq', q:'ما هو البروتين المقترن بمستقبلات بيتا-1 (β1) وما هي استجابة النسيج القلبي والكلوي لتنبيهها؟',
+    o:[
+      'مقترنة بـ Gs، وتزيد قلوصية العضلة ومعدل النبض بالقلب، وتزيد تحرر الرينين بالكلى.',
+      'مقترنة بـ Gi، وتخفض قلوصية العضلة ومعدل النبض بالقلب، وتثبط تحرر الرينين بالكلى.',
+      'مقترنة بـ Gq، وتسبب تقبض الشرايين الكلوية بالكامل، مع تثبيط استهلاك الأكسجين القلبي.',
+      'مقترنة بقناة بوتاسيوم، وتؤدي لفرط استقطاب بطيني شديد، مع تحفيز تكوين البول فورياً.'
+    ], c:0,
+    e:'جميع مستقبلات بيتا مقترنة بـ Gs المنبه؛ وتنبيه β1 في القلب يزيد قوة التقلص ومعدل النبض، وفي الخلايا المجاورة للكبيبات الكلوية يزيد تحرر الرينين. الاقتران بـ Gi وخفض النبض يخص M2، وتقبض الشرايين يخص α1.' },
+
+  { id:8, s:'4.2', t:'mcq', q:'ما هو التأثير الفسيولوجي المنسوب نوعياً لتنبيه مستقبلات بيتا-3 (β3) الأدرينيرجية؟',
+    o:[
+      'زيادة تحلل الدسم (Lipolysis) في النسيج الشحمي عبر الاقتران بالبروتين المنبه Gs.',
+      'تثبيط تحلل الدسم في النسيج الشحمي وتراكم الأحماض عبر الاقتران بالبروتين المثبط Gi.',
+      'تحفيز إفراز الرينين من الخلايا الكبيبية الكلوية بالتكامل مع بروتينات العائلة Gq.',
+      'توسيع العضلات الملساء بالقصبات الهوائية بالتزامن مع تحفيز انقسام الخلايا الدهنية.'
+    ], c:0,
+    e:'β3 تتواجد في الأنسجة الشحمية، ومقترنة بـ Gs، وتؤدي إلى زيادة تحلل الدسم. تثبيط تحلل الشحوم يخص α2، وإفراز الرينين يخص β1، وتوسيع القصبات يخص β2.' },
+
+  { id:9, s:'4.2', t:'mcq', q:'ما هو التأثير الفسيولوجي المترتب على تفعيل مستقبلات بيتا-2 في القصبات والأوعية الهيكلية؟',
+    o:[
+      'ارتخاء العضلات الملساء وتوسع القصبات، مع ارتخاء أوعية الهيكلية وتوسعها.',
+      'تقلص العضلات الملساء وتضيق القصبات، مع تقبض أوعية الهيكلية وتضيقها الشديد.',
+      'ارتخاء القصبات الهوائية بالكامل، ولكن مع تقبض شديد في شرايين العضلات الهيكلية.',
+      'تضيق مسالك القصبات التنفسية، بالتزامن مع توسع وعائي واسع في الأوعية الهيكلية.'
+    ], c:0,
+    e:'تنبيه β2 يسبب ارتخاء العضلات الملساء القصبية (توسع القصبات)، وارتخاء العضلات الملساء الوعائية المغذية للعضلات الهيكلية مما يوسعها ويزيد ترويتها. تقبض الأوعية يحدث في الجلد والأحشاء عبر α1.' },
+
+  { id:10, s:'4.2', t:'mcq', q:'كيف تؤثر مستقبلات بيتا-2 (β2) على الوظائف الاستقلابية في الكبد وغدة البنكرياس؟',
+    o:[
+      'تحلل الغليكوجين ورفع سكر الدم في الكبد، وتحفيز إفراز هرمون الأنسولين بالبنكرياس.',
+      'اصطناع الغليكوجين وخفض سكر الدم في الكبد، وتثبيط إفراز هرمون الأنسولين بالبنكرياس.',
+      'تثبيط تحلل الغليكوجين في الكبد تماماً، مع تحفيز تكاثر خلايا جزر لانغرهانس بالبنكرياس.',
+      'أكسدة الأحماض الدهنية كبدياً بكثافة، مع تعطيل إفراز هرمونات البنكرياس الصماء كلياً.'
+    ], c:0,
+    e:'في الكبد يؤدي تنبيه β2 إلى تحلل الغليكوجين ورفع سكر الدم، وفي البنكرياس يؤدي إلى تحفيز إفراز الأنسولين. تثبيط الأنسولين يخص α2، وβ2 لا يثبط تحلل الغليكوجين ولا يعطل الإفرازات البنكرياسية.' },
+
+  { id:11, s:'4.3', t:'mcq', q:'كيف تُصنف الناهضات الأدرينيرجية بحسب آلية تأثيرها وارتباطها بالمستقبلات؟',
+    o:[
+      'تُقسم إلى ناهضات مباشرة، وناهضات غير مباشرة، وناهضات مختلطة تجمع الآليتين.',
+      'تُقسم إلى ناهضات بروتينية، وناهضات ليبيدية، وناهضات شاردية تتحد بالإنزيمات.',
+      'تُقسم إلى ناهضات عكوسة، وناهضات غير عكوسة تساهمية، وناهضات محطمة للغشاء.',
+      'تُقسم إلى ناهضات كلوية، وناهضات كبدية، وناهضات دماغية تعبر الحاجز الدموي.'
+    ], c:0,
+    e:'تنقسم الناهضات الأدرينيرجية إلى: مباشرة ترتبط بالمستقبلات وتفعلها، وغير مباشرة تعزز تحرر النواقل قبل المشبكية، ومختلطة تجمع بين التأثيرين. التصنيف ليس قائماً على الطبيعة الكيميائية أو العضو المستهدف.' },
+
+  { id:12, s:'4.3', t:'mcq', q:'أي من المركبات الأدرينيرجية التالية يمثل ناهضاً مباشراً ونوعياً لمستقبلات بيتا-2 (β2)؟',
+    o:[
+      'ألبوتيرول وتيربوتالين، ويستخدمان بشكل نوعي كمرخيات وموسعات للقصبات التنفسية.',
+      'فينيل إفرين وإيزوبرينالين، ويستخدمان لرفع النتاج القلبي وتقبيض الأوعية الدموية.',
+      'أمفيتامين وإيفيدرين، ويستخدمان كمنبهات عصبية مركزية تزيد تحرير النورأدرينالين.',
+      'ميثيل دوبا ودوبامين، ويستخدمان كحاجبات نوعية للعقد العصبية الودية المركزية.'
+    ], c:0,
+    e:'ألبوتيرول وتيربوتالين هما المثالان الرئيسيان لناهضات β2 المباشرة النوعية الموسعة للقصبات. فينيل إفرين ناهض α1، والإيزوبرينالين غير نوعي، والأمفيتامين غير مباشر، والإيفيدرين مختلط، وميثيل دوبا ناهض α2.' },
+
+  { id:13, s:'4.3', t:'mcq', q:'ما هي النسبة المئوية لإفراز الأدرينالين من لب الكظر وما هو تأثيره على نتاج القلب؟',
+    o:[
+      'يُفرز بنسبة 80% من لب الكظر، ويزيد القلوصية وعدد الضربات فيرتفع النتاج القلبي.',
+      'يُفرز بنسبة 20% من لب الكظر، ويزيد القلوصية فقط دون أي تأثير على معدل النبض.',
+      'يُفرز بنسبة 50% من لب الكظر، ويخفض القلوصية مع رفع ضربات القلب بالمنعكسات.',
+      'يُفرز بنسبة 95% من لب الكظر، ويثبط عضلة القلب مباشرة عبر مستقبلات خاصة بها.'
+    ], c:0,
+    e:'يُفرز الأدرينالين من لب الكظر بنسبة 80%، ويزيد قلوصية العضلة القلبية ومعدل الضربات معاً فيرتفع النتاج القلبي. نسبة 20% تخص النورأدرينالين تقريباً، وتأثير الأدرينالين تنشيطي وليس تثبيطياً.' },
+
+  { id:14, s:'4.3', t:'mcq', q:'كيف تتباين استجابة الأوعية الدموية والضغط الشرياني لجرعات الأدرينالين المنخفضة والعالية؟',
+    o:[
+      'بالجرعات المنخفضة تسود تأثيرات β، وبالجرعات العالية تسود α فيحدث تقبض عام.',
+      'بالجرعات المنخفضة تسود تأثيرات α، وبالجرعات العالية تسود β فيحدث هبوط عام.',
+      'تتماثل الاستجابة تماماً مهما اختلفت الجرعة لتشابه ألفة المستقبلات للأدرينالين.',
+      'تسود تأثيرات العقد الذاتية أولاً ثم تتعطل مستقبلات الأوعية بالجرعات المرتفعة.'
+    ], c:0,
+    e:'بالجرعات المنخفضة تسود التأثيرات على مستقبلات β (توسع وعائي وانخفاض المقاومة)، وبالجرعات العالية تسود التأثيرات على مستقبلات α (تقبض وعائي عام). الاستجابة تتباين جذرياً مع الجرعة، والأدرينالين يعمل مباشرة على مستقبلات α وβ الوعائية.' },
+
+  { id:15, s:'4.3', t:'mcq', q:'ما هي القوتان اللتان تجتمعان لإحداث الارتفاع الحاد في الضغط الشرياني بفعل الأدرينالين؟',
+    o:[
+      'تقبض وعائي مباشر بـ α1، وتفعيل β1 الكلوي لإفراز الرينين وتوليد الأنجيوتنسين.',
+      'ارتخاء الأوعية بـ β2، وتثبيط العقد الذاتية لإيقاف التغذية الراجعة لنظير الودي.',
+      'توسيع قنوات الكالسيوم المركزية، مع تحفيز مباشر لتوليد الألدوستيرون من الكظر.',
+      'شلل المصرات المعوية بـ α2، مع زيادة طرح السوائل عبر الأنابيب الكلوية فورياً.'
+    ], c:0,
+    e:'القوتان هما: تأثير مباشر على α1 يسبب تقبضاً وعائياً محيطياً، وتأثير على β1 في الخلايا الكلوية يحفز إفراز الرينين وتفعيل جملة رينين–أنجيوتنسين. ارتخاء الأوعية بـ β2 يخفض المقاومة، ولا يتم التحفيز المباشر للألدوستيرون دون رينين.' },
+
+  { id:16, s:'4.3', t:'mcq', q:'كم تبلغ القوة النسبية المقبضة للأوعية لمركب الأنجيوتنسين مقارنة بقوة الأدرينالين؟',
+    o:[
+      'يفوق مركب الأنجيوتنسين قوة الأدرينالين في التقبض الوعائي بحوالي 70 مرة تقريباً.',
+      'يفوق مركب الأنجيوتنسين قوة الأدرينالين في التقبض الوعائي بحوالي 20 مرة فقط.',
+      'يتساوى مركب الأنجيوتنسين تماماً مع قوة الأدرينالين دون أي زيادة ملحوظة بينهما.',
+      'يقل مركب الأنجيوتنسين عن قوة الأدرينالين بمقدار النصف تقريباً في شدة التقبض.'
+    ], c:0,
+    e:'ورد في المصدر نصاً أن الأنجيوتنسين المتشكل مقبض وعائي يفوق قوة الأدرينالين بحوالي 70 مرة. القيمة 20 مرة غير صحيحة، والأنجيوتنسين أقوى بكثير وليس مساوياً أو أقل.' },
+
+  { id:17, s:'4.3', t:'mcq', q:'ما هو التصنيف الدوائي والنوعية المستقبلية لعقار دوبوتامين (Dobutamine)؟',
+    o:[
+      'كاتيكولامين تركيبي مباشر التأثير، ومقلد نوعي لمستقبلات بيتا-1 القلبية.',
+      'كاتيكولامين طبيعي غير مباشر التأثير، ومقلد نوعي لمستقبلات ألفا-1 الوعائية.',
+      'قلويد نباتي أميني ثالثي عابر للدماغ، وحاصرات غير تنافسية لمستقبلات بيتا-2.',
+      'إستر كولين صنعي رباعي الشحنة، ومنشط مباشر لقنوات الصوديوم ذات البوابة.'
+    ], c:0,
+    e:'الدوبوتامين كاتيكولامين تركيبي مباشر التأثير، ونوعي لمستقبلات β1 القلبية. هو ليس طبيعياً ولا غير مباشر، وليس قلويداً نباتياً أو حاصراً لبيتا، ولا علاقة له بإسترات الكولين أو قنوات الصوديوم.' },
+
+  { id:18, s:'4.3', t:'mcq', q:'لماذا يُمنع إعطاء دواء الدوبوتامين لمرضى الرجفان الأذيني وما هي مدة تأثيره؟',
+    o:[
+      'لأنه يسرع التوصيل عبر العقدة AV، ومدة تأثيره قصيرة جداً تبلغ دقيقتين.',
+      'لأنه يثبط التوصيل الأذيني البطيني تماماً، ومدة تأثيره تمتد إلى 24 ساعة.',
+      'لأنه يرخي الصمامات القلبية مباشرة، ومدة تأثيره تتراوح بين ساعتين وأربع ساعات.',
+      'لأنه يسبب تضيقاً تاجياً حاداً، ومدة تأثيره تستمر أسبوعاً كاملاً بعد الحقن.'
+    ], c:0,
+    e:'الدوبوتامين يزيد سرعة التوصيل عبر العقدة الأذينية البطينية، لذا يُمنع في الرجفان الأذيني، وله فترة تأثير قصيرة جداً تبلغ نحو دقيقتين ويُعطى بالتسريب الوريدي. لا يثبط التوصيل ولا يرخي الصمامات ولا يستمر تأثيره أسبوعاً.' },
+
+  { id:19, s:'4.3', t:'mcq', q:'ما هي الآلية الدوائية للناهضات الأدرينيرجية غير المباشرة ومثالها السريري؟',
+    o:[
+      'تعزز تحرر النواقل قبل المشبكية دون الارتباط بالمستقبلات؛ مثل الأمفيتامين.',
+      'ترتبط مباشرة بالمستقبلات بعد المشبكية لتفعيلها بقوة؛ مثل الإيزوبرينالين.',
+      'تثبط تصنيع الكاتيكولامينات في العصارة الخلوية تماماً؛ مثل الهيميكولينيوم.',
+      'تمنع فتح قنوات الصوديوم وتعيق زوال الاستقطاب العصبي؛ مثل التوبوكورارين.'
+    ], c:0,
+    e:'الناهضات غير المباشرة لا ترتبط بالمستقبلات بعد المشبكية، بل تعزز تحرر النواقل الودية من النهايات قبل المشبكية؛ ومن أهم أمثلتها الأمفيتامين والتيرامين. الارتباط المباشر يخص الناهضات المباشرة، والخيارات الأخرى تصف آليات أخرى.' },
+
+  { id:20, s:'4.3', t:'mcq', q:'ما الذي يميز آلية عمل الناهضات المختلطة كالإيفيدرين (Ephedrine) عن غيرها؟',
+    o:[
+      'تجمع بين تحفيز المستقبلات مباشرة وتعزيز تحرر النورأدرينالين من النهايات.',
+      'تجمع بين حظر المستقبلات الموسكارينية وتفعيل قنوات الصوديوم اللجائندية.',
+      'تجمع بين تثبيط إنزيم الكولين إستراز وتنشيط التخليق الحيوي للرينين بالكلى.',
+      'تجمع بين التحلل الذاتي في المتقدرات والتثبيط الدائم للبروتين المنبه Gs.'
+    ], c:0,
+    e:'الناهضات المختلطة تمتلك تأثيراً مزدوجاً: تحفيز المستقبلات مباشرة وتعزيز تحرر النورأدرينالين من النهايات العصبية، ومثالها الإيفيدرين. لا تحظر الموسكارين ولا تثبط الكولين إستراز ولا تثبط Gs.' },
+
+  { id:21, s:'4.4', t:'mcq', q:'ما هو الفرق الدوائي الجوهري بين عقاري الأتينولول (Atenolol) والبروبرانولول (Propranolol)؟',
+    o:[
+      'الأتينولول حاجب انتقائي لـ β1 القلبية، بينما البروبرانولول غير انتقائي يحظر β1 وβ2.',
+      'الأتينولول حاجب غير انتقائي لمستقبلات بيتا، بينما البروبرانولول نوعي لمستقبلات ألفا.',
+      'الأتينولول يرفع قلوصية العضلة القلبية، بينما البروبرانولول يخفض ضغط الدم الرئوي.',
+      'الأتينولول ينبه مستقبلات بيتا-2 بالقصبات، بينما البروبرانولول يحظر قنوات الصوديوم.'
+    ], c:0,
+    e:'الأتينولول حاجب انتقائي لـ β1 (Cardioselective)، والبروبرانولول غير انتقائي يحظر β1 وβ2. الأتينولول لا يرفع القلوصية بل يخفضها، والبروبرانولول حاجب بيتا وليس حاجب ألفا أو قنوات صوديوم.' },
+
+  { id:22, s:'4.4', t:'mcq', q:'كيف تؤدي الحاجبات الانتقائية لمستقبلات بيتا-1 إلى خفض قيم الضغط الشرياني فسيولوجياً؟',
+    o:[
+      'عن طريق إنقاص قلوصية العضلة القلبية وخفض النتاج القلبي الكلي المنعكس على الضغط.',
+      'عن طريق التوسيع المباشر لكافة الشرايين المحيطية عبر تحفيز إفراز أكسيد النتريك.',
+      'عن طريق شلل العقد العصبية الودية ونظيرة الودية مما يعطل المنعكسات الحيوية كلياً.',
+      'عن طريق كبح امتصاص الغلوكوز بالأمعاء وتثبيط تحلل الغليكوجين في خلايا الكبد.'
+    ], c:0,
+    e:'حظر β1 يؤدي إلى نقص قلوصية العضلة القلبية وخفض النتاج القلبي، فينعكس ذلك على الضغط الشرياني مؤدياً إلى انخفاضه. حاصرات β1 لا تخفض الضغط بتوسيع مباشر عبر NO، وشلل العقد يخص أدوية أخرى.' },
+
+  { id:23, s:'4.5', t:'mcq', q:'ما هو المعيار الرقمي الدقيق لاعتبار جرعة الأدرينالين مؤثرة على قلب الضفدع؟',
+    o:[
+      'ازدياد عدد ضربات القلب بمقدار يتراوح بين 5 إلى 10 ضربات في الدقيقة الواحدة.',
+      'ازدياد عدد ضربات القلب بمقدار يتراوح بين 20 إلى 30 ضربة في الدقيقة الواحدة.',
+      'انخفاض عدد ضربات القلب بمقدار يقارب 20 ضربة في الدقيقة كاستجابة أولية مباشرة.',
+      'مضاعفة معدل ضربات القلب الطبيعي ليصل إلى 200 ضربة في الدقيقة دون أي غسل.'
+    ], c:0,
+    e:'تُعتبر الجرعة مؤثرة إذا ازداد عدد الضربات بمقدار 5 – 10 ضربات/دقيقة. الزيادة 20–30 ضربة غير واردة، وانخفاض النبض 20 ضربة يخص تجربة الأستيل كولين، ومضاعفة النبض إلى 200 ليست شرطاً مخبرياً.' },
+
+  { id:24, s:'4.5', t:'mcq', q:'ما هو الإجراء المخبري المتبع إذا لم تُحدث جرعة 0.1 مل من الأدرينالين زيادة مؤثرة؟',
+    o:[
+      'يُغسل القلب بمحلول رينجر، ويُسجل النظم الطبيعي لدقيقة، ثم يُحقن بجرعة 0.2 مل.',
+      'يُضاف الأتروبين بجرعة 0.4 مل مباشرة فوق الجرعة السابقة لحجب الاستجابة المنعكسة.',
+      'يُترك القلب دون غسل وتُضاف جرعة 0.5 مل من الأدرينالين لإحداث صدمة تحفيزية فورية.',
+      'يُوقف التسجيل المخبري فوراً وتُستبدل العينة بضفدع آخر لفساد الحيوية القلبية كلياً.'
+    ], c:0,
+    e:'البروتوكول ينص: يُغسل القلب جيداً بمحلول رينجر، ويُسجل النظم الطبيعي لدقيقة، ثم تُضاف جرعة 0.2 مل من الأدرينالين ويُسجل النبض. الأتروبين ليس خطوة هنا، ولا تُضاف 0.5 مل دون غسل، وعدم الاستجابة لأول جرعة أمر وارد.' },
+
+  { id:25, s:'4.5', t:'mcq', q:'إذا كانت الجرعة المؤثرة للأدرينالين هي 0.2 مل، فما هي الجرعة الحاجبة المقررة وكيف تُضاف؟',
+    o:[
+      'تكون 0.4 مل من الحاجب الأدرينيرجي، وتُضاف قطرة فقطرة ببطء شديد على القلب.',
+      'تكون 0.1 مل من الحاجب الأدرينيرجي، وتُحقن دفعة واحدة بسرعة فائقة في الأذين.',
+      'تكون 0.2 مل من الحاجب الأدرينيرجي، وتُضاف مع محلول رينجر الدافئ بالتساوي.',
+      'تكون 0.8 مل من الحاجب الأدرينيرجي، وتُسكب مباشرة بعد غسل القلب بالماء المقطر.'
+    ], c:0,
+    e:'الجرعة الحاجبة تساوي ضعف الجرعة المؤثرة؛ فإذا كانت المؤثرة 0.2 مل تكون الحاجبة 0.4 مل، وتُضاف قطرة فقطرة ببطء شديد لتجنب توقف القلب. لا تُحقن دفعة واحدة، ولا تُستخدم 0.8 مل أو الماء المقطر.' },
+
+  { id:26, s:'4.5', t:'mcq', q:'ما هي الملاحظة الفسيولوجية المسجلة بعد إضافة الحاجب الأدرينيرجي والانتظار لدقيقتين؟',
+    o:[
+      'تباطؤ ضربات القلب بحظر التأثير الودي وسيطرة الجهاز العصبي نظير الودي.',
+      'تسارع عنيف في ضربات القلب نتيجة تفعيل ارتدادي إيجابي لمستقبلات بيتا-1.',
+      'انعدام أي تبدل في معدل النبض لبقاء التوازن الذاتي بين الودي ونظير الودي.',
+      'ارتفاع فوري في قلوصية البطين بتأثير مباشر للمركبات المذابة في محلول الحاجب.'
+    ], c:0,
+    e:'بعد إضافة الحاجب والانتظار دقيقتين يُلاحظ تباطؤ ضربات القلب بسبب حظر التأثير الودي وسيطرة الجهاز نظير الودي على القلب. الحاجب لا يسبب تسارعاً، ولا يحدث انعدام تبدل، ولا يرفع قلوصية البطين.' },
+
+  { id:27, s:'4.5', t:'mcq', q:'لماذا يُشترط بروتوكول التجربة إضافة الحاجب الأدرينيرجي قطرة فقطرة وببطء شديد؟',
+    o:[
+      'لتفادي حدوث التوقف القلبي المفاجئ الناجم عن الحظر الصاعق للمقوية الودية.',
+      'لتجنب تشكل رغوة كيميائية تعيق امتصاص المادة الفعالة عبر بطانة التامور.',
+      'لإتاحة الفرصة للأدرينالين بالارتباط التساهمي مع مستقبلات بيتا في العضلة.',
+      'لمنع تخرب محلول رينجر المغذي بتغير درجة الحموضة الفورية لوسط التجربة.'
+    ], c:0,
+    e:'السبب الموثق هو منع توقف القلب المفاجئ؛ فالحاجب يُضاف قطرة فقطرة وببطء شديد كي لا يتوقف القلب فجأة. لا علاقة للأمر بتشكل رغوة أو ارتباط تساهمي، ومحلول رينجر محلول واقٍ منظم.' },
+
+  { id:28, s:'4.5', t:'mcq', q:'ما هو بروتوكول الإسعاف والإنعاش المخبري المعتمد إذا توقف قلب الضفدع عند تطبيق الحاجب؟',
+    o:[
+      'يُغسل فوراً برينجر، ويسجل النظم بعد استعادته، ثم يعاد الحاجب بجرعة مخفضة وببطء.',
+      'يُحقن بجرعة مضاعفة من الأتروبين لتعطيل العصب المبهم فوراً دون أي غسل بمحلول رينجر.',
+      'يُدلك القلب ميكانيكياً بواسطة ملقط معدني حتى عودة النبض التلقائي ثم يُضاف الحاجب.',
+      'تُسكب كمية وفيرة من الإستر الكوليني المركز في البطين الأيسر لإعادة تحفيز الكهربائية.'
+    ], c:0,
+    e:'عند توقف القلب يُغسل فوراً وبشكل جيد بمحلول رينجر المغذي لاستعادة النبض، ثم يُسجل النظم الطبيعي، وتُعاد إضافة الحاجب بعد تخفيض جرعته قليلاً وببطء شديد. الأتروبين والتدليك المعدني والإستر الكوليني ليست خطوات البروتوكول.' }
+];
+
+const TFS = [
+  { id:101, s:'4.1', t:'tf', q:'تنشأ ألياف الجهاز العصبي الودي من نوى الأعصاب القحفية في جذع الدماغ والقطعتين العجزيتين S2 وS3.', c:false,
+    e:'الودي ينشأ من المنطقتين الصدرية والقطنية للنخاع الشوكي (Thoracolumbar)، بينما المنشأ القحفي–العجزي يخص نظير الودي.' },
+  { id:102, s:'4.1', t:'tf', q:'تكون الألياف الودية قبل العقدية قصيرة وتتشابك في سلسلتين من العقد على جانبي النخاع الشوكي.', c:true,
+    e:'المصدر ينص على أن محاور العصبونات قبل العقدية قصيرة وقريبة من النخاع الشوكي حيث تتشابك في سلسلتي العقد جانب النخاع.' },
+  { id:103, s:'4.1', t:'tf', q:'يؤدي التنبيه الودي إلى زيادة تدفق الدم نحو الجلد والأعضاء الداخلية على حساب العضلات الهيكلية.', c:false,
+    e:'التنبيه الودي يرفع تدفق الدم إلى العضلات الهيكلية والقلب، بينما يقلل تدفقه إلى الجلد والأحشاء الداخلية.' },
+  { id:104, s:'4.2', t:'tf', q:'ترتبط مستقبلات ألفا-1 (α1) الأدرينيرجية بالبروتين المنبه Gs المسؤول عن رفع مستويات cAMP.', c:false,
+    e:'مستقبلات α1 مقترنة بالبروتين Gq الذي يفعل الفوسفوليباز C، وليست Gs.' },
+  { id:105, s:'4.2', t:'tf', q:'يؤدي تفعيل مستقبلات α1 في المصرة المعوية ومصرة المثانة إلى تقلصها وحبس الفضلات والبول.', c:true,
+    e:'تنبيه α1 في المصرة المعوية ومصرة المثانة يحدث تقلصاً يؤدي إلى إمساك الفضلات والبول.' },
+  { id:106, s:'4.2', t:'tf', q:'ينتج انتصاب الأشعار عند تفعيل الودي عن تنبيه مستقبلات بيتا-2 في العضلات الناصبة للأشعار.', c:false,
+    e:'انتصاب الأشعار ينتج نوعياً عن تنبيه مستقبلات α1 في العضلات الناصبة للأشعار، وليس β2.' },
+  { id:107, s:'4.2', t:'tf', q:'تقترن مستقبلات ألفا-2 الأدرينيرجية بالبروتين المثبط Gi الذي يعمل على خفض مستويات cAMP.', c:true,
+    e:'المصدر يؤكد أن α2 مقترنة بالبروتين Gi المثبط للأدينيليل سيكلاز، مما يخفض cAMP.' },
+  { id:108, s:'4.2', t:'tf', q:'يؤدي تحفيز مستقبلات ألفا-2 في غدة البنكرياس إلى زيادة إفراز هرمون الأنسولين في مجرى الدم.', c:false,
+    e:'تنبيه α2 في البنكرياس يثبط تحرر الأنسولين، بينما β2 هو الذي يحفزه.' },
+  { id:109, s:'4.2', t:'tf', q:'يسهم تنبيه مستقبلات ألفا-2 المتواجدة على الصفيحات الدموية في تحفيز عملية التكدس الصفيحي.', c:true,
+    e:'تأثير تنبيه α2 في الصفيحات الدموية هو تنبيه التكدس الصفيحي.' },
+  { id:110, s:'4.2', t:'tf', q:'تشترك جميع أنماط مستقبلات بيتا الأدرينيرجية (β1, β2, β3) في اقترانها بالبروتين المنبه Gs.', c:true,
+    e:'جميع مستقبلات بيتا مقترنة بـ Gs ومفعلة للأدينيليل سيكلاز.' },
+  { id:111, s:'4.2', t:'tf', q:'يؤدي تنبيه مستقبلات بيتا-1 في الخلايا المجاورة للكبيبات الكلوية إلى تثبيط تحرر إنزيم الرينين.', c:false,
+    e:'تنبيه β1 في الخلايا المجاورة للكبيبات الكلوية يؤدي إلى زيادة تحرر إنزيم الرينين، وليس تثبيطه.' },
+  { id:112, s:'4.2', t:'tf', q:'تتواجد مستقبلات بيتا-3 نوعياً في النسيج الشحمي وتعمل على تنشيط عملية تحلل الدسم (Lipolysis).', c:true,
+    e:'β3 تتواجد في النسيج الشحمي وتزيد تحلل الدسم عبر اقترانها بـ Gs.' },
+  { id:113, s:'4.2', t:'tf', q:'يؤدي تنبيه مستقبلات بيتا-2 إلى ارتخاء العضلات الملساء في كل من الرحم والأمعاء وجدار المثانة.', c:true,
+    e:'تنبيه β2 يحدث ارتخاءً في عضلة الرحم والعضلات الملساء المعوية وجدار المثانة.' },
+  { id:114, s:'4.2', t:'tf', q:'تسبب مستقبلات بيتا-2 في الكبد تحلل الغليكوجين مما يساهم في رفع مستوى سكر الدم أثناء التنبيه الودي.', c:true,
+    e:'تأثير β2 في الكبد هو تحلل الغليكوجين ورفع سكر الدم لتزويد الجسم بالطاقة السريعة.' },
+  { id:115, s:'4.2', t:'tf', q:'يؤدي تفعيل مستقبلات بيتا-2 في الأوعية الدموية المغذية للعضلات الهيكلية إلى انقباضها الشديد وتقليل ترويتها.', c:false,
+    e:'تأثير β2 في أوعية العضلات الهيكلية هو الارتخاء والتوسع الوعائي لرفع تدفق الدم أثناء التمارين والشدة.' },
+  { id:116, s:'4.3', t:'tf', q:'تضم الكاتيكولامينات الداخلية كلاً من الأبينفرين (الأدرينالين) والنورأبينفرين والدوبامين.', c:true,
+    e:'الكاتيكولامينات الداخلية تشمل الأبينفرين والنورأبينفرين والدوبامين.' },
+  { id:117, s:'4.3', t:'tf', q:'يُعد دواء فينيل إفرين (Phenylephrine) مثالاً نموذجياً على الناهضات المباشرة النوعية لمستقبلات ألفا-2.', c:false,
+    e:'فينيل إفرين ناهض نوعي لمستقبلات α1، بينما ميثيل دوبا ناهض لمستقبلات α2.' },
+  { id:118, s:'4.3', t:'tf', q:'يُصنف كل من الدوبوتامين والإيزوبرينالين ضمن مجموعة الكاتيكولامينات الصنعية مباشرة التأثير.', c:true,
+    e:'المصدر يدرج الإيزوبرينالين والدوبوتامين ككاتيكولامينات صنعية ذات تأثير مباشر.' },
+  { id:119, s:'4.3', t:'tf', q:'يُفرز الأدرينالين من لب الغدة الكظرية بنسبة 80% ويُعد الناقل العصبي الرئيسي للودي.', c:true,
+    e:'الأدرينالين هو الناقل الرئيسي للودي، ويُفرز من الأعصاب بعد العقدة ومن لب الكظر بنسبة 80%.' },
+  { id:120, s:'4.3', t:'tf', q:'يؤدي الأدرينالين إلى تقبض أوعية الجلد والأحشاء عبر α1، وتوسع أوعية العضلات الهيكلية عبر β2.', c:true,
+    e:'تتقبض أوعية الجلد والأحشاء بتأثير α1، بينما تتوسع أوعية العضلات الهيكلية بتأثير β2.' },
+  { id:121, s:'4.3', t:'tf', q:'تؤدي الجرعات العالية من الأدرينالين إلى زيادة الضغط الانقباضي مع نقصان طفيف في الانبساطي.', c:true,
+    e:'المصدر ينص على أن الجرعات العالية تزيد الضغط الانقباضي مع نقصان طفيف في الضغط الانبساطي.' },
+  { id:122, s:'4.3', t:'tf', q:'يسهم تفعيل مستقبلات بيتا-1 في الخلايا الكلوية بواسطة الأدرينالين في تحفيز إفراز إنزيم الرينين.', c:true,
+    e:'تفعيل β1 في الخلايا المجاورة للكبيبات الكلوية يحفز إفراز الرينين وتنشيط جملة رينين–أنجيوتنسين.' },
+  { id:123, s:'4.3', t:'tf', q:'يمتلك مركب الأنجيوتنسين المتشكل قوة تقبض وعائي تفوق قوة الأدرينالين بحوالي 70 مرة.', c:true,
+    e:'المصدر ينص صراحة على أن الأنجيوتنسين مقبض وعائي يفوق قوة الأدرينالين بحوالي 70 مرة.' },
+  { id:124, s:'4.3', t:'tf', q:'ينتج الارتفاع الشرياني للأدرينالين عن التقبض الوعائي فقط دون أي مشاركة لجملة رينين–أنجيوتنسين.', c:false,
+    e:'هناك قوتان متكاملتان: تقبض α1 الوعائي، والمشاركة الفعالة لجملة رينين–أنجيوتنسين عبر تنشيط β1 الكلوي.' },
+  { id:125, s:'4.3', t:'tf', q:'يزيد الدوبوتامين قلوصية القلب بدرجة كبيرة ويزيد النبض بدرجة أقل من زيادة القلوصية.', c:true,
+    e:'الدوبوتامين يزيد قلوصية القلب بدرجة كبيرة، ويزيد معدل الضربات بدرجة أقل من زيادة القلوصية.' },
+  { id:126, s:'4.3', t:'tf', q:'يُعد الرجفان الأذيني مضاد استطباب صريحاً لاستعمال الدوبوتامين لتسريعه النقل عبر العقدة AV.', c:true,
+    e:'الدوبوتامين يزيد سرعة التوصيل عبر العقدة الأذينية البطينية؛ لذا يُمنع إعطاؤه لمرضى الرجفان الأذيني.' },
+  { id:127, s:'4.3', t:'tf', q:'يمتلك الدوبوتامين فترة تأثير مديدة تصل إلى 6 ساعات ويُعطى كأقراص فموية للقصور القلبي المزمن.', c:false,
+    e:'فترة تأثيره قصيرة جداً (حوالي دقيقتين) ويُعطى بالتسريب الوريدي كعلاج إسعافي، وليس أقراصاً فموية.' },
+  { id:128, s:'4.3', t:'tf', q:'لا ترتبط الناهضات الأدرينيرجية غير المباشرة بالمستقبلات بعد المشبكية بل تزيد تحرر النواقل.', c:true,
+    e:'الناهضات غير المباشرة لا ترتبط بالمستقبلات بعد المشبكية وإنما تعزز تحرر النواقل من النهايات قبل المشبكية.' },
+  { id:129, s:'4.3', t:'tf', q:'يُعد التيرامين (Tyramine) والأمفيتامين من الأمثلة البارزة على الناهضات الأدرينيرجية غير المباشرة.', c:true,
+    e:'المصدر يدرج الأمفيتامين والتيرامين كأهم أمثلة الناهضات غير المباشرة.' },
+  { id:130, s:'4.3', t:'tf', q:'يمتلك دواء الإيفيدرين تأثيراً مختلطاً يجمع بين التنبيه المباشر للمستقبل وتحرير النورأدرينالين.', c:true,
+    e:'الإيفيدرين ناهض مختلط يجمع بين تحفيز المستقبلات مباشرة وتعزيز تحرر النورأدرينالين.' },
+  { id:131, s:'4.4', t:'tf', q:'يُصنف دواء الأتينولول (Atenolol) كحاجب نوعي وانتقائي لمستقبلات بيتا-1 القلبية (Cardioselective).', c:true,
+    e:'الأتينولول يمثل فئة الحاجبات الانتقائية لـ β1 (Cardioselective).' },
+  { id:132, s:'4.4', t:'tf', q:'يحظر دواء البروبرانولول (Propranolol) كلاً من مستقبلات بيتا-1 وبيتا-2 دون انتقائية لأحدهما.', c:true,
+    e:'البروبرانولول حاجب غير انتقائي لـ β يحظر كلاً من β1 وβ2.' },
+  { id:133, s:'4.4', t:'tf', q:'تؤدي حاصرات بيتا-1 القلبية إلى زيادة قلوصية القلب ورفع النتاج القلبي كاستجابة تعويضية مبكرة.', c:false,
+    e:'حظر β1 يؤدي إلى نقص قلوصية العضلة القلبية وخفض النتاج القلبي مما يخفض ضغط الدم، وليس زيادتهما.' },
+  { id:134, s:'4.5', t:'tf', q:'يُسجل النظم القلبي الطبيعي المرجعي لقلب الضفدع في التجربة العملية لمدة دقيقة كاملة.', c:true,
+    e:'الخطوة الثانية تنص على عد ضربات القلب الطبيعية خلال دقيقة كاملة.' },
+  { id:135, s:'4.5', t:'tf', q:'تُعتبر جرعة الأدرينالين مؤثرة على قلب الضفدع إذا رفعت النبض بمقدار 5 إلى 10 ضربات/دقيقة.', c:true,
+    e:'الجرعة مؤثرة إذا ازداد عدد الضربات بمقدار 5 – 10 ضربات/دقيقة.' },
+  { id:136, s:'4.5', t:'tf', q:'عند فشل جرعة 0.1 مل في تحقيق التأثير المطلوب، يُحقن الأدرينالين بجرعة 0.2 مل فوراً دون غسل.', c:false,
+    e:'يجب غسل القلب جيداً بمحلول رينجر وتسجيل النظم الطبيعي لدقيقة قبل إضافة 0.2 مل.' },
+  { id:137, s:'4.5', t:'tf', q:'تُحدد الجرعة الحاجبة من حاصرات بيتا بضعف الجرعة المؤثرة للأدرينالين (أي 0.4 مل مقابل 0.2 مل).', c:true,
+    e:'عند كون 0.2 مل هي الجرعة المؤثرة، تكون الجرعة الحاجبة 0.4 مل، أي ضعفها.' },
+  { id:138, s:'4.5', t:'tf', q:'يُنتظر مدة دقيقتين كاملتين بعد تطبيق الحاجب الأدرينيرجي قبل الشروع في عد ضربات القلب.', c:true,
+    e:'المصدر يحدد الانتظار دقيقتين بعد إضافة الحاجب ثم تسجيل الضربات.' },
+  { id:139, s:'4.5', t:'tf', q:'ينتج التباطؤ القلبي الملاحظ بعد إضافة الحاجب عن حظر المقوية الودية وسيطرة نظير الودي.', c:true,
+    e:'سبب التباطؤ هو حظر التأثير الودي وسيطرة الجهاز نظير الودي على القلب.' },
+  { id:140, s:'4.5', t:'tf', q:'يُضاف الحاجب الأدرينيرجي دفعة سريعة واحدة للتحقق من قدرة العضلة القلبية على تحمل الصدمة.', c:false,
+    e:'الحاجب يُضاف قطرة فقطرة وببطء شديد كي لا يتوقف القلب فجأة.' },
+  { id:141, s:'4.5', t:'tf', q:'عند توقف القلب بفعل الحاجب، يُغسل فوراً بمحلول رينجر المغذي لاستعادة النبض وتسجيل النظم.', c:true,
+    e:'خطوة الإسعاف هي الغسل الفوري والجيد بمحلول رينجر المغذي لاستعادة النبض الطبيعي ثم تسجيل النظم.' },
+  { id:142, s:'4.5', t:'tf', q:'بعد استعادة نبض القلب المتوقف، تُعاد إضافة الحاجب بنفس الجرعة السابقة وبسرعة لضمان الحجب.', c:false,
+    e:'تُعاد إضافة الحاجب بعد تخفيض جرعته قليلاً وببطء شديد لتجنب توقف العضلة القلبية مجدداً.' }
+];
+</script>
+<script>
+/* ================= بيانات المطابقة والبطاقات ================= */
+const MATCHING = [
+  { s:'4.1', title:'مقارنة الخصائص الفسيولوجية والتشريحية للجهاز العصبي الودي',
+    pairs:[
+      ['المنشأ في الجهاز العصبي المركزي','المنطقتان الصدرية والقطنية للنخاع'],
+      ['طول العصبونات قبل العقدية','ألياف قصيرة قريبة من النخاع'],
+      ['طول العصبونات بعد العقدية','ألياف طويلة تنتهي بالأعضاء'],
+      ['تأثير الودي على الأوعية الدموية الجلدية','تقليل تدفق الدم وإحداث التقبض'],
+      ['تأثير الودي على القصبات الهوائية','ارتخاء العضلات الملساء والتوسع']
+    ]},
+  { s:'4.2', title:'التأثيرات النسيجية الناتجة عن تنبيه مستقبلات ألفا-1 (α1)',
+    pairs:[
+      ['العضلات الملساء الوعائية (غير الهيكلية)','تقلص حاد وإحداث تقبض وعائي'],
+      ['العضلة الشعاعية لقزحية العين','تقلص يؤدي لتوسع الحدقة'],
+      ['مصرة المثانة والمصرة المعوية','تقلص وإمساك للبول والفضلات'],
+      ['العضلات الناصبة للأشعار','تقلص يؤدي لانتصاب الأشعار']
+    ]},
+  { s:'4.2', title:'توزع مستقبلات ألفا-2 (α2) وتأثيراتها الفسيولوجية',
+    pairs:[
+      ['النهايات العصبية قبل المشبكية','تثبيط تحرر النورأدرينالين بالارتجاع'],
+      ['خلايا جزر لانغرهانس في البنكرياس','تثبيط تحرر وإفراز هرمون الأنسولين'],
+      ['الصفيحات الدموية','تنشيط وتحفيز تجمع وتكدس الصفيحات'],
+      ['النسيج الشحمي','تثبيط عملية تحلل الشحوم وتفككها']
+    ]},
+  { s:'4.2', title:'مقارنة وظائف وتوزع مستقبلات بيتا-1 وبيتا-3 الأدرينيرجية',
+    pairs:[
+      ['عضلة القلب (العقدة والأذينات والبطينات)','β1: زيادة قوة التقلص ومعدل النبض'],
+      ['الخلايا المجاورة للكبيبات الكلوية','β1: تحفيز إفراز وتحرر إنزيم الرينين'],
+      ['النسيج الشحمي لتحرير الأحماض الدهنية','β3: تنشيط زيادة تحلل الدسم بالخلايا']
+    ]},
+  { s:'4.2', title:'الاستجابات العضوية لتنبيه مستقبلات بيتا-2 (β2)',
+    pairs:[
+      ['القصبات الهوائية التنفسية','ارتخاء العضلات الملساء وتوسع المسالك'],
+      ['الأوعية الدموية للعضلات الهيكلية','ارتخاء العضلات الوعائية وحدوث التوسع'],
+      ['عضلة الرحم وجدار المثانة والأمعاء','ارتخاء العضلات الملساء وتراجع التقلص'],
+      ['خلايا الكبد الاستقلابية','تحلل الغليكوجين الكبدي ورفع سكر الدم']
+    ]},
+  { s:'4.3', title:'تصنيف الأدوية الأدرينيرجية حسب آلية التأثير والنوعية',
+    pairs:[
+      ['الأدرينالين والنورأدرينالين','كاتيكولامينات داخلية المنشأ مباشرة'],
+      ['الدوبوتامين والإيزوبرينالين','كاتيكولامينات صنعية مباشرة التأثير'],
+      ['فينيل إفرين (Phenylephrine)','ناهض نوعي مباشر لمستقبلات ألفا-1'],
+      ['ألبوتيرول وتيربوتالين','ناهضات نوعية مباشرة لمستقبلات بيتا-2'],
+      ['الأمفيتامين والتيرامين','ناهضات أدرينيرجية غير مباشرة التأثير']
+    ]},
+  { s:'4.3', title:'تأثيرات الأدرينالين على الأعضاء بحسب نوع المستقبل والجرعة',
+    pairs:[
+      ['عضلة القلب (مستقبلات β1)','زيادة القلوصية ومعدل النبض والنتاج'],
+      ['أوعية الجلد والأحشاء (مستقبلات α1)','تقبض وعائي يقلل من تدفق الدم إليها'],
+      ['أوعية العضلات الهيكلية (مستقبلات β2)','توسع وعائي يرفع تدفق الدم للجهد'],
+      ['الجرعات المنخفضة من الأدرينالين','سيادة تأثيرات بيتا وحدوث توسع وعائي'],
+      ['الجرعات العالية من الأدرينالين','سيادة تأثيرات ألفا وحدوث تقبض شامل']
+    ]},
+  { s:'4.3', title:'مكونات وتفاصيل آلية رفع الضغط بالأدرينالين',
+    pairs:[
+      ['مستقبلات ألفا-1 (α1) الوعائية','تقبض وعائي محيطي مباشر وشديد'],
+      ['مستقبلات بيتا-1 (β1) الكلوية','تحفيز إفراز الرينين وتفعيل جملته'],
+      ['مركب الأنجيوتنسين الناتج','مقبض وعائي جهازي هائل القوة'],
+      ['القيمة المضاعفة لقوة الأنجيوتنسين','يفوق قوة الأدرينالين بـ 70 مرة']
+    ]},
+  { s:'4.3', title:'الخصائص الدوائية والسريرية لعقار دوبوتامين (Dobutamine)',
+    pairs:[
+      ['التصنيف والنوعية المستقبلية','كاتيكولامين صنعي نوعي لمستقبلات β1'],
+      ['التأثير على القلوصية والنبض','زيادة القلوصية بدرجة تفوق النبض'],
+      ['التأثير على العقدة الأذينية البطينية','تسريع التوصيل عبر عقدة AV'],
+      ['مانع الاستعمال الرئيسي','الرجفان الأذيني (Atrial fibrillation)'],
+      ['طريقة الإعطاء وفترة التأثير','تسريب وريدي إسعافي لمدة دقيقتين']
+    ]},
+  { s:'4.3', title:'مقارنة أصناف الناهضات الأدرينيرجية حسب نمط التفاعل المشبكي',
+    pairs:[
+      ['الأدرينالين والدوبوتامين','ناهضات مباشرة ترتبط بالمستقبلات وتفعلها'],
+      ['الأمفيتامين والتيرامين','ناهضات غير مباشرة تعزز تحرر النواقل'],
+      ['الإيفيدرين (Ephedrine)','ناهضات مختلطة تجمع التأثير المباشر وغير المباشر']
+    ]},
+  { s:'4.4', title:'مقارنة أصناف حاصرات بيتا الأدرينيرجية',
+    pairs:[
+      ['أتينولول (Atenolol)','حاجب انتقائي للقلب يحظر مستقبلات β1'],
+      ['بروبرانولول (Propranolol)','حاجب غير انتقائي يحظر β1 و β2 معاً'],
+      ['التأثير الفسيولوجي لحظر β1','نقص قلوصية القلب وخفض النتاج والضغط']
+    ]},
+  { s:'4.5', title:'تسلسل خطوات تحديد الجرعة المؤثرة للأدرينالين على قلب الضفدع',
+    pairs:[
+      ['المرحلة الأولى: التحضير الأولي','تنخيع وتشريح الضفدع لكشف القلب'],
+      ['المرحلة الثانية: التسجيل المرجعي','عد ضربات القلب الطبيعية لمدة دقيقة'],
+      ['المرحلة الثالثة: اختبار جرعة 0.1 مل','تقييم حدوث زيادة بمقدار 5-10 ضربات'],
+      ['المرحلة الرابعة: في حال عدم الاستجابة','غسل برينجر وتسجيل دقيقة ثم تجربة 0.2 مل']
+    ]},
+  { s:'4.5', title:'حسابات وملاحظات تحديد الجرعة الحاجبة على قلب الضفدع',
+    pairs:[
+      ['الجرعة المؤثرة للأدرينالين (افتراضياً)','0.2 مل من محلول الأدرينالين'],
+      ['حجم الجرعة الحاجبة المقررة','0.4 مل (ضعف الجرعة المؤثرة)'],
+      ['طريقة إضافة محلول الحاجب','قطرة فقطرة وببطء شديد للغاية'],
+      ['زمن الانتظار قبل عد الضربات','الانتظار لمدة دقيقتين كاملتين'],
+      ['التغير الملاحظ في نظم القلب','تباطؤ النبض لسيطرة نظير الودي']
+    ]},
+  { s:'4.5', title:'بروتوكول التعامل الإسعافي والوقائي مع قلب الضفدع أثناء حظر بيتا',
+    pairs:[
+      ['طريقة إضافة الحاجب الأدرينيرجي','إضافة المحلول قطرة فقطرة ببطء شديد'],
+      ['الهدف الوقائي من الإضافة البطيئة','منع التوقف المفاجئ للعضلة القلبية'],
+      ['الإجراء الإسعافي الأولي عند توقف القلب','الغسل الفوري والجيد بمحلول رينجر'],
+      ['الخطوة اللاحقة بعد استعادة النظم الطبيعي','إعادة تطبيق الحاجب بجرعة مخفضة وببطء']
+    ]}
+];
+
+const CARDS = [
+  { s:'4.1', front:'ما هو المنشأ التشريحي الرئيسي للعصبونات الودية قبل العقدية وكيف تتوزع عقدها؟',
+    back:'تنشأ من المنطقتين الصدرية والقطنية في النخاع الشوكي، وتتشابك محاورها قبل العقدية القصيرة في سلسلتين من العقد العصبية تتوضعان على كل جانب من جانبي النخاع.' },
+  { s:'4.1', front:'ما هي التأثيرات الفسيولوجية الأربعة الرئيسية لتفعيل الجهاز العصبي الودي في حالات الشدة؟',
+    back:'1. زيادة نتاج القلب. 2. تحريك مخازن الطاقة. 3. توسع الحدقة والقصبات التنفسية. 4. زيادة تدفق الدم للعضلات الهيكلية والقلب، وإنقاصه للجلد والأعضاء الداخلية.' },
+  { s:'4.2', front:'ما هو نوع بروتين G المقترن بمستقبلات α1 وما هو تأثيره على الأوعية الدموية؟',
+    back:'مقترنة بالبروتين Gq؛ وتنبيهها يسبب تقلص العضلات الملساء الوعائية وحدوث تقبض وعائي في كافة الأوعية (عدا تلك المغذية للعضلات الهيكلية).' },
+  { s:'4.2', front:'كيف تميز فسيولوجياً بين آلية توسع الحدقة الودية وتوسع الحدقة بمضادات الموسكارين؟',
+    back:'التوسع الودي ينتج عن تقلص إيجابي للعضلة الشعاعية بتنبيه مستقبلات α1، بينما التوسع بمضادات الموسكارين ينتج عن شلل العضلة الدائرية بحظر مستقبلات M3.' },
+  { s:'4.2', front:'ما هو الدور التنظيمي لمستقبلات α2 قبل المشبكية في النقل العصبي الأدرينيرجي؟',
+    back:'تعمل كحساسات تلقيم راجع سلبي؛ إذ يؤدي ارتباط النورأدرينالين المتحرر بها إلى تفعيل Gi وتثبيط المزيد من تحرر النورأدرينالين من النهاية العصبية.' },
+  { s:'4.2', front:'ما الفرق بين تأثير مستقبلات α2 ومستقبلات β3 على النسيج الشحمي؟',
+    back:'تنبيه مستقبلات α2 (عبر Gi) يثبط تحلل الشحوم، بينما تنبيه مستقبلات β3 (عبر Gs) يزيد من تحلل الدسم (Lipolysis).' },
+  { s:'4.2', front:'ما هي التأثيرات الفسيولوجية الناتجة عن تنبيه مستقبلات β1 في القلب والكلى؟',
+    back:'في القلب: زيادة قوة تقلص العضلة القلبية (Inotropy) وزيادة معدل النبض (Chronotropy). وفي الكلى: زيادة تحرر إنزيم الرينين المنشط لجملة الضغط.' },
+  { s:'4.2', front:'ما هو المسار الجزيئي الذي تشترك فيه مستقبلات بيتا الثلاث (β1, β2, β3)؟',
+    back:'الاقتران ببروتين Gs المنبه لتفعيل إنزيم الأدينيليل سيكلاز، ورفع تركيز المرسال الثانوي cAMP داخل الخلية.' },
+  { s:'4.2', front:'ما هي التأثيرات الفسيولوجية لمستقبلات β2 على العضلات الملساء الحشوية والوعائية؟',
+    back:'تحدث ارتخاءً وتوسعاً في: القصبات الهوائية، الأوعية المغذية للعضلات الهيكلية، عضلة الرحم، جدار المثانة، والعضلات الملساء المعوية.' },
+  { s:'4.2', front:'قارن بين تأثير مستقبلات α1 وتأثير مستقبلات β2 على قطر الأوعية الدموية.',
+    back:'تنبيه α1 يقبض الأوعية الدموية في الجلد والأحشاء لرفع المقاومة، بينما تنبيه β2 يوسع الأوعية الدموية في العضلات الهيكلية لزيادة ترويتها.' },
+  { s:'4.3', front:'ما هي المجموعات الدوائية الثلاث للناهضات الأدرينيرجية المباشرة؟',
+    back:'1. الكاتيكولامينات الداخلية (أدرينالين، نورأدرينالين، دوبامين). 2. الكاتيكولامينات الصنعية (إيزوبرينالين، دوبوتامين). 3. الناهضات النوعية (α1: فينيل إفرين، α2: ميثيل دوبا، β2: ألبوتيرول وتيربوتالين).' },
+  { s:'4.3', front:'ما هو الفرق الجوهري في آلية العمل بين الناهضات المباشرة وغير المباشرة؟',
+    back:'الناهضات المباشرة ترتبط بالمستقبلات وتفعلها مباشرة، بينما غير المباشرة لا ترتبط بالمستقبلات بل تعزز تحرر النواقل من النهايات قبل المشبكية.' },
+  { s:'4.3', front:'كيف يوزع الأدرينالين تدفق الدم بين الأحشاء والعضلات الهيكلية؟',
+    back:'يقبض أوعية الجلد والأحشاء بتنبيه مستقبلات α1 مقللاً تدفق الدم لها، ويوسع أوعية العضلات الهيكلية بتنبيه مستقبلات β2 لرفع التروية أثناء النشاط والجهد.' },
+  { s:'4.3', front:'ما هو الفرق في التأثير الوعائي بين الجرعات المنخفضة والعالية من الأدرينالين؟',
+    back:'بالجرعات المنخفضة: تسود مستقبلات β الوعائية (توسع وانخفاض المقاومة). بالجرعات العالية: تسود مستقبلات α الوعائية (تقبض وعائي عام وارتفاع الضغط).' },
+  { s:'4.3', front:'ما هما الآليتان اللتان يعتمد عليهما الأدرينالين لرفع الضغط الشرياني؟',
+    back:'1. تأثير مباشر على مستقبلات α1 يحدث تقبضاً وعائياً محيطياً. 2. تأثير مباشر على مستقبلات β1 في الكلى يحفز إفراز الرينين وتفعيل جملة رينين-أنجيوتنسين.' },
+  { s:'4.3', front:'ما هي الميزة الفسيولوجية لمركب الأنجيوتنسين مقارنة بالأدرينالين؟',
+    back:'يُعد الأنجيوتنسين المتولد عن تنشيط الرينين مقبضاً وعائياً فائق الفعالية يفوق قوة الأدرينالين التقبضية بحوالي 70 مرة.' },
+  { s:'4.3', front:'ما هي الميزة الفسيولوجية لتأثير الدوبوتامين على العضلة القلبية ومعدل النبض؟',
+    back:'يمتلك تأثيراً إيجابياً قوياً على القلوصية (Inotropy) بدرجة كبيرة تفوق بكثير تأثيره على زيادة معدل ضربات القلب (Chronotropy).' },
+  { s:'4.3', front:'ما هي الاستخدامات الإسعافية للدوبوتامين ولماذا يُعطى بالتسريب الوريدي؟',
+    back:'يُستخدم إسعافياً في الفشل القلبي الاحتقاني والصدمة القلبية؛ ويُعطى بالتسريب الوريدي لقصر فترة تأثيره البالغة حوالي دقيقتين فقط.' },
+  { s:'4.3', front:'ما هي آلية تأثير الأمفيتامين والتيرامين في المشبك الأدرينيرجي؟',
+    back:'ناهضات غير مباشرة؛ تعزز تحرر النورأدرينالين من الحويصلات في النهايات العصبية قبل المشبكية دون الارتباط المباشر بالمستقبلات بعد المشبكية.' },
+  { s:'4.3', front:'لماذا يُطلق على الإيفيدرين تسمية ناهض أدرينيرجي مختلط (Mixed-action)؟',
+    back:'لأنه يمتلك آلية عمل مزدوجة: ينبه المستقبلات الأدرينيرجية بعد المشبكية مباشرة، وفي الوقت نفسه يعزز تحرر النورأدرينالين من النهايات قبل المشبكية.' },
+  { s:'4.4', front:'ما هي الفئتان الرئيسيتان للحاجبات الأدرينيرجية لمستقبلات بيتا مع ذكر مثال لكل منهما؟',
+    back:'1. حاجبات انتقائية لـ β1 (Cardioselective) مثل الأتينولول. 2. حاجبات غير انتقائية لـ β تحظر β1 و β2 مثل البروبرانولول.' },
+  { s:'4.4', front:'كيف تفسر سريرياً انخفاض ضغط الدم الناتج عن إعطاء حاصرات بيتا-1؟',
+    back:'بحظر مستقبلات β1 في العضلة القلبية، مما يقلل من قلوصية القلب ويخفض النتاج القلبي (Cardiac Output)، فينخفض الضغط الشرياني تبعاً لذلك.' },
+  { s:'4.5', front:'ما هو معيار الجرعة المؤثرة للأدرينالين في التجربة العملية لقلب الضفدع؟',
+    back:'أن تؤدي إضافة الجرعة (بدءاً بـ 0.1 مل) إلى زيادة عدد ضربات القلب بمقدار 5 إلى 10 ضربات في الدقيقة مقارنة بالنبض المرجعي الطبيعي.' },
+  { s:'4.5', front:'ما الإجراء المتبع عند الرغبة في زيادة جرعة الأدرينالين من 0.1 إلى 0.2 مل؟',
+    back:'يُغسل القلب جيداً بمحلول رينجر، ويُنتظر حتى يستقر النظم الطبيعي ويُسجل لمدة دقيقة كاملة، ثم تُضاف جرعة 0.2 مل لتسجيل الاستجابة.' },
+  { s:'4.5', front:'كيف تُحسب الجرعة الحاجبة لحاصرات بيتا في تجربة قلب الضفدع؟',
+    back:'تكون ضعف الجرعة المؤثرة من الأدرينالين؛ فإذا كانت المؤثرة 0.2 مل، فإن الجرعة الحاجبة المقررة هي 0.4 مل تُضاف قطرة فقطرة ببطء شديد.' },
+  { s:'4.5', front:'لماذا تتباطأ ضربات قلب الضفدع بعد تطبيق الحاجب الأدرينيرجي والانتظار دقيقتين؟',
+    back:'بسبب حظر التأثير والتنبيه الودي القلبي، مما يؤدي إلى سيادة التأثير التثبيطي للجهاز نظير الودي على العضلة القلبية.' },
+  { s:'4.5', front:'ما هي القاعدة الذهبية لإضافة الحاجبات الأدرينيرجية على قلب الضفدع؟',
+    back:'تُضاف قطرة فقطرة وببطء شديد جداً؛ لتجنب الإحصار القلبي المفاجئ وتوقف العضلة القلبية عن النبض.' },
+  { s:'4.5', front:'ما هي خطوات الإنعاش المخبري عند توقف قلب الضفدع نتيجة جرعة الحاجب؟',
+    back:'1. الغسل الفوري والوفير بمحلول رينجر المغذي لاستعادة النبض. 2. تسجيل النظم الطبيعي بعد استقراره. 3. إعادة إضافة الحاجب بجرعة مخفضة وببطء شديد.' }
+];
+</script>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LET = ['أ','ب','ج','د','هـ','و'];
+  const RING = 2 * Math.PI * 54;
+
+  const state = {
+    scope:'all', pool:[], i:0, correct:0, streak:0, best:0,
+    wrong:[], results:[], answered:false, timer:null, start:0, mode:'full'
+  };
+
+  const mt = {
+    idx:0, score:0, solvedSet:new Set(), bank:[], assign:{}, status:{},
+    selected:null, solved:false, msg:null, done:false
+  };
+
+  const fc = { deck: CARDS.slice(), idx:0, flipped:false };
+
+  /* ---------- أدوات عامة ---------- */
+  function shuffleArr(a){
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function allQuestions(){
+    return MCQS.concat(TFS).slice().sort((a,b)=>{
+      if(a.s !== b.s) return a.s.localeCompare(b.s);
+      if(a.t !== b.t) return a.t === 'mcq' ? -1 : 1;
+      return a.id - b.id;
+    });
+  }
+  function prepareQuestion(q){
+    if(q.t !== 'mcq') return q;
+    const opts = q.o.map((text, i)=>({ text, ok:i === q.c }));
+    shuffleArr(opts);
+    return Object.assign({}, q, {
+      o: opts.map(x=>x.text),
+      c: opts.findIndex(x=>x.ok)
+    });
+  }
+  function filteredQuestions(){
+    const arr = allQuestions();
+    return state.scope === 'all' ? arr : arr.filter(q=>q.s === state.scope);
+  }
+  function fmtTime(ms){
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function correctText(q){
+    if(q.t === 'tf') return q.c ? 'صح' : 'خطأ';
+    return q.o[q.c];
+  }
+  function sectionName(s){ return SECTIONS[s] || ''; }
+
+  function showScreen(name){
+    ['home','quiz','result','match','fc'].forEach(s=>{
+      const el = $('screen-' + s);
+      if(el) el.hidden = (s !== name);
+    });
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  function updateScopeCount(){
+    const n = filteredQuestions().length;
+    const label = n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n + ' سؤالاً';
+    $('scopeCount').textContent = label;
+  }
+
+  /* ---------- الإقلاع ---------- */
+  function init(){
+    const total = MCQS.length + TFS.length;
+    $('qsQuestions').textContent = total;
+    $('qtotal').textContent = total;
+    $('qof').textContent = total;
+    $('mtotal').textContent = MATCHING.length;
+    updateScopeCount();
+
+    document.querySelectorAll('.scope').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.scope').forEach(b=>b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        state.scope = btn.dataset.scope;
+        updateScopeCount();
+      });
+    });
+  }
+
+  /* ---------- الاختبار ---------- */
+  window.startQuiz = function(list){
+    let pool;
+    if(list && list.length){
+      pool = list.map(prepareQuestion);
+    } else {
+      pool = filteredQuestions().map(prepareQuestion);
+    }
+    if(!pool.length) return;
+
+    state.pool = pool;
+    state.i = 0;
+    state.correct = 0;
+    state.streak = 0;
+    state.best = 0;
+    state.wrong = [];
+    state.results = [];
+    state.answered = false;
+    state.mode = (list && list.length) ? 'review' : 'full';
+    state.start = Date.now();
+
+    clearInterval(state.timer);
+    state.timer = setInterval(()=>{
+      $('qtimerVal').textContent = fmtTime(Date.now() - state.start);
+    }, 500);
+    $('qtimerVal').textContent = '00:00';
+    $('qstreakVal').textContent = '0';
+
+    showScreen('quiz');
+    renderQuestion();
+  };
+
+  window.goHome = function(){
+    clearInterval(state.timer);
+    showScreen('home');
+  };
+
+  window.retakeQuiz = function(){ startQuiz(); };
+
+  window.reviewWrong = function(){
+    if(!state.wrong.length) return;
+    startQuiz(state.wrong.map(w=>w.q));
+  };
+
+  function renderQuestion(){
+    const q = state.pool[state.i];
+    state.answered = false;
+
+    $('qidx').textContent = state.i + 1;
+    $('qtotal').textContent = state.pool.length;
+    $('qnum').textContent = state.i + 1;
+    $('qof').textContent = state.pool.length;
+    $('qbar').style.width = (state.i / state.pool.length * 100) + '%';
+    $('qtype').textContent = TYPE_LABEL[q.t] || 'سؤال';
+    $('qsection').textContent = q.s + ' — ' + sectionName(q.s);
+    $('qtext').innerHTML = q.q;
+    $('qfb').innerHTML = '';
+    $('qbody').innerHTML = '';
+    $('qactions').innerHTML = '';
+
+    const opts = q.t === 'tf' ? ['صح','خطأ'] : q.o;
+    opts.forEach((opt, idx)=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="k">' + (LET[idx] || '•') + '</span><span>' + opt + '</span><span class="mark"></span>';
+      b.onclick = ()=> selectSingle(idx, b);
+      $('qbody').appendChild(b);
+    });
+  }
+
+  function selectSingle(idx, btn){
+    if(state.answered) return;
+    const q = state.pool[state.i];
+    state.answered = true;
+
+    const correctIdx = q.t === 'tf' ? (q.c ? 0 : 1) : q.c;
+    const correct = idx === correctIdx;
+
+    $('qbody').querySelectorAll('.opt').forEach((b, i)=>{
+      b.disabled = true;
+      b.classList.add('dim');
+      if(i === correctIdx){
+        b.classList.remove('dim');
+        b.classList.add('correct');
+        b.querySelector('.mark').textContent = '✓';
+      }
+    });
+    if(!correct){
+      btn.classList.remove('dim');
+      btn.classList.add('wrong');
+      btn.querySelector('.mark').textContent = '✕';
+    }
+
+    const selected = q.t === 'tf' ? (idx === 0 ? 'صح' : 'خطأ') : q.o[idx];
+    record(q, correct, selected);
+    showFeedback(correct, q);
+  }
+
+  function record(q, correct, selected){
+    state.results.push({ q, correct });
+    if(correct){
+      state.correct++;
+      state.streak++;
+      if(state.streak > state.best) state.best = state.streak;
+    } else {
+      state.streak = 0;
+      state.wrong.push({ q, selected: selected || '—' });
+    }
+    $('qstreakVal').textContent = state.streak;
+  }
+
+  function showFeedback(correct, q){
+    const isLast = state.i === state.pool.length - 1;
+    const box = document.createElement('div');
+    box.className = 'fb ' + (correct ? 'ok' : 'no');
+    box.innerHTML =
+      '<div class="head">' + (correct ? '✓ إجابة صحيحة' : '✕ إجابة غير دقيقة') + '</div>' +
+      '<p class="exp">' + q.e + '</p>' +
+      (!correct ? '<p class="corr">الإجابة الصحيحة: ' + correctText(q) + '</p>' : '') +
+      '<div class="actions"><button class="btn ' + (correct ? 'btn-soft' : 'btn-line') + ' btn-sm">' +
+      (isLast ? 'عرض النتيجة النهائية' : 'السؤال التالي') + '</button></div>';
+    box.querySelector('button').onclick = nextQuestion;
+    $('qfb').appendChild(box);
+    if(!correct) box.classList.add('shake');
+    setTimeout(()=>box.scrollIntoView({ behavior:'smooth', block:'nearest' }), 80);
+  }
+
+  function nextQuestion(){
+    state.i++;
+    if(state.i >= state.pool.length) finish();
+    else renderQuestion();
+  }
+
+  /* ---------- النتائج ---------- */
+  function finish(){
+    clearInterval(state.timer);
+    const total = state.pool.length;
+    const percent = total ? Math.round(state.correct / total * 100) : 0;
+
+    $('ring').className = 'ring ' + (percent >= 80 ? 'high' : percent >= 60 ? 'mid' : 'low');
+    $('rpercent').textContent = percent + '%';
+    const fg = $('ringfg');
+    fg.style.strokeDashoffset = RING;
+    setTimeout(()=>{ fg.style.strokeDashoffset = RING * (1 - percent / 100); }, 100);
+
+    $('rCorrect').textContent = state.correct + ' / ' + total;
+    $('rWrong').textContent = total - state.correct;
+    $('rTime').textContent = fmtTime(Date.now() - state.start);
+    $('rStreak').textContent = state.best;
+
+    let title, msg;
+    if(percent === 100){
+      title = 'إتقان كامل 🏆';
+      msg = 'أجبت عن جميع الأسئلة بشكل صحيح. مستواك في المحاضرة ممتاز — ثبّت المعلومة بمراجعة سريعة ثم انتقل لموضوع جديد.';
+    } else if(percent >= 80){
+      title = 'أداء ممتاز';
+      msg = 'استيعابك للمحاضرة قوي جداً. راجع الأسئلة الخاطئة القليلة لتصل إلى الإتقان الكامل.';
+    } else if(percent >= 60){
+      title = 'جيد — يحتاج تثبيتاً';
+      msg = 'لديك أساس جيد، لكن هناك فجوات في بعض المفاهيم. راجع الأقسام ذات الأداء المنخفض ثم أعد الاختبار.';
+    } else {
+      title = 'يحتاج إعادة دراسة';
+      msg = 'النسبة منخفضة، وهذا طبيعي في أول محاولة. اقرأ مراجعة الأخطاء بعناية ثم أعد المحاولة — ستتحسن النتيجة بسرعة.';
+    }
+    $('rtitle').textContent = title;
+    $('rmsg').textContent = msg;
+
+    renderBreakdown();
+    renderWrong();
+
+    $('btnReview').hidden = state.wrong.length === 0;
+    $('wrongCard').hidden = state.wrong.length === 0;
+    $('wrongCount').textContent = state.wrong.length;
+
+    showScreen('result');
+  }
+
+  function renderBreakdown(){
+    const wrap = $('rbreak');
+    wrap.innerHTML = '';
+    const secs = [...new Set(state.results.map(r=>r.q.s))];
+    secs.forEach(s=>{
+      const items = state.results.filter(r=>r.q.s === s);
+      const ok = items.filter(r=>r.correct).length;
+      const p = Math.round(ok / items.length * 100);
+      const row = document.createElement('div');
+      row.className = 'bdrow';
+      row.innerHTML =
+        '<span>' + s + '</span>' +
+        '<span class="bdtrack"><span class="bdfill ' + (p >= 80 ? 'high' : p >= 50 ? '' : 'low') + '" style="width:' + p + '%"></span></span>' +
+        '<span class="bdval">' + ok + '/' + items.length + '</span>';
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderWrong(){
+    const wrap = $('wrongList');
+    wrap.innerHTML = '';
+    if(!state.wrong.length){
+      wrap.innerHTML = '<p style="color:#6EE7B7;margin:0;font-size:13.5px">✓ لا توجد إجابات خاطئة — أداء كامل.</p>';
+      return;
+    }
+    state.wrong.forEach(w=>{
+      const d = document.createElement('div');
+      d.className = 'review-item';
+      d.innerHTML =
+        '<p class="rq">' + w.q.q + '</p>' +
+        '<p class="ra">إجابتك: ' + (w.selected || '—') + '</p>' +
+        '<p class="rc">الصحيحة: ' + correctText(w.q) + '</p>' +
+        '<p class="re">' + w.q.e + '</p>';
+      wrap.appendChild(d);
+    });
+  }
+
+  /* ---------- المطابقة ---------- */
+  function resetExercise(){
+    const ex = MATCHING[mt.idx];
+    mt.bank = shuffleArr(ex.pairs.map(p=>p[1]));
+    mt.assign = {};
+    mt.status = {};
+    mt.selected = null;
+    mt.solved = mt.solvedSet.has(mt.idx);
+    mt.msg = null;
+  }
+
+  window.openMatching = function(){
+    mt.idx = 0;
+    mt.score = 0;
+    mt.solvedSet = new Set();
+    mt.done = false;
+    $('matchDone').hidden = true;
+    $('matchBody').hidden = false;
+    resetExercise();
+    showScreen('match');
+    renderMatch();
+  };
+
+  function nextMatch(){
+    if(mt.idx >= MATCHING.length - 1){
+      showMatchSummary();
+      return;
+    }
+    mt.idx++;
+    resetExercise();
+    renderMatch();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  function skipMatch(){
+    mt.msg = null;
+    nextMatch();
+  }
+
+  function renderMatch(){
+    const ex = MATCHING[mt.idx];
+    const used = new Set(Object.values(mt.assign));
+
+    $('mcount').textContent = mt.idx + 1;
+    $('mtotal').textContent = MATCHING.length;
+    $('mscore').textContent = mt.score;
+    $('mbar').style.width = ((mt.idx + 1) / MATCHING.length * 100) + '%';
+
+    const body = $('matchBody');
+    body.innerHTML = '';
+    const card = document.createElement('div');
+    card.className = 'card match-card card--accent emerald';
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML =
+      '<span class="tag" style="color:#6EE7B7;border-color:rgba(52,211,153,.5)">تمرين ' + (mt.idx + 1) + ' / ' + MATCHING.length + '</span>' +
+      '<span class="chip">' + ex.s + ' — ' + sectionName(ex.s) + '</span>';
+    card.appendChild(head);
+
+    const title = document.createElement('h2');
+    title.className = 'match-title';
+    title.textContent = ex.title;
+    card.appendChild(title);
+
+    const hint = document.createElement('p');
+    hint.className = 'match-hint';
+    hint.textContent = 'اسحب العنصر إلى الفراغ المناسب، أو اضغط العنصر ثم اضغط الفراغ. لتصحيح اختيار خاطئ اضغط الفراغ نفسه لإفراغه.';
+    card.appendChild(hint);
+
+    const bankLabel = document.createElement('p');
+    bankLabel.className = 'bank-label';
+    bankLabel.innerHTML =
+      '<svg class="ico-sm" aria-hidden="true"><use href="#i-shuffle"/></svg> بنك العناصر — اختر أو اسحب';
+    card.appendChild(bankLabel);
+
+    const bank = document.createElement('div');
+    bank.className = 'match-bank';
+    mt.bank.forEach((txt, bi)=>{
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'mchip';
+      chip.textContent = txt;
+      chip.draggable = !used.has(bi);
+      chip.disabled = used.has(bi);
+      chip.setAttribute('aria-pressed', mt.selected === bi ? 'true' : 'false');
+      chip.addEventListener('click', ()=>{
+        if(used.has(bi)) return;
+        mt.selected = mt.selected === bi ? null : bi;
+        renderMatch();
+      });
+      chip.addEventListener('dragstart', e=>{
+        if(used.has(bi)) return;
+        mt.selected = bi;
+        try{ e.dataTransfer.setData('text/plain', String(bi)); }catch(err){}
+        e.dataTransfer.effectAllowed = 'move';
+        chip.classList.add('dragging');
+      });
+      chip.addEventListener('dragend', ()=> chip.classList.remove('dragging'));
+      bank.appendChild(chip);
+    });
+    card.appendChild(bank);
+
+    const slots = document.createElement('div');
+    slots.className = 'match-slots';
+    ex.pairs.forEach((pair, si)=>{
+      const row = document.createElement('div');
+      row.className = 'mslot';
+
+      const lab = document.createElement('div');
+      lab.className = 'mlabel';
+      lab.textContent = (si + 1) + '. ' + pair[0];
+      row.appendChild(lab);
+
+      const drop = document.createElement('button');
+      drop.type = 'button';
+      drop.className = 'drop';
+      const bi = mt.assign[si];
+      if(bi !== undefined && bi !== null){
+        drop.textContent = mt.bank[bi];
+        drop.classList.add('filled');
+      } else {
+        drop.textContent = 'اسحب العنصر المناسب هنا';
+      }
+      if(mt.status[si] === 'correct') drop.classList.add('correct');
+      if(mt.status[si] === 'wrong') drop.classList.add('wrong');
+      drop.setAttribute('aria-label', 'فراغ ' + (si + 1) + ': ' + pair[0]);
+
+      drop.addEventListener('click', ()=>{
+        if(mt.status[si] === 'correct') return;
+        if(bi !== undefined && bi !== null){
+          delete mt.assign[si];
+          delete mt.status[si];
+          mt.selected = null;
+          mt.msg = null;
+          renderMatch();
+          return;
+        }
+        if(mt.selected !== null && !used.has(mt.selected)){
+          mt.assign[si] = mt.selected;
+          delete mt.status[si];
+          mt.selected = null;
+          mt.msg = null;
+          renderMatch();
+        } else {
+          mt.msg = { type:'note', text:'اختر عنصراً من بنك العناصر أولاً، ثم اضغط الفراغ.' };
+          renderMatch();
+        }
+      });
+
+      drop.addEventListener('dragover', e=>{
+        if(mt.status[si] === 'correct') return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        drop.classList.add('over');
+      });
+      drop.addEventListener('dragleave', ()=> drop.classList.remove('over'));
+      drop.addEventListener('drop', e=>{
+        e.preventDefault();
+        drop.classList.remove('over');
+        if(mt.status[si] === 'correct') return;
+        const raw = e.dataTransfer.getData('text/plain');
+        const dropBi = parseInt(raw, 10);
+        if(!Number.isNaN(dropBi) && !used.has(dropBi)){
+          mt.assign[si] = dropBi;
+          delete mt.status[si];
+          mt.selected = null;
+          mt.msg = null;
+          renderMatch();
+        }
+      });
+
+      row.appendChild(drop);
+      slots.appendChild(row);
+    });
+    card.appendChild(slots);
+
+    if(mt.msg){
+      const box = document.createElement('div');
+      if(mt.msg.type === 'ok'){
+        box.className = 'fb ok';
+      } else if(mt.msg.type === 'no'){
+        box.className = 'fb no';
+      } else {
+        box.className = 'mini note';
+      }
+      box.style.marginTop = '12px';
+      box.innerHTML = mt.msg.text;
+      card.appendChild(box);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'match-actions';
+    if(mt.solved){
+      const next = document.createElement('button');
+      next.className = 'btn btn-primary btn-sm';
+      next.textContent = mt.idx === MATCHING.length - 1 ? 'عرض نتيجة المطابقة' : 'التمرين التالي';
+      next.onclick = nextMatch;
+      actions.appendChild(next);
+    } else {
+      const check = document.createElement('button');
+      check.className = 'btn btn-primary btn-sm';
+      check.textContent = 'تحقق من التطابق';
+      check.onclick = checkMatch;
+      actions.appendChild(check);
+
+      const skip = document.createElement('button');
+      skip.className = 'btn btn-line btn-sm';
+      skip.textContent = 'تخطي التمرين';
+      skip.onclick = skipMatch;
+      actions.appendChild(skip);
+    }
+    card.appendChild(actions);
+
+    body.appendChild(card);
+  }
+
+  function checkMatch(){
+    if(mt.solved) return;
+    const ex = MATCHING[mt.idx];
+    const total = ex.pairs.length;
+    const filled = Object.keys(mt.assign).length;
+    if(filled < total){
+      mt.msg = { type:'note', text:'أكمل جميع الفراغات قبل التحقق. المتبقي: ' + (total - filled) + '.' };
+      renderMatch();
+      return;
+    }
+
+    let ok = 0;
+    ex.pairs.forEach((pair, si)=>{
+      if(mt.assign[si] !== undefined && mt.bank[mt.assign[si]] === pair[1]){
+        mt.status[si] = 'correct';
+        ok++;
+      } else {
+        mt.status[si] = 'wrong';
+      }
+    });
+
+    if(ok === total){
+      mt.solved = true;
+      if(!mt.solvedSet.has(mt.idx)){
+        mt.solvedSet.add(mt.idx);
+        mt.score++;
+      }
+      mt.msg = { type:'ok', text:'<b>تطابق كامل ✓</b> — جميع الفروع صحيحة. انتقل إلى التمرين التالي.' };
+    } else {
+      mt.msg = { type:'no', text:'<b>صحيح ' + ok + ' من ' + total + '.</b> صحّح الفراغات الحمراء: اضغط الفراغ لإفراغه ثم ضع العنصر الصحيح، وأعد التحقق.' };
+    }
+    renderMatch();
+  }
+
+  function showMatchSummary(){
+    mt.done = true;
+    $('matchBody').hidden = true;
+    $('matchDone').hidden = false;
+    $('mbar').style.width = '100%';
+    $('mcount').textContent = MATCHING.length;
+    $('mscore').textContent = mt.score;
+
+    const missed = MATCHING.map((ex, i)=>({ ex, i })).filter(x=>!mt.solvedSet.has(x.i));
+    const missText = !missed.length
+      ? 'أتممت جميع التمارين بشكل صحيح — أداء كامل.'
+      : missed.length === 1
+        ? 'لديك تمرين واحد يحتاج إلى مراجعة.'
+        : missed.length === 2
+          ? 'لديك تمرينان يحتاجان إلى مراجعة.'
+          : missed.length <= 10
+            ? 'لديك ' + missed.length + ' تمارين تحتاج إلى مراجعة.'
+            : 'لديك ' + missed.length + ' تمريناً تحتاج إلى مراجعة.';
+    const box = $('matchDone');
+    box.innerHTML =
+      '<div style="text-align:center">' +
+        '<p style="color:#6EE7B7;font-weight:800;margin:0 0 4px">اكتملت جولة المطابقة</p>' +
+        '<div class="big">' + mt.score + ' / ' + MATCHING.length + '</div>' +
+        '<p style="color:#A6ACC0;font-size:13px;margin:6px 0 0">' + missText + '</p>' +
+      '</div>' +
+      (missed.length ? '<div class="m-review">' + missed.map(x=>'<div class="mi"><b>تمرين ' + (x.i + 1) + ' — ' + x.ex.s + '</b><span>' + x.ex.title + '</span></div>').join('') + '</div>' : '') +
+      '<div class="match-actions" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn btn-primary btn-sm" id="mRetake">إعادة المطابقة</button>' +
+        '<button class="btn btn-line btn-sm" id="mHome">الرئيسية</button>' +
+      '</div>';
+    $('mRetake').onclick = openMatching;
+    $('mHome').onclick = goHome;
+  }
+
+  /* ---------- البطاقات ---------- */
+  window.openFlashcards = function(){
+    fc.idx = 0;
+    fc.flipped = false;
+    showScreen('fc');
+    renderCard();
+  };
+
+  window.flipCard = function(){
+    fc.flipped = !fc.flipped;
+    $('fcInner').classList.toggle('flip', fc.flipped);
+  };
+
+  window.shuffleCards = function(){
+    shuffleArr(fc.deck);
+    fc.idx = 0;
+    fc.flipped = false;
+    renderCard();
+  };
+
+  window.moveCard = function(step){
+    const n = fc.deck.length;
+    fc.idx = (fc.idx + step + n) % n;
+    fc.flipped = false;
+    renderCard();
+  };
+
+  function renderCard(){
+    const c = fc.deck[fc.idx];
+    if(!c) return;
+    $('fcInner').classList.remove('flip');
+    $('fcSection').textContent = c.s + ' — ' + sectionName(c.s);
+    $('fcFront').innerHTML = c.front;
+    $('fcBack').innerHTML = c.back;
+    const hint = $('fcHint');
+    if(c.hint){ hint.textContent = 'تلميح: ' + c.hint; hint.hidden = false; }
+    else hint.hidden = true;
+    $('fccount').textContent = (fc.idx + 1) + ' / ' + fc.deck.length;
+    $('fcbar').style.width = ((fc.idx + 1) / fc.deck.length * 100) + '%';
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+</body>
+</html>
