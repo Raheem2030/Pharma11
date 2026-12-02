@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>الجهاز العصبي الودي — الجلسة العملية الرابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#050509;
+    --line:rgba(148,163,184,.13);
+    --line-2:rgba(148,163,184,.22);
+    --text:#E7E9F2;
+    --muted:#A7ACC0;
+    --dim:#7E859C;
+    --violet:#8B5CF6;
+    --violet-soft:#C4B5FD;
+    --cyan:#22D3EE;
+    --emerald:#34D399;
+    --amber:#FBBF24;
+    --rose:#FB7185;
+    --a:#8B5CF6;
+    --ag:rgba(139,92,246,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'IBM Plex Sans Arabic','Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+    font-size:15.5px;line-height:1.9;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 88% -6%, rgba(139,92,246,.20), transparent 66%),
+      radial-gradient(820px 480px at 6% -2%, rgba(34,211,238,.10), transparent 62%),
+      radial-gradient(760px 560px at 50% 112%, rgba(52,211,153,.07), transparent 68%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.30;
+    background-image:
+      linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(1100px 700px at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image:radial-gradient(1100px 700px at 50% 0%, #000 20%, transparent 78%);
+  }
+  ::selection{background:rgba(139,92,246,.45);color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#050507}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#5B21B6,#22D3EE);border-radius:99px;border:2px solid #050507}
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:34px 22px 90px}
+  p,li{orphans:3;widows:3}
+  p{margin:0 0 12px;text-align:right}
+  a{color:var(--violet-soft);text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  bdi{unicode-bidi:isolate}
+  .term,.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600;color:#BFE9F5;letter-spacing:0}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ===== شريط التقدم ===== */
+  .readbar{
+    position:fixed;top:0;right:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,#22D3EE,#8B5CF6 55%,#FBBF24);
+    box-shadow:0 0 16px rgba(139,92,246,.9);
+    transition:width .1s linear;
+  }
+
+  /* ===== الترويسة ===== */
+  .hero{padding:22px 0 8px}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;
+    background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.42);
+    color:#C4B5FD;font-size:12.5px;font-weight:700;
+    box-shadow:0 0 20px -8px rgba(139,92,246,.9);
+  }
+  .badge.ghost{
+    background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.32);color:#A5F3FC;
+    box-shadow:0 0 20px -9px rgba(34,211,238,.9);direction:ltr;letter-spacing:.12em;font-size:11px;
+  }
+  .eyebrow{
+    direction:ltr;text-align:right;font-size:11px;font-weight:700;letter-spacing:.20em;
+    color:#8E96AE;margin:0 0 6px;text-transform:uppercase;
+  }
+  h1{
+    font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;font-weight:800;
+    font-size:clamp(30px,5.2vw,46px);line-height:1.28;margin:6px 0 8px;color:#fff;
+    text-shadow:0 0 28px rgba(139,92,246,.45),0 0 70px rgba(139,92,246,.20);
+    letter-spacing:-.01em;
+  }
+  .subtitle{color:var(--muted);font-size:15px;margin:0 0 18px;line-height:1.8}
+  .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:10px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);color:#B9BED1;
+    font-size:12.5px;font-weight:600;
+  }
+  .chip b{color:#fff;font-weight:700}
+  .chip .ico{color:var(--violet-soft);opacity:.9}
+
+  /* ===== التخطيط العام ===== */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px}
+  .stat{
+    padding:14px 16px;border-radius:13px;background:rgba(255,255,255,.025);
+    border:1px solid var(--line);text-align:center;
+  }
+  .stat b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:24px;color:#fff;
+    text-shadow:0 0 20px rgba(34,211,238,.45);font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+
+  .card{
+    position:relative;margin:14px 0;padding:18px 20px;border-radius:15px;
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    box-shadow:0 22px 45px -34px #000;
+  }
+  .card--accent{
+    box-shadow:inset -4px 0 0 var(--a),0 0 38px -20px var(--ag),0 22px 45px -34px #000;
+  }
+  .violet{--a:#8B5CF6;--ag:rgba(139,92,246,.6)}
+  .cyan{--a:#22D3EE;--ag:rgba(34,211,238,.55)}
+  .emerald{--a:#34D399;--ag:rgba(52,211,153,.5)}
+  .amber{--a:#FBBF24;--ag:rgba(251,191,36,.5)}
+  .rose{--a:#FB7185;--ag:rgba(251,113,133,.55)}
+
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .card-head .ico{color:var(--a,var(--violet-soft));filter:drop-shadow(0 0 8px var(--ag,rgba(139,92,246,.5)))}
+  .card-title{font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;color:#fff;line-height:1.4;margin:0}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;
+    font-size:10.5px;font-weight:700;letter-spacing:.03em;line-height:1.7;
+    color:var(--a,var(--violet-soft));border:1px solid var(--a,var(--violet));
+    background:rgba(255,255,255,.035);
+  }
+  .tag.solid{background:rgba(139,92,246,.14)}
+  .spacer{flex:1}
+
+  .ico{width:20px;height:20px;flex:0 0 20px}
+  .ico-sm{width:16px;height:16px;flex:0 0 16px}
+
+  /* ===== العناوين الداخلية ===== */
+  .h3{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:19px;line-height:1.5;
+    color:#F2F4FF;margin:34px 0 12px;
+  }
+  .h3 .ico{color:var(--violet-soft);filter:drop-shadow(0 0 10px rgba(139,92,246,.75))}
+  .h3 .h3-en{font-size:11px;letter-spacing:.16em;color:#7E869C;font-weight:700;direction:ltr;margin-inline-start:auto}
+
+  /* ===== بطاقة عنوان القسم ===== */
+  .topic-head{
+    display:flex;align-items:center;gap:16px;margin:52px 0 16px;padding:18px 20px;
+    border-radius:15px;border:1px solid rgba(139,92,246,.32);
+    background:linear-gradient(270deg, rgba(139,92,246,.16), rgba(6,6,10,.92) 58%);
+    box-shadow:inset -4px 0 0 var(--violet),0 0 55px -26px rgba(139,92,246,.95),0 24px 50px -40px #000;
+    scroll-margin-top:24px;
+  }
+  .topic-num{
+    flex:0 0 auto;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;color:#DDD6FE;
+    background:rgba(139,92,246,.13);border:1px solid rgba(139,92,246,.45);
+    box-shadow:0 0 26px -10px rgba(139,92,246,1),inset 0 0 20px rgba(139,92,246,.16);
+    font-variant-numeric:tabular-nums;
+  }
+  .topic-head h2{
+    margin:2px 0 0;font-family:'Cairo',sans-serif;font-weight:800;
+    font-size:clamp(20px,3.4vw,25px);line-height:1.4;color:#fff;
+    text-shadow:0 0 24px rgba(139,92,246,.4);
+  }
+  .topic-head .eyebrow{margin:0 0 2px}
+
+  /* ===== القوائم ===== */
+  ul.clean{list-style:none;margin:8px 0 0;padding:0}
+  ul.clean li{position:relative;padding-right:20px;margin:9px 0;color:var(--text)}
+  ul.clean li::before{
+    content:"";position:absolute;right:3px;top:.82em;width:6px;height:6px;border-radius:50%;
+    background:var(--a,var(--violet));box-shadow:0 0 10px var(--a,var(--violet));
+  }
+  ul.clean li b,ul.clean li strong{color:#fff}
+
+  /* ===== بطاقة التعريف ===== */
+  .profile-head{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;
+    padding-bottom:12px;border-bottom:1px solid rgba(139,92,246,.22);
+  }
+  .profile-avatar{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:0 0 46px;
+    background:radial-gradient(circle at 30% 20%,rgba(139,92,246,.35),rgba(139,92,246,.08));
+    border:1px solid rgba(139,92,246,.5);color:#EDE9FE;
+    box-shadow:0 0 26px -10px rgba(139,92,246,1);
+  }
+  .profile-head h4{margin:0;font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;color:#fff}
+  .profile-head .en-drug{display:block;font-size:11.5px;color:#A78BFA;letter-spacing:.08em;direction:ltr;text-align:right;font-weight:600}
+  .prow{display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+  .prow + .prow{border-top:1px solid rgba(255,255,255,.06)}
+  .prow:first-child{border-top:none}
+  .profile-head + .prow{border-top:none}
+  .plabel{display:flex;align-items:center;gap:8px;color:#98A0B8;font-weight:700;font-size:13.5px;flex:0 0 158px}
+  .plabel .ico-sm{color:var(--violet-soft)}
+  .pval{color:#DDE1EE;flex:1 1 280px}
+  .pval p:last-child{margin-bottom:0}
+
+  /* ===== الصناديق الدلالية ===== */
+  .mini-alert{
+    display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:11px;
+    font-size:13.5px;line-height:1.75;
+  }
+  .mini-alert .ico-sm{margin-top:4px;flex:0 0 16px}
+  .mini-alert.warn{border:1.5px dashed rgba(251,113,133,.55);background:rgba(251,113,133,.09);color:#FECDD3}
+  .mini-alert.warn .ico-sm{color:var(--rose)}
+  .mini-alert.note{border:1.5px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.07);color:#FDE9B8}
+  .mini-alert.note .ico-sm{color:var(--amber)}
+  .mini-alert.ok{border:1.5px dashed rgba(52,211,153,.42);background:rgba(52,211,153,.07);color:#BBF7D0}
+  .mini-alert.ok .ico-sm{color:var(--emerald)}
+
+  .quote-card{
+    padding:16px 18px;border-radius:13px;border:1px solid rgba(139,92,246,.26);
+    background:linear-gradient(180deg,rgba(139,92,246,.09),rgba(139,92,246,.02));
+    color:#EDE9FE;font-size:14.5px;margin:14px 0;
+  }
+  .quote-card p{margin:0}
+
+  /* ===== الأرقام والخطوات ===== */
+  .steps{display:grid;gap:10px;margin-top:12px}
+  .step{
+    display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border-radius:12px;
+    background:rgba(255,255,255,.026);border:1px solid rgba(255,255,255,.075);
+  }
+  .step .sn{
+    flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;color:#04231A;
+    background:linear-gradient(140deg,#6EE7B7,#34D399);
+    box-shadow:0 0 18px -5px rgba(52,211,153,.95);font-variant-numeric:tabular-nums;
+  }
+  .step p{margin:0}
+  .step .st{font-weight:700;color:#fff}
+
+  /* ===== الجداول ===== */
+  .tbl-wrap{margin:14px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.09);overflow-x:auto;background:rgba(0,0,0,.35)}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;font-variant-numeric:tabular-nums;min-width:560px}
+  thead th{
+    background:linear-gradient(180deg,rgba(139,92,246,.20),rgba(139,92,246,.09));
+    color:#E4DEFF;font-family:'Cairo',sans-serif;font-weight:700;font-size:13.5px;
+    padding:11px 14px;text-align:right;border-bottom:1px solid rgba(139,92,246,.35);
+    white-space:nowrap;
+  }
+  tbody td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#D9DEEC;vertical-align:top;text-align:right}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.022)}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
+  table b,table strong{color:#fff}
+  .g{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:1px 8px;border-radius:7px;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;font-weight:700;direction:ltr}
+
+  /* ===== الشبكات ===== */
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+  .grid-2>.card,.grid-3>.card{margin:0}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:stretch}
+  .grid-3>.card{padding:15px 16px}
+  .grid-2 .h3{margin-top:0}
+
+  /* ===== خريطة المحاضرة ===== */
+  .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .rm{
+    display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:12px;
+    background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .rm:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.5);box-shadow:0 0 30px -14px rgba(139,92,246,.95)}
+  .rm .rn{
+    flex:0 0 38px;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;color:#C4B5FD;
+    background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);
+    font-variant-numeric:tabular-nums;
+  }
+  .rm b{display:block;font-size:13.5px;color:#EDEFF7;font-weight:700;line-height:1.45}
+  .rm span{display:block;font-size:10px;color:#79819A;letter-spacing:.09em;direction:ltr;text-align:right}
+
+  /* ===== الرسوم ===== */
+  .chart-wrap{
+    margin:16px 0;padding:10px;border-radius:14px;
+    border:1px solid rgba(139,92,246,.22);
+    background:radial-gradient(620px 280px at 50% 0%,rgba(139,92,246,.11),rgba(0,0,0,.68));
+    box-shadow:0 0 46px -28px rgba(139,92,246,1);
+    overflow:hidden;
+  }
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .chart-cap{font-size:12.5px;color:var(--dim);text-align:center;margin:2px 0 6px}
+  svg text{font-family:'IBM Plex Sans Arabic','Cairo','Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+
+  /* ===== الهوامش والمراجع ===== */
+  .notes-list{display:grid;gap:10px;margin-top:10px}
+  .note-row{display:flex;gap:10px;align-items:flex-start;font-size:13.6px;color:#E5DDC4}
+  .note-row b{color:#FDE68A;font-weight:700}
+  .abbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 16px;margin-top:12px;font-size:13.2px}
+  .abbr div{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dotted rgba(255,255,255,.08)}
+  .abbr .k{font-weight:700;color:#FDE68A;direction:ltr;min-width:64px;display:inline-block}
+
+  footer.doc-foot{
+    margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+    color:#6F7789;font-size:12px;text-align:center;line-height:1.9;
+  }
+  footer.doc-foot b{color:#A9B0C4;font-weight:600}
+
+  .totop{
+    position:fixed;left:18px;bottom:18px;width:44px;height:44px;border-radius:12px;z-index:60;
+    display:grid;place-items:center;cursor:pointer;color:#C4B5FD;
+    background:rgba(8,8,14,.9);border:1px solid rgba(139,92,246,.45);
+    box-shadow:0 0 28px -8px rgba(139,92,246,.95);
+    opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;
+    backdrop-filter:blur(8px);
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{transform:translateY(-3px)}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:12.5px;font-weight:600;line-height:1.9;
+    background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);color:#A5F3FC;
+  }
+  .pill.vi{background:rgba(139,92,246,.10);border-color:rgba(139,92,246,.35);color:#DDD6FE}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .dose{
+    display:inline-flex;align-items:baseline;gap:4px;padding:1px 8px;border-radius:7px;
+    background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.28);
+    color:#A7F3D0;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .dose.vi{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.35);color:#DDD6FE}
+  .dose.ro{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.3);color:#FECDD3}
+
+  .compare-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+  .compare-col{padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
+  .compare-col h4{font-family:'Cairo',sans-serif;margin:0 0 6px;font-size:14.5px;color:#fff}
+  .compare-col ul{margin:0}
+  .formula{
+    direction:ltr;text-align:center;font-family:'Cairo',sans-serif;font-weight:800;
+    font-size:clamp(18px,3vw,24px);color:#DDD6FE;padding:12px 10px;border-radius:10px;
+    background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.25);margin:10px 0 4px;
+  }
+  .callout-strong{color:#fff;font-weight:800}
+</style>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5A2.5 2.5 0 0 0 6.5 7 2.5 2.5 0 0 0 5 9.4a2.6 2.6 0 0 0 .8 6.6A2.5 2.5 0 0 0 8.5 20H9a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2Z"/><path d="M15 4.5A2.5 2.5 0 0 1 17.5 7a2.5 2.5 0 0 1 1.5 2.4 2.6 2.6 0 0 1-.8 6.6A2.5 2.5 0 0 1 15.5 20H15a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-neuron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V4M12 15.2V20M8.8 12H4M15.2 12H20M9.7 9.7 6 6M14.3 14.3 18 18M14.3 9.7 18 6M9.7 14.3 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.6 12 21l-7.5-7.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 7.5 7Z"/></symbol>
+    <symbol id="i-lungs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M9 8c0 5-1 8-5 8-1.7 0-2.6-1.2-2-3L4 6.5C4.6 4.6 6 4 7 4c1.4 0 2 1.2 2 2.5Z"/><path d="M15 8c0 5 1 8 5 8 1.7 0 2.6-1.2 2-3L20 6.5C19.4 4.6 18 4 17 4c-1.4 0-2 1.2-2 2.5Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 6.9 8a7.2 7.2 0 1 0 10.2 0L12 2.8Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6.5L13 18l2.2-6H21"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.6" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="18" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M8 7h8M8 10.5h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v6.2L4.6 19a1.8 1.8 0 0 0 1.5 2.7h11.8a1.8 1.8 0 0 0 1.5-2.7l-5.9-9.8V3"/><path d="M7.4 14.5h9.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 2.6 20h18.8L12 3.2Z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.4V12c0 4.9 3.4 8.3 7.5 9.6 4.1-1.3 7.5-4.7 7.5-9.6V5.4L12 2.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.4 17 4 11.6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2 4 14h6.8L10.2 22 20 9.6h-6.8L13.2 2Z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 3.5-4"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 20.4 3.6 13.4a4.9 4.9 0 0 1 7-7l7 7a4.9 4.9 0 0 1-7 7Z"/><path d="m7.1 9.9 7 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></symbol>
+    <symbol id="i-kidney" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5C6 3.5 4 6.5 4 10.5c0 4.8 2.7 10 6.2 10 1.8 0 2.3-1.5 2.3-3.2 0-1.5-.7-2.6-.7-4.1 0-1.7 1.5-2.8 1.5-5.2 0-2.5-1.6-4.5-3.8-4.5Z"/><path d="M14.5 8.5c1-2 3-3.5 5-3.5"/></symbol>
+    <symbol id="i-muscle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c2.5-3.5 6-4.5 9.5-3.2 2.2.8 3.6 2.6 4.3 4.7.7 2.2.2 4.5-1.4 6.1-1.5 1.5-3.8 1.9-5.7 1-1.2-.6-2.1-1.7-2.6-3-1.1-2.9-3-3.3-4.1-5.6Z"/><path d="M7.5 14.8c2.4-1 4.9-.3 6.4 1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- ======================= الترويسة ======================= -->
+  <header class="hero">
+    <div class="badges">
+      <span class="badge"><svg class="ico-sm" aria-hidden="true"><use href="#i-book"/></svg> الجلسة العملية الرابعة · <bdi>Session 04</bdi></span>
+      <span class="badge ghost">SYMPATHETIC NERVOUS SYSTEM</span>
+    </div>
+    <p class="eyebrow">Adrenergic Pharmacology · Anatomy → Receptors → Drugs → Lab</p>
+    <h1>الجهاز العصبي الودي</h1>
+    <p class="subtitle">التشريح والفيزيولوجيا · المستقبلات الأدرينيرجية · الناهضات والحاجبات · تجربة قلب الضفدع</p>
+    <div class="meta">
+      <span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg> المحور: <b>الجهاز العصبي الذاتي</b></span>
+      <span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-pill"/></svg> المصدر: <b>الجلسة العملية الرابعة</b></span>
+      <span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-target"/></svg> المستوى: <b>سريري / تجريبي</b></span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>04</b><span>أقسام رئيسية</span></div>
+    <div class="stat"><b>05</b><span>مستقبلات أدرينيرجية</span></div>
+    <div class="stat"><b>03</b><span>أصناف من الناهضات</span></div>
+    <div class="stat"><b>05</b><span>خطوات مخبرية</span></div>
+  </div>
+
+  <!-- ======================= الوصف والأهداف ======================= -->
+  <div class="card card--accent violet">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>
+      <h2 class="card-title">الوصف والأهداف الأكاديمية</h2>
+      <span class="tag">OVERVIEW</span>
+    </div>
+    <p>تُقدّم هذه الجلسة صورة متكاملة عن الجهاز العصبي الودي: من منشئه التشريحي الصدري القطني وأليافه القصيرة والطويلة، مروراً بخريطة المستقبلات الأدرينيرجية الخمسة وبروتينات <bdi class="term">G</bdi> المقترنة بها، ثم تصنيف الناهضات المباشرة وغير المباشرة والمختلطة وبطاقات الأدرينالين والدوبوتامين، وانتهاءً بالحاجبات الانتقائية وغير الانتقائية وتجربة قلب الضفدع العملية.</p>
+    <p style="margin-bottom:6px;color:#8F97AE;font-size:13px;font-weight:700">في نهاية المحاضرة يكون الطالب قادراً على:</p>
+    <ul class="clean">
+      <li>وصف منشأ الجهاز الودي وأطوال أليافه قبل وبعد العقدية ووظائفه في حالات الشدة.</li>
+      <li>تمييز المستقبلات <bdi class="term">α1, α2, β1, β2, β3</bdi> من حيث بروتين <bdi class="term">G</bdi> والتوزع والتأثير.</li>
+      <li>تصنيف الناهضات الأدرينيرجية إلى مباشرة وغير مباشرة ومختلطة مع الأمثلة.</li>
+      <li>تحليل تأثيرات الأدرينالين بحسب الجرعة وآلية رفعه للضغط عبر <bdi class="term">α1</bdi> وجملة الرينين–أنجيوتنسين.</li>
+      <li>المقارنة بين الأتينولول والبروبرانولول واستنتاج تأثير حظر <bdi class="term">β1</bdi> على الضغط.</li>
+      <li>تنفيذ بروتوكول تجربة قلب الضفدع وحساب الجرعة المؤثرة والحاجبة بأمان.</li>
+    </ul>
+  </div>
+
+  <!-- ======================= خريطة المحاضرة ======================= -->
+  <div class="card">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>
+      <h2 class="card-title">خريطة المحاضرة</h2>
+      <span class="tag">ROADMAP</span>
+      <span class="spacer"></span>
+      <span style="font-size:11px;color:#79819A">اضغط أي بطاقة للانتقال</span>
+    </div>
+    <div class="roadmap">
+      <a class="rm" href="#s41"><span class="rn">4.1</span><span><b>التشريح والفيزيولوجيا</b><span>ANATOMY &amp; PHYSIOLOGY</span></span></a>
+      <a class="rm" href="#s42"><span class="rn">4.2</span><span><b>المستقبلات الأدرينيرجية</b><span>ADRENERGIC RECEPTORS</span></span></a>
+      <a class="rm" href="#s43"><span class="rn">4.3</span><span><b>الناهضات الأدرينيرجية</b><span>ADRENERGIC AGONISTS</span></span></a>
+      <a class="rm" href="#s44"><span class="rn">4.4</span><span><b>الحاجبات الأدرينيرجية</b><span>ADRENERGIC ANTAGONISTS</span></span></a>
+      <a class="rm" href="#s45"><span class="rn">4.5</span><span><b>تجربة قلب الضفدع</b><span>FROG HEART LAB</span></span></a>
+    </div>
+  </div>
+
+  <!-- ======================= 4.1 ======================= -->
+  <section id="s41" class="topic-head">
+    <div class="topic-num">4.1</div>
+    <div>
+      <p class="eyebrow">ANATOMY &amp; PHYSIOLOGY OF THE SYMPATHETIC SYSTEM</p>
+      <h2>تشريح وفيزيولوجيا الجهاز العصبي الودي</h2>
+    </div>
+  </section>
+
+  <div class="card card--accent violet">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg>
+      <h3 class="card-title" style="font-size:16px">المنشأ والوظيفة الحيوية</h3>
+      <span class="tag">DEFINITION</span>
+    </div>
+    <p style="margin:0">تنشأ العصبونات الودية قبل العقدية من الجهاز العصبي المركزي من منطقتين في النخاع الشوكي هما <b style="color:#FDE68A">المنطقة الصدرية</b> و<b style="color:#FDE68A">المنطقة القطنية</b>، ويُعبّر عن ذلك بمصطلح <bdi class="term">Thoracolumbar outflow</bdi>. وتنظم الجملة الودية استجابات الجسم لحالات الشدة مثل الخوف والرضوح والبرد والتمارين الرياضية، وتلعب دوراً رئيسياً في تنظيم المقوية الوعائية.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 880 540" role="img" aria-label="مخطط عمودي لتشريح الجهاز العصبي الودي: منشأ صدري قطني، محاور قبل عقدية قصيرة، سلسلة عقد ودية، محاور بعد عقدية طويلة، ثم الأعضاء المستهدفة">
+      <defs>
+        <linearGradient id="an1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".34"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".06"/></linearGradient>
+        <linearGradient id="an2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="an3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".20"/><stop offset="1" stop-color="#FBBF24" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="an4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".18"/><stop offset="1" stop-color="#34D399" stop-opacity=".04"/></linearGradient>
+        <marker id="arw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#A78BFA"/></marker>
+      </defs>
+
+      <rect x="250" y="14" width="380" height="64" rx="14" fill="url(#an1)" stroke="#8B5CF6" stroke-opacity=".7"/>
+      <text x="440" y="41" text-anchor="middle" font-size="19" font-weight="700" fill="#F5F3FF">الجهاز العصبي الودي</text>
+      <text x="440" y="64" text-anchor="middle" font-size="12.5" fill="#C4B5FD" direction="ltr">Sympathetic Nervous System</text>
+
+      <line x1="440" y1="78" x2="440" y2="100" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arw)"/>
+      <rect x="250" y="102" width="380" height="58" rx="12" fill="url(#an1)" stroke="#8B5CF6" stroke-opacity=".55"/>
+      <text x="440" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F3FF">المنشأ: الصدري والقطني للنخاع الشوكي</text>
+      <text x="440" y="147" text-anchor="middle" font-size="12" fill="#C4B5FD" direction="ltr">Thoracolumbar outflow · T1 – L2</text>
+
+      <line x1="440" y1="160" x2="440" y2="182" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arw)"/>
+      <rect x="250" y="184" width="380" height="58" rx="12" fill="url(#an2)" stroke="#22D3EE" stroke-opacity=".55"/>
+      <text x="440" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F3FF">محاور قبل عقدية قصيرة</text>
+      <text x="440" y="229" text-anchor="middle" font-size="12" fill="#A5F3FC">قريبة من النخاع الشوكي</text>
+
+      <line x1="440" y1="242" x2="440" y2="264" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arw)"/>
+      <rect x="250" y="266" width="380" height="62" rx="12" fill="url(#an2)" stroke="#22D3EE" stroke-opacity=".55"/>
+      <text x="440" y="291" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F3FF">سلسلتان من العقد الودية</text>
+      <text x="440" y="313" text-anchor="middle" font-size="12" fill="#A5F3FC">على كل جانب من جانبي النخاع الشوكي</text>
+      <g fill="#22D3EE" fill-opacity=".85">
+        <circle cx="272" cy="297" r="3.2"/><circle cx="272" cy="309" r="3.2"/><circle cx="272" cy="321" r="3.2"/>
+        <circle cx="608" cy="297" r="3.2"/><circle cx="608" cy="309" r="3.2"/><circle cx="608" cy="321" r="3.2"/>
+      </g>
+
+      <line x1="440" y1="328" x2="440" y2="350" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arw)"/>
+      <rect x="250" y="352" width="380" height="58" rx="12" fill="url(#an3)" stroke="#FBBF24" stroke-opacity=".55"/>
+      <text x="440" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F3FF">محاور بعد عقدية طويلة</text>
+      <text x="440" y="397" text-anchor="middle" font-size="12" fill="#FDE68A">تنطلق من السلاسل العقدية نحو الأعضاء</text>
+
+      <line x1="440" y1="410" x2="440" y2="432" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arw)"/>
+      <rect x="210" y="434" width="460" height="84" rx="14" fill="url(#an4)" stroke="#34D399" stroke-opacity=".5"/>
+      <text x="440" y="461" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F3FF">الأعضاء المستهدفة</text>
+      <text x="440" y="485" text-anchor="middle" font-size="13" fill="#BBF7D0">القلب · القصبات · الأوعية · الحدقة · الغدد · الكبد · العضلات</text>
+      <text x="440" y="505" text-anchor="middle" font-size="11.5" fill="#6EE7B7">استجابة «القتال أو الهروب»</text>
+    </svg>
+    <p class="chart-cap">مخطط <bdi>1</bdi> — المسار التشريحي للجهاز العصبي الودي من النخاع إلى الأعضاء</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card--accent cyan">
+      <div class="card-head">
+        <svg class="ico" style="color:#67E8F9" aria-hidden="true"><use href="#i-neuron"/></svg>
+        <span class="card-title">بنية الألياف</span>
+        <span class="spacer"></span><span class="tag">FIBERS</span>
+      </div>
+      <ul class="clean" style="margin-top:0">
+        <li><b>قبل عقدية قصيرة:</b> محاور قريبة من النخاع تتشابك في سلاسل العقد الودية.</li>
+        <li><b>بعد عقدية طويلة:</b> تنطلق من السلاسل العقدية باتجاه الأعضاء المستهدفة.</li>
+        <li>هذا التوزيع هو أحد أبرز الفروق البنيوية عن الجهاز نظير الودي.</li>
+      </ul>
+    </div>
+
+    <div class="card card--accent emerald">
+      <div class="card-head">
+        <svg class="ico" style="color:#6EE7B7" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span class="card-title">الوظيفة في حالات الشدة</span>
+        <span class="spacer"></span><span class="tag">FIGHT OR FLIGHT</span>
+      </div>
+      <p style="margin:0;color:#B7BDD0;font-size:13.6px">يهيّئ تفعيل الجملة الودية الجسم لمواجهة الضغط والجهد عبر تسريع القلب وتوسيع المسالك الهوائية وتوجيه الدم والطاقة نحو العضلات الهيكلية.</p>
+      <div class="pills">
+        <span class="pill">الخوف</span>
+        <span class="pill">الرضوح</span>
+        <span class="pill">البرد</span>
+        <span class="pill">التمارين الرياضية</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="h3">
+    <svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>
+    أهم التأثيرات العامة لتفعيل الجملة الودية
+    <span class="h3-en">SYSTEMIC EFFECTS</span>
+  </h3>
+
+  <div class="grid-2">
+    <div class="card card--accent rose">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#FDA4AF" aria-hidden="true"><use href="#i-heart"/></svg>
+        <b style="color:#fff">زيادة نتاج القلب</b>
+      </div>
+      <p style="margin:0;font-size:13.4px;color:#B7BDD0">يرتفع معدل النبض وقوة التقلص لدفع الدم نحو الأعضاء الحيوية والعضلات.</p>
+    </div>
+    <div class="card card--accent amber">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#FCD34D" aria-hidden="true"><use href="#i-bolt"/></svg>
+        <b style="color:#fff">تحريك مخازن الطاقة</b>
+      </div>
+      <p style="margin:0;font-size:13.4px;color:#B7BDD0">تحلل الغليكوجين والدهون لتوفير الغلوكوز والأحماض الدهنية للعضلات.</p>
+    </div>
+    <div class="card card--accent cyan">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#67E8F9" aria-hidden="true"><use href="#i-eye"/></svg>
+        <b style="color:#fff">توسع الحدقة والقصبات</b>
+      </div>
+      <p style="margin:0;font-size:13.4px;color:#B7BDD0">اتساع الحدقة لتحسين الرؤية وتوسع القصبات لزيادة تبادل الغازات.</p>
+    </div>
+    <div class="card card--accent violet">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#C4B5FD" aria-hidden="true"><use href="#i-muscle"/></svg>
+        <b style="color:#fff">إعادة توزيع تدفق الدم</b>
+      </div>
+      <p style="margin:0;font-size:13.4px;color:#B7BDD0">يزداد التدفق إلى العضلات الهيكلية والقلب، ويقل إلى الجلد والأعضاء الداخلية.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <h3 class="card-title" style="font-size:16px">مفتاح تذكّر: الودي مقابل نظير الودي</h3>
+      <span class="tag">QUICK CONTRAST</span>
+    </div>
+    <div class="compare-row">
+      <div class="compare-col" style="border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.06)">
+        <h4 style="color:#DDD6FE">الجهاز العصبي الودي</h4>
+        <ul class="clean" style="margin-top:4px">
+          <li>المنشأ: صدري–قطني <bdi class="term">Thoracolumbar</bdi>.</li>
+          <li>قبل العقدية قصيرة، وبعد العقدية طويلة.</li>
+          <li>العقد قريبة من النخاع الشوكي.</li>
+        </ul>
+      </div>
+      <div class="compare-col" style="border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.05)">
+        <h4 style="color:#A5F3FC">الجهاز نظير الودي</h4>
+        <ul class="clean" style="margin-top:4px">
+          <li>المنشأ: قحفي–عجزي <bdi class="term">Craniosacral</bdi>.</li>
+          <li>قبل العقدية طويلة، وبعد العقدية قصيرة.</li>
+          <li>العقد قريبة من الأعضاء المستهدفة.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mini-alert note">
+      <svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg>
+      <span><b style="color:#FDE68A">قاعدة الحفظ:</b> «الودي يُشبه خط الإمداد السريع: محطة قريبة من المركز، ثم خط طويل إلى الميدان» — صدري قطني، قصير ثم طويل.</span>
+    </div>
+  </div>
+
+  <!-- ======================= 4.2 ======================= -->
+  <section id="s42" class="topic-head">
+    <div class="topic-num">4.2</div>
+    <div>
+      <p class="eyebrow">ADRENERGIC RECEPTORS · α &amp; β FAMILIES</p>
+      <h2>المستقبلات الأدرينيرجية</h2>
+    </div>
+  </section>
+
+  <div class="card">
+    <p style="margin:0">تنقسم المستقبلات الأدرينيرجية إلى نمطين رئيسيين هما <b style="color:#FDE68A">ألفا <bdi class="term">α</bdi></b> و<b style="color:#A5F3FC">بيتا <bdi class="term">β</bdi></b>، وتتفرع إلى خمسة أنواع رئيسية مرتبطة بالبروتين <bdi class="term">G</bdi>. جميع مستقبلات بيتا مقترنة بالبروتين المنبه <bdi class="term">Gs</bdi>، بينما <bdi class="term">α1</bdi> مقترنة بـ <bdi class="term">Gq</bdi> و<bdi class="term">α2</bdi> مقترنة بـ <bdi class="term">Gi</bdi>.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 880 470" role="img" aria-label="شجرة المستقبلات الأدرينيرجية: ألفا-1 مرتبط بـ Gq وألفا-2 بـ Gi، وبيتا-1 وبيتا-2 وبيتا-3 مرتبطة بـ Gs">
+      <defs>
+        <linearGradient id="rcRoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".36"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".08"/></linearGradient>
+        <linearGradient id="rcA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".20"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="rcB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".18"/><stop offset="1" stop-color="#FBBF24" stop-opacity=".03"/></linearGradient>
+      </defs>
+      <rect x="290" y="12" width="300" height="58" rx="14" fill="url(#rcRoot)" stroke="#8B5CF6" stroke-opacity=".7"/>
+      <text x="440" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F3FF">المستقبلات الأدرينيرجية</text>
+      <text x="440" y="58" text-anchor="middle" font-size="12" fill="#C4B5FD" direction="ltr">Adrenergic Receptors</text>
+
+      <g stroke="#A78BFA" stroke-opacity=".55" stroke-width="1.5" fill="none">
+        <path d="M440 70 V96 H250 V118"/>
+        <path d="M440 96 H630 V118"/>
+      </g>
+      <circle cx="440" cy="96" r="3.2" fill="#A78BFA"/>
+
+      <rect x="110" y="120" width="280" height="56" rx="12" fill="url(#rcA)" stroke="#22D3EE" stroke-opacity=".6"/>
+      <text x="250" y="144" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F3FF">مستقبلات ألفا α</text>
+      <text x="250" y="165" text-anchor="middle" font-size="12" fill="#A5F3FC">تقلص الأوعية والمصرات · Gi / Gq</text>
+
+      <rect x="490" y="120" width="280" height="56" rx="12" fill="url(#rcB)" stroke="#FBBF24" stroke-opacity=".6"/>
+      <text x="630" y="144" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F3FF">مستقبلات بيتا β</text>
+      <text x="630" y="165" text-anchor="middle" font-size="12" fill="#FDE68A">جميعها مقترنة بـ Gs</text>
+
+      <g stroke="#22D3EE" stroke-opacity=".4" stroke-width="1.4" fill="none">
+        <path d="M250 176 V196 H115 V216"/>
+        <path d="M250 196 H385 V216"/>
+      </g>
+      <g stroke="#FBBF24" stroke-opacity=".4" stroke-width="1.4" fill="none">
+        <path d="M630 176 V196 H500 V216"/>
+        <path d="M630 196 V216"/>
+        <path d="M630 196 H760 V216"/>
+      </g>
+
+      <rect x="30" y="218" width="170" height="150" rx="12" fill="url(#rcA)" stroke="#22D3EE" stroke-opacity=".5"/>
+      <text x="115" y="244" text-anchor="middle" font-size="20" font-weight="800" fill="#A5F3FC" direction="ltr">α1</text>
+      <rect x="70" y="254" width="90" height="24" rx="12" fill="#22D3EE" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".45"/>
+      <text x="115" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#A5F3FC" direction="ltr">Gq</text>
+      <text x="115" y="300" text-anchor="middle" font-size="12.5" fill="#DDE1EE">أوعية · مصرّات</text>
+      <text x="115" y="320" text-anchor="middle" font-size="12.5" fill="#DDE1EE">العضلة الشعاعية</text>
+      <text x="115" y="340" text-anchor="middle" font-size="12.5" fill="#DDE1EE">والناصبة للأشعار</text>
+
+      <rect x="215" y="218" width="170" height="150" rx="12" fill="url(#rcA)" stroke="#22D3EE" stroke-opacity=".5"/>
+      <text x="300" y="244" text-anchor="middle" font-size="20" font-weight="800" fill="#A5F3FC" direction="ltr">α2</text>
+      <rect x="255" y="254" width="90" height="24" rx="12" fill="#22D3EE" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".45"/>
+      <text x="300" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#A5F3FC" direction="ltr">Gi</text>
+      <text x="300" y="300" text-anchor="middle" font-size="12.5" fill="#DDE1EE">قبل مشبكي · بنكرياس</text>
+      <text x="300" y="320" text-anchor="middle" font-size="12.5" fill="#DDE1EE">صفيحات دموية</text>
+      <text x="300" y="340" text-anchor="middle" font-size="12.5" fill="#DDE1EE">نسيج شحمي</text>
+
+      <rect x="415" y="218" width="136" height="150" rx="12" fill="url(#rcB)" stroke="#FBBF24" stroke-opacity=".45"/>
+      <text x="483" y="244" text-anchor="middle" font-size="20" font-weight="800" fill="#FDE68A" direction="ltr">β1</text>
+      <text x="483" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#FDE68A" direction="ltr">Gs</text>
+      <text x="483" y="298" text-anchor="middle" font-size="12.5" fill="#DDE1EE">القلب</text>
+      <text x="483" y="318" text-anchor="middle" font-size="12.5" fill="#DDE1EE">الكلية</text>
+      <text x="483" y="338" text-anchor="middle" font-size="12" fill="#A7ACC0">رينين</text>
+
+      <rect x="562" y="218" width="136" height="150" rx="12" fill="url(#rcB)" stroke="#FBBF24" stroke-opacity=".45"/>
+      <text x="630" y="244" text-anchor="middle" font-size="20" font-weight="800" fill="#FDE68A" direction="ltr">β2</text>
+      <text x="630" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#FDE68A" direction="ltr">Gs</text>
+      <text x="630" y="298" text-anchor="middle" font-size="12.5" fill="#DDE1EE">قصبات · رحم</text>
+      <text x="630" y="318" text-anchor="middle" font-size="12.5" fill="#DDE1EE">أوعية هيكلية</text>
+      <text x="630" y="338" text-anchor="middle" font-size="12.5" fill="#DDE1EE">كبد · بنكرياس</text>
+
+      <rect x="708" y="218" width="142" height="150" rx="12" fill="url(#rcB)" stroke="#FBBF24" stroke-opacity=".45"/>
+      <text x="779" y="244" text-anchor="middle" font-size="20" font-weight="800" fill="#FDE68A" direction="ltr">β3</text>
+      <text x="779" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#FDE68A" direction="ltr">Gs</text>
+      <text x="779" y="298" text-anchor="middle" font-size="12.5" fill="#DDE1EE">النسيج الشحمي</text>
+      <text x="779" y="318" text-anchor="middle" font-size="12.5" fill="#DDE1EE">تحلل الدسم</text>
+      <text x="779" y="338" text-anchor="middle" font-size="12" fill="#A7ACC0">Lipolysis</text>
+
+      <line x1="40" y1="392" x2="840" y2="392" stroke="#fff" stroke-opacity=".08" stroke-dasharray="4 6"/>
+      <text x="440" y="420" text-anchor="middle" font-size="13" fill="#C4B5FD">قاعدة الاقتران: α1 → Gq · α2 → Gi · β1 / β2 / β3 → Gs</text>
+      <text x="440" y="444" text-anchor="middle" font-size="12" fill="#7E859C">Gs يرفع cAMP · Gi يخفضه · Gq يفعل مسار الفوسفوليباز C</text>
+    </svg>
+    <p class="chart-cap">مخطط <bdi>2</bdi> — شجرة المستقبلات الأدرينيرجية وبروتينات <bdi>G</bdi> المقترنة بها</p>
+  </div>
+
+  <div class="card card--accent amber print-allow-split">
+    <div class="card-head">
+      <svg class="ico" style="color:#FCD34D" aria-hidden="true"><use href="#i-list"/></svg>
+      <h3 class="card-title">خريطة التوزع والتأثير</h3>
+      <span class="tag">RECEPTOR MAP</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:12%">المستقبل</th><th style="width:12%">بروتين G</th><th>التواجد النسيجي والتأثير الفسيولوجي</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color:#A5F3FC">α1</b></td>
+            <td><span class="g">Gq</span></td>
+            <td>العضلات الملساء الوعائية (عدا المغذية للهيكلية): تقلص وتقبض وعائي · المصرة المعوية ومصرة المثانة: تقلص وإمساك · العضلات الشعاعية للعين: توسع الحدقة · العضلات الناصبة للأشعار: انتصاب.</td>
+          </tr>
+          <tr>
+            <td><b style="color:#A5F3FC">α2</b></td>
+            <td><span class="g">Gi</span></td>
+            <td>البنكرياس: تثبيط تحرر الأنسولين · النهايات قبل المشبكية: تثبيط تحرر النورأدرينالين (تلقيم راجع سلبي) · الصفيحات: تنبيه التكدس · النسج الشحمية: تثبيط تحلل الشحوم.</td>
+          </tr>
+          <tr>
+            <td><b style="color:#FDE68A">β1</b></td>
+            <td><span class="g">Gs</span></td>
+            <td>القلب: زيادة قوة تقلص العضلة القلبية ومعدل النبض · الخلايا المجاورة للكبيبات الكلوية: زيادة تحرر إنزيم الرينين.</td>
+          </tr>
+          <tr>
+            <td><b style="color:#FDE68A">β2</b></td>
+            <td><span class="g">Gs</span></td>
+            <td>القصبات: ارتخاء وتوسع · الرحم والعضلات المعوية وجدار المثانة: ارتخاء · أوعية العضلات الهيكلية: ارتخاء وتوسع · البنكرياس: تحفيز الأنسولين · الكبد: تحلل الغليكوجين ورفع سكر الدم.</td>
+          </tr>
+          <tr>
+            <td><b style="color:#FDE68A">β3</b></td>
+            <td><span class="g">Gs</span></td>
+            <td>النسج الشحمية: زيادة تحلل الدسم <bdi class="term">Lipolysis</bdi>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mini-alert note">
+      <svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg>
+      <span><b style="color:#FDE68A">تذكّر:</b> «ألفا تُقبض، وبيتا تُرخي وتُسرّع» — لكن <bdi>α2</bdi> استثناء تنظيمي مثبط، و<bdi>β1</bdi> هو المسرّع القلبي الرئيسي.</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card--accent cyan">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#67E8F9" aria-hidden="true"><use href="#i-eye"/></svg>
+        <b style="color:#fff">α1 · العين</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">تقلص العضلة الشعاعية يوسّع الحدقة <bdi class="term">Mydriasis</bdi>، بخلاف شلل العضلة الدائرية بالأتروبين.</p>
+    </div>
+    <div class="card card--accent violet">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#C4B5FD" aria-hidden="true"><use href="#i-neuron"/></svg>
+        <b style="color:#fff">α2 · قبل مشبكي</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">منظّم بالتلقيم الراجع السلبي؛ يثبط المزيد من تحرر النورأدرينالين عبر <bdi class="term">Gi</bdi>.</p>
+    </div>
+    <div class="card card--accent rose">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#FDA4AF" aria-hidden="true"><use href="#i-heart"/></svg>
+        <b style="color:#fff">β1 · القلب</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">يزيد القلوصية والنبض والنتاج القلبي، ويحفز إفراز الرينين من الكلية.</p>
+    </div>
+    <div class="card card--accent emerald">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#6EE7B7" aria-hidden="true"><use href="#i-lungs"/></svg>
+        <b style="color:#fff">β2 · التنفس</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">توسع قصبي وارتخاء رحمي ومعوي، وتوسع أوعية العضلات الهيكلية، وتحلل غليكوجين كبدي.</p>
+    </div>
+    <div class="card card--accent amber">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#FCD34D" aria-hidden="true"><use href="#i-drop"/></svg>
+        <b style="color:#fff">β3 · الشحم</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">تحلل الدسم في النسج الشحمية عبر <bdi class="term">Gs</bdi> ورفع <bdi class="term">cAMP</bdi>.</p>
+    </div>
+    <div class="card card--accent cyan">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#67E8F9" aria-hidden="true"><use href="#i-kidney"/></svg>
+        <b style="color:#fff">β1 · الكلية</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">تحرر الرينين ينشّط جملة رينين–أنجيوتنسين ويرفع المقاومة الوعائية.</p>
+    </div>
+  </div>
+
+  <!-- ======================= 4.3 ======================= -->
+  <section id="s43" class="topic-head">
+    <div class="topic-num">4.3</div>
+    <div>
+      <p class="eyebrow">ADRENERGIC AGONISTS · DIRECT · INDIRECT · MIXED</p>
+      <h2>الناهضات الأدرينيرجية</h2>
+    </div>
+  </section>
+
+  <div class="card">
+    <p style="margin:0">تُقسم الناهضات الأدرينيرجية إلى ثلاثة أقسام رئيسية بحسب آلية تأثيرها: <b style="color:#FDE68A">ناهضات مباشرة</b> ترتبط بالمستقبلات وتفعّلها، و<b style="color:#A5F3FC">ناهضات غير مباشرة</b> تعزز تحرر النواقل من النهايات قبل المشبكية دون الارتباط بالمستقبل بعد المشبكي، و<b style="color:#BBF7D0">ناهضات مختلطة</b> تجمع بين الآليتين.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 880 420" role="img" aria-label="تصنيف الناهضات الأدرينيرجية إلى مباشرة وغير مباشرة ومختلطة مع أمثلة كل صنف">
+      <defs>
+        <linearGradient id="agRoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".36"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".07"/></linearGradient>
+        <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".20"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="ag2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".18"/><stop offset="1" stop-color="#FBBF24" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="ag3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".17"/><stop offset="1" stop-color="#34D399" stop-opacity=".03"/></linearGradient>
+      </defs>
+      <rect x="300" y="12" width="280" height="60" rx="14" fill="url(#agRoot)" stroke="#8B5CF6" stroke-opacity=".7"/>
+      <text x="440" y="39" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F3FF">الناهضات الأدرينيرجية</text>
+      <text x="440" y="60" text-anchor="middle" font-size="12" fill="#C4B5FD" direction="ltr">Adrenergic Agonists</text>
+
+      <g stroke="#A78BFA" stroke-opacity=".55" stroke-width="1.5" fill="none">
+        <path d="M440 72 V96 H166 V128"/>
+        <path d="M440 96 V128"/>
+        <path d="M440 96 H714 V128"/>
+      </g>
+      <circle cx="440" cy="96" r="3.2" fill="#A78BFA"/>
+
+      <rect x="30" y="130" width="272" height="252" rx="13" fill="url(#ag1)" stroke="#22D3EE" stroke-opacity=".55"/>
+      <text x="166" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F3FF">ناهضات مباشرة</text>
+      <text x="166" y="182" text-anchor="middle" font-size="11.5" fill="#A5F3FC" direction="ltr">Direct-acting</text>
+      <line x1="58" y1="198" x2="274" y2="198" stroke="#22D3EE" stroke-opacity=".25"/>
+      <text x="166" y="222" text-anchor="middle" font-size="13" fill="#DDE1EE">كاتيكولامينات داخلية:</text>
+      <text x="166" y="244" text-anchor="middle" font-size="12.5" fill="#A5F3FC">أدرينالين · نورأدرينالين · دوبامين</text>
+      <text x="166" y="274" text-anchor="middle" font-size="13" fill="#DDE1EE">كاتيكولامينات صنعية:</text>
+      <text x="166" y="296" text-anchor="middle" font-size="12.5" fill="#A5F3FC">إيزوبرينالين · دوبوتامين</text>
+      <text x="166" y="326" text-anchor="middle" font-size="13" fill="#DDE1EE">ناهضات نوعية:</text>
+      <text x="166" y="348" text-anchor="middle" font-size="12" fill="#A5F3FC">α1: فينيل إفرين · α2: ميثيل دوبا</text>
+      <text x="166" y="368" text-anchor="middle" font-size="12" fill="#A5F3FC">β2: ألبوتيرول · تيربوتالين</text>
+
+      <rect x="318" y="130" width="244" height="252" rx="13" fill="url(#ag2)" stroke="#FBBF24" stroke-opacity=".5"/>
+      <text x="440" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F3FF">ناهضات غير مباشرة</text>
+      <text x="440" y="182" text-anchor="middle" font-size="11.5" fill="#FDE68A" direction="ltr">Indirect-acting</text>
+      <line x1="344" y1="198" x2="536" y2="198" stroke="#FBBF24" stroke-opacity=".25"/>
+      <text x="440" y="226" text-anchor="middle" font-size="13" fill="#DDE1EE">لا ترتبط بالمستقبلات</text>
+      <text x="440" y="248" text-anchor="middle" font-size="13" fill="#DDE1EE">بعد المشبكية، بل تعزز</text>
+      <text x="440" y="270" text-anchor="middle" font-size="13" fill="#DDE1EE">تحرر النواقل الودية.</text>
+      <text x="440" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#FDE68A">أمفيتامين · تيرامين</text>
+      <text x="440" y="340" text-anchor="middle" font-size="12" fill="#A7ACC0">تعمل على النهايات</text>
+      <text x="440" y="359" text-anchor="middle" font-size="12" fill="#A7ACC0">قبل المشبكية</text>
+
+      <rect x="578" y="130" width="272" height="252" rx="13" fill="url(#ag3)" stroke="#34D399" stroke-opacity=".5"/>
+      <text x="714" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F3FF">ناهضات مختلطة</text>
+      <text x="714" y="182" text-anchor="middle" font-size="11.5" fill="#BBF7D0" direction="ltr">Mixed-action</text>
+      <line x1="606" y1="198" x2="822" y2="198" stroke="#34D399" stroke-opacity=".25"/>
+      <text x="714" y="226" text-anchor="middle" font-size="13" fill="#DDE1EE">تأثير مزدوج:</text>
+      <text x="714" y="250" text-anchor="middle" font-size="13" fill="#DDE1EE">تحفيز المستقبلات مباشرة</text>
+      <text x="714" y="272" text-anchor="middle" font-size="13" fill="#DDE1EE">وتعزيز تحرر النورأدرينالين</text>
+      <text x="714" y="312" text-anchor="middle" font-size="15" font-weight="700" fill="#BBF7D0">إيفيدرين</text>
+      <text x="714" y="342" text-anchor="middle" font-size="12" fill="#A7ACC0">Ephedrine</text>
+    </svg>
+    <p class="chart-cap">مخطط <bdi>3</bdi> — الأصناف الثلاثة للناهضات الأدرينيرجية وأمثلتها</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card--accent cyan">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#67E8F9" aria-hidden="true"><use href="#i-target"/></svg>
+        <b style="color:#fff">مباشرة</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">ترتبط بالمستقبل الأدرينيرجي وتفعّله. تشمل الكاتيكولامينات الداخلية والصنعية والناهضات النوعية.</p>
+    </div>
+    <div class="card card--accent amber">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#FCD34D" aria-hidden="true"><use href="#i-bolt"/></svg>
+        <b style="color:#fff">غير مباشرة</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">تعزز تحرر النواقل من الحويصلات قبل المشبكية. أهم الأمثلة: الأمفيتامين والتيرامين.</p>
+    </div>
+    <div class="card card--accent emerald">
+      <div class="card-head" style="margin-bottom:4px">
+        <svg class="ico-sm" style="color:#6EE7B7" aria-hidden="true"><use href="#i-activity"/></svg>
+        <b style="color:#fff">مختلطة</b>
+      </div>
+      <p style="margin:0;font-size:13.2px;color:#B7BDD0">تجمع التنبيه المباشر للمستقبل مع تعزيز تحرر النورأدرينالين؛ المثال: الإيفيدرين.</p>
+    </div>
+  </div>
+
+  <div class="card card--accent violet">
+    <div class="profile-head">
+      <div class="profile-avatar"><svg class="ico" style="width:24px;height:24px" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+      <div>
+        <h4>بطاقة تعريف: الأدرينالين / الإبينفرين</h4>
+        <span class="en-drug">ADRENALINE / EPINEPHRINE</span>
+      </div>
+      <span class="spacer"></span>
+      <span class="tag">DRUG PROFILE</span>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-flask"/></svg> التعريف والمصدر</div>
+      <div class="pval">الناقل العصبي الرئيسي للجهاز العصبي الذاتي الودي؛ يُفرز من الأعصاب بعد العقدة الودية، ويُفرز من لب الكظر بنسبة <span class="dose"><bdi>80%</bdi></span>.</div>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-heart"/></svg> التأثيرات القلبية الوعائية</div>
+      <div class="pval">يزيد قلوصية العضلة القلبية وعدد ضربات القلب فيرتفع النتاج القلبي. وتتقبض أوعية الجلد والأحشاء بتأثير <bdi class="term">α1</bdi>، بينما تتوسع أوعية العضلات الهيكلية بتأثير <bdi class="term">β2</bdi>، مما يرفع تدفق الدم للعضلات أثناء التمارين.</div>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-gauge"/></svg> تأثير الجرعة</div>
+      <div class="pval">
+        <div class="pills">
+          <span class="dose vi">منخفضة: تسود β → توسع وعائي وانخفاض المقاومة</span>
+          <span class="dose ro">عالية: تسود α → تقبض وعائي عام</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:13px;color:#B7BDD0">بالجرعات العالية ترتفع الضغط الانقباضي مع نقصان طفيف في الضغط الانبساطي.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="h3">
+    <svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>
+    آلية رفع الأدرينالين للضغط الشرياني
+    <span class="h3-en">PRESSOR MECHANISM</span>
+  </h3>
+
+  <div class="card card--accent rose">
+    <div class="card-head">
+      <svg class="ico" style="color:#FDA4AF" aria-hidden="true"><use href="#i-gauge"/></svg>
+      <h3 class="card-title">قوّتان متكاملتان</h3>
+      <span class="tag">TWO FORCES</span>
+    </div>
+    <div class="grid-2" style="margin-top:4px">
+      <div class="compare-col" style="border-color:rgba(251,113,133,.28);background:rgba(251,113,133,.05)">
+        <h4 style="color:#FECDD3">1 · تأثير مباشر على <bdi class="term">α1</bdi></h4>
+        <p style="margin:0;font-size:13.2px;color:#D9C9CF">تقبض وعائي محيطي مباشر يرفع المقاومة الطرفية.</p>
+      </div>
+      <div class="compare-col" style="border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.05)">
+        <h4 style="color:#FDE68A">2 · تأثير على <bdi class="term">β1</bdi> الكلوي</h4>
+        <p style="margin:0;font-size:13.2px;color:#D9C9A0">يحفز إفراز الرينين وتفعيل جملة رينين–أنجيوتنسين.</p>
+      </div>
+    </div>
+    <div class="quote-card" style="margin-bottom:6px">
+      <p><b style="color:#FDE68A">قيمة نسبية مفصلية:</b> مركب الأنجيوتنسين المتشكل مقبض وعائي يفوق قوة الأدرينالين بحوالي <b style="color:#6EE7B7;font-size:18px">70 مرة</b>.</p>
+    </div>
+    <div class="mini-alert warn">
+      <svg class="ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>
+      <span><b style="color:#FDA4AF">مغالطة شائعة:</b> ارتفاع الضغط لا ينتج عن التقبض الوعائي وحده؛ بل تشارك جملة رينين–أنجيوتنسين بفعالية عبر تنشيط <bdi>β1</bdi> الكلوي.</span>
+    </div>
+  </div>
+
+  <div class="card card--accent emerald">
+    <div class="profile-head">
+      <div class="profile-avatar" style="background:radial-gradient(circle at 30% 20%,rgba(52,211,153,.3),rgba(52,211,153,.06));border-color:rgba(52,211,153,.5);color:#D1FAE5;box-shadow:0 0 26px -10px rgba(52,211,153,1)">
+        <svg class="ico" style="width:24px;height:24px" aria-hidden="true"><use href="#i-heart"/></svg>
+      </div>
+      <div>
+        <h4>بطاقة تعريف: دوبوتامين</h4>
+        <span class="en-drug" style="color:#6EE7B7">DOBUTAMINE</span>
+      </div>
+      <span class="spacer"></span>
+      <span class="tag" style="color:#6EE7B7;border-color:rgba(52,211,153,.55)">DRUG PROFILE</span>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-target"/></svg> التصنيف والآلية</div>
+      <div class="pval">كاتيكولامين تركيبي مباشر التأثير، مقلد نوعي لمستقبلات <bdi class="term">β1</bdi> القلبية.</div>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-heart"/></svg> التأثيرات</div>
+      <div class="pval">يزيد قلوصية القلب بدرجة كبيرة، ويزيد معدل الضربات بدرجة أقل من زيادة القلوصية.</div>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-alert"/></svg> المحاذير</div>
+      <div class="pval">يزيد سرعة التوصيل عبر العقدة الأذينية البطينية <bdi class="term">AV node</bdi>؛ لذا <b style="color:#FDA4AF">يُمنع إعطاؤه لمرضى الرجفان الأذيني</b>.</div>
+    </div>
+    <div class="prow">
+      <div class="plabel"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg> الحركية والاستعمال</div>
+      <div class="pval">
+        <div class="pills">
+          <span class="dose ro">فترة تأثير قصيرة جداً ≈ دقيقتان</span>
+          <span class="dose vi">تسريب وريدي إسعافي</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:13px;color:#B7BDD0">يُستخدم في الفشل القلبي الاحتقاني وهبوط الضغط الناتج عن الصدمة القلبية.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card--accent amber">
+      <div class="card-head">
+        <svg class="ico" style="color:#FCD34D" aria-hidden="true"><use href="#i-bolt"/></svg>
+        <span class="card-title">غير المباشرة</span>
+        <span class="spacer"></span><span class="tag">INDIRECT</span>
+      </div>
+      <p style="margin:0;font-size:13.4px">لا ترتبط بالمستقبلات بعد المشبكية، بل تعزز تأثيرات النواقل الودية عبر تعزيز تحررها من النهايات قبل المشبكية.</p>
+      <div class="pills">
+        <span class="pill">الأمفيتامين <bdi class="term">Amphetamine</bdi></span>
+        <span class="pill">التيرامين <bdi class="term">Tyramine</bdi></span>
+      </div>
+    </div>
+    <div class="card card--accent emerald">
+      <div class="card-head">
+        <svg class="ico" style="color:#6EE7B7" aria-hidden="true"><use href="#i-activity"/></svg>
+        <span class="card-title">المختلطة</span>
+        <span class="spacer"></span><span class="tag">MIXED</span>
+      </div>
+      <p style="margin:0;font-size:13.4px">تأثير مزدوج يجمع بين تحفيز المستقبلات مباشرة وتعزيز تحرر النورأدرينالين من النهايات العصبية.</p>
+      <div class="pills">
+        <span class="pill vi">الإيفيدرين <bdi class="term">Ephedrine</bdi></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 4.4 ======================= -->
+  <section id="s44" class="topic-head">
+    <div class="topic-num">4.4</div>
+    <div>
+      <p class="eyebrow">ADRENERGIC ANTAGONISTS · β-BLOCKERS</p>
+      <h2>الحاجبات الأدرينيرجية</h2>
+    </div>
+  </section>
+
+  <div class="card">
+    <p style="margin:0">تُقسم الحاجبات إلى نوعين رئيسيين بحسب الانتقائية لمستقبلات بيتا: <b style="color:#A5F3FC">حاجبات انتقائية لـ <bdi class="term">β1</bdi></b> <bdi class="term">(Cardioselective)</bdi>، و<b style="color:#FDE68A">حاجبات غير انتقائية لـ <bdi class="term">β</bdi></b> تحظر <bdi class="term">β1</bdi> و<bdi class="term">β2</bdi> معاً.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card--accent cyan">
+      <div class="profile-head">
+        <div class="profile-avatar" style="background:radial-gradient(circle at 30% 20%,rgba(34,211,238,.3),rgba(34,211,238,.06));border-color:rgba(34,211,238,.5);color:#CFFAFE;box-shadow:0 0 26px -10px rgba(34,211,238,1)">
+          <svg class="ico" style="width:24px;height:24px" aria-hidden="true"><use href="#i-heart"/></svg>
+        </div>
+        <div>
+          <h4>الأتينولول</h4>
+          <span class="en-drug" style="color:#67E8F9">ATENOLOL</span>
+        </div>
+        <span class="spacer"></span>
+        <span class="tag" style="color:#67E8F9;border-color:rgba(34,211,238,.5)">β1-SELECTIVE</span>
+      </div>
+      <ul class="clean" style="margin-top:6px">
+        <li>حاجب انتقائي لـ <bdi class="term">β1</bdi> القلبية <bdi class="term">(Cardioselective)</bdi>.</li>
+        <li>يُنقص قلوصية العضلة القلبية ويخفض النتاج القلبي.</li>
+        <li>ينعكس ذلك على الضغط الشرياني مؤدياً إلى انخفاضه.</li>
+      </ul>
+    </div>
+
+    <div class="card card--accent amber">
+      <div class="profile-head">
+        <div class="profile-avatar" style="background:radial-gradient(circle at 30% 20%,rgba(251,191,36,.3),rgba(251,191,36,.06));border-color:rgba(251,191,36,.5);color:#FEF3C7;box-shadow:0 0 26px -10px rgba(251,191,36,1)">
+          <svg class="ico" style="width:24px;height:24px" aria-hidden="true"><use href="#i-shield"/></svg>
+        </div>
+        <div>
+          <h4>البروبرانولول</h4>
+          <span class="en-drug" style="color:#FCD34D">PROPRANOLOL</span>
+        </div>
+        <span class="spacer"></span>
+        <span class="tag" style="color:#FCD34D;border-color:rgba(251,191,36,.5)">NON-SELECTIVE</span>
+      </div>
+      <ul class="clean" style="margin-top:6px">
+        <li>حاجب غير انتقائي لمستقبلات <bdi class="term">β</bdi>.</li>
+        <li>يحظر كلاً من <bdi class="term">β1</bdi> و<bdi class="term">β2</bdi>.</li>
+        <li>تأثيره القلبي ناتج عن حظر <bdi class="term">β1</bdi>، مع احتمال تأثيرات إضافية عبر حظر <bdi class="term">β2</bdi>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card--accent violet">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg>
+      <h3 class="card-title">تسلسل خفض الضغط بحظر <bdi class="term">β1</bdi></h3>
+      <span class="tag">MECHANISM</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><p><span class="st">حظر مستقبلات <bdi class="term">β1</bdi></span> في العضلة القلبية.</p></div>
+      <div class="step"><span class="sn">2</span><p>نقص قلوصية العضلة القلبية <bdi class="term">(↓ Inotropy)</bdi>.</p></div>
+      <div class="step"><span class="sn">3</span><p>خفض النتاج القلبي <bdi class="term">(↓ Cardiac Output)</bdi>.</p></div>
+      <div class="step"><span class="sn">4</span><p>انخفاض الضغط الشرياني تبعاً لذلك.</p></div>
+    </div>
+    <div class="mini-alert ok">
+      <svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>
+      <span><b style="color:#6EE7B7">الخلاصة:</b> حاصرات <bdi>β1</bdi> تخفض الضغط عبر تثبيط العمل القلبي ونتاجه، لا عبر توسيع وعائي مباشر.</span>
+    </div>
+  </div>
+
+  <!-- ======================= 4.5 ======================= -->
+  <section id="s45" class="topic-head">
+    <div class="topic-num">4.5</div>
+    <div>
+      <p class="eyebrow">FROG HEART LAB · EFFECTIVE &amp; BLOCKING DOSE</p>
+      <h2>التجربة العملية: تأثير الأدرينالين وحاجبه على قلب الضفدع</h2>
+    </div>
+  </section>
+
+  <div class="card card--accent amber">
+    <div class="card-head">
+      <svg class="ico" style="color:#FCD34D" aria-hidden="true"><use href="#i-flask"/></svg>
+      <h3 class="card-title">الهدف من التجربة</h3>
+      <span class="tag">OBJECTIVE</span>
+    </div>
+    <p style="margin:0">دراسة الاستجابة التحفيزية للأدرينالين وتحديد الجرعة الحاجبة باستخدام حاصرات بيتا على قلب الضفدع.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 880 650" role="img" aria-label="مخطط تدفق خطوات تجربة قلب الضفدع: التشريح، تسجيل النبض الطبيعي، اختبار 0.1 مل، تقييم الاستجابة، ثم الجرعة الحاجبة 0.4 مل والانتظار دقيقتين">
+      <defs>
+        <linearGradient id="lab1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".05"/></linearGradient>
+        <linearGradient id="lab2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".20"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="lab3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".18"/><stop offset="1" stop-color="#34D399" stop-opacity=".03"/></linearGradient>
+        <marker id="arw2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#A78BFA"/></marker>
+      </defs>
+      <rect x="250" y="14" width="380" height="62" rx="13" fill="url(#lab1)" stroke="#8B5CF6" stroke-opacity=".6"/>
+      <text x="440" y="38" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F5F3FF">1 · تنخيع الضفدع وتشريحه</text>
+      <text x="440" y="59" text-anchor="middle" font-size="12" fill="#C4B5FD">كشف القلب وبدء التسجيل</text>
+
+      <line x1="440" y1="76" x2="440" y2="100" stroke="#A78BFA" stroke-width="1.7" marker-end="url(#arw2)"/>
+      <rect x="250" y="102" width="380" height="62" rx="13" fill="url(#lab2)" stroke="#22D3EE" stroke-opacity=".55"/>
+      <text x="440" y="126" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F5F3FF">2 · عدّ الضربات الطبيعية</text>
+      <text x="440" y="147" text-anchor="middle" font-size="12" fill="#A5F3FC">خلال دقيقة كاملة</text>
+
+      <line x1="440" y1="164" x2="440" y2="188" stroke="#A78BFA" stroke-width="1.7" marker-end="url(#arw2)"/>
+      <rect x="250" y="190" width="380" height="62" rx="13" fill="url(#lab2)" stroke="#22D3EE" stroke-opacity=".55"/>
+      <text x="440" y="214" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F5F3FF">3 · إضافة 0.1 مل أدرينالين</text>
+      <text x="440" y="235" text-anchor="middle" font-size="12" fill="#A5F3FC">ثم عدّ الضربات لدقيقة كاملة</text>
+
+      <line x1="440" y1="252" x2="440" y2="276" stroke="#A78BFA" stroke-width="1.7" marker-end="url(#arw2)"/>
+      <rect x="230" y="278" width="420" height="68" rx="13" fill="url(#lab3)" stroke="#34D399" stroke-opacity=".5"/>
+      <text x="440" y="302" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F5F3FF">4 · تقييم الجرعة</text>
+      <text x="440" y="325" text-anchor="middle" font-size="12.5" fill="#BBF7D0">مؤثرة إذا زاد النبض 5 – 10 ضربات/دقيقة</text>
+
+      <path d="M230 312 H90 V386" stroke="#FB7185" stroke-opacity=".6" stroke-width="1.6" fill="none" marker-end="url(#arw2)"/>
+      <path d="M650 312 H790 V386" stroke="#34D399" stroke-opacity=".6" stroke-width="1.6" fill="none" marker-end="url(#arw2)"/>
+      <rect x="20" y="388" width="270" height="92" rx="12" fill="rgba(251,113,133,.07)" stroke="#FB7185" stroke-opacity=".45"/>
+      <text x="155" y="414" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FECDD3">غير مؤثرة؟</text>
+      <text x="155" y="437" text-anchor="middle" font-size="12" fill="#FECDD3">اغسل برينجر وسجّل دقيقة</text>
+      <text x="155" y="457" text-anchor="middle" font-size="12" fill="#FECDD3">ثم جرّب 0.2 مل</text>
+
+      <rect x="590" y="388" width="270" height="92" rx="12" fill="rgba(52,211,153,.07)" stroke="#34D399" stroke-opacity=".45"/>
+      <text x="725" y="414" text-anchor="middle" font-size="13.5" font-weight="700" fill="#BBF7D0">مؤثرة؟</text>
+      <text x="725" y="437" text-anchor="middle" font-size="12" fill="#BBF7D0">اعتمدها كجرعة مرجعية</text>
+      <text x="725" y="457" text-anchor="middle" font-size="12" fill="#BBF7D0">ثم انتقل لحساب الحاجب</text>
+
+      <line x1="440" y1="346" x2="440" y2="374" stroke="#A78BFA" stroke-width="1.7" marker-end="url(#arw2)"/>
+      <line x1="440" y1="374" x2="440" y2="510" stroke="#A78BFA" stroke-width="1.7" stroke-dasharray="3 5"/>
+
+      <rect x="180" y="512" width="520" height="60" rx="13" fill="url(#lab1)" stroke="#8B5CF6" stroke-opacity=".6"/>
+      <text x="440" y="536" text-anchor="middle" font-size="15" font-weight="700" fill="#F5F3FF">5 · الجرعة الحاجبة: 0.4 مل قطرة فقطرة</text>
+      <text x="440" y="557" text-anchor="middle" font-size="12" fill="#C4B5FD">ضعف الجرعة المؤثرة (0.2 مل) — ببطء شديد</text>
+
+      <line x1="440" y1="572" x2="440" y2="596" stroke="#A78BFA" stroke-width="1.7" marker-end="url(#arw2)"/>
+      <text x="440" y="622" text-anchor="middle" font-size="13" fill="#FDE68A">انتظر دقيقتين ثم سجّل: تباطؤ النبض لسيطرة نظير الودي</text>
+    </svg>
+    <p class="chart-cap">مخطط <bdi>4</bdi> — بروتوكول تحديد الجرعة المؤثرة والجرعة الحاجبة</p>
+  </div>
+
+  <h3 class="h3">
+    <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>
+    خطوات العمل المخبري
+    <span class="h3-en">LAB PROTOCOL</span>
+  </h3>
+
+  <div class="steps">
+    <div class="step"><span class="sn">1</span><p>تنخيع الضفدع وتشريحه لكشف القلب.</p></div>
+    <div class="step"><span class="sn">2</span><p>عدّ ضربات القلب الطبيعية خلال <span class="dose">دقيقة كاملة</span>.</p></div>
+    <div class="step"><span class="sn">3</span><p>إضافة <span class="dose">0.1 مل</span> من الأدرينالين ثم عدّ ضربات القلب خلال دقيقة كاملة؛ وتُعتبر الجرعة مؤثرة إذا ازداد عدد الضربات بمقدار <span class="dose">5 – 10 ضربات/دقيقة</span>.</p></div>
+    <div class="step"><span class="sn">4</span><p>في حال لم تكن <bdi>0.1</bdi> مل مؤثرة: يُغسل القلب جيداً بمحلول رينجر، ويُسجل النظم الطبيعي لدقيقة، ثم تُضاف جرعة <span class="dose">0.2 مل</span> من الأدرينالين ويُسجل النبض.</p></div>
+    <div class="step"><span class="sn">5</span><p>بفرض أن <bdi>0.2</bdi> مل هي الجرعة المؤثرة: نسجل النبض الطبيعي، ثم نضيف <span class="dose">0.4 مل</span> من الحاجب الأدرينيرجي قطرة فقطرة ببطء شديد، وننتظر <span class="dose">دقيقتين</span> ثم نسجل الضربات.</p></div>
+  </div>
+
+  <div class="card card--accent cyan print-allow-split">
+    <div class="card-head">
+      <svg class="ico" style="color:#67E8F9" aria-hidden="true"><use href="#i-gauge"/></svg>
+      <h3 class="card-title">لوحة القيم المرجعية</h3>
+      <span class="tag">KEY NUMBERS</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:38%">المتغير</th><th>القيمة / الملاحظة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>مدة تسجيل النبض الطبيعي</td><td><span class="dose">دقيقة كاملة</span></td></tr>
+          <tr><td>الجرعة الأولى من الأدرينالين</td><td><span class="dose">0.1 مل</span></td></tr>
+          <tr><td>معيار الجرعة المؤثرة</td><td>زيادة <span class="dose">5 – 10</span> ضربات/دقيقة</td></tr>
+          <tr><td>الجرعة البديلة عند عدم الاستجابة</td><td><span class="dose">0.2 مل</span> بعد الغسل بمحلول رينجر</td></tr>
+          <tr><td>الجرعة الحاجبة (إذا كانت المؤثرة 0.2 مل)</td><td><span class="dose vi">0.4 مل</span> — أي ضعف الجرعة المؤثرة</td></tr>
+          <tr><td>طريقة إضافة الحاجب</td><td>قطرة فقطرة وببطء شديد جداً</td></tr>
+          <tr><td>زمن الانتظار بعد الحاجب</td><td><span class="dose">دقيقتان</span></td></tr>
+          <tr><td>الملاحظة المتوقعة</td><td>تباطؤ النبض بسبب حظر التأثير الودي وسيطرة نظير الودي</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card--accent rose print-allow-split">
+    <div class="card-head">
+      <svg class="ico" style="color:#FDA4AF" aria-hidden="true"><use href="#i-alert"/></svg>
+      <h3 class="card-title">تدابير حماية القلب أثناء التجربة</h3>
+      <span class="tag">SAFETY</span>
+    </div>
+    <ul class="clean" style="margin-top:0">
+      <li>يُضاف الحاجب قطرة فقطرة وببطء شديد كي لا يتوقف القلب فجأة.</li>
+      <li>في حال توقف القلب عند إضافة الحاجب: يُغسل فوراً وبشكل جيد بمحلول رينجر المغذي لاستعادة النبض.</li>
+      <li>ثم يُسجل النظم الطبيعي، وتُعاد إضافة الحاجب بعد تخفيض جرعته قليلاً وببطء شديد لتجنب توقف العضلة القلبية مرة أخرى.</li>
+    </ul>
+    <div class="quote-card" style="margin-bottom:0;border-color:rgba(251,113,133,.3);background:linear-gradient(180deg,rgba(251,113,133,.08),rgba(251,113,133,.02))">
+      <p><b style="color:#FDA4AF">القاعدة الذهبية:</b> البطء في إضافة الحاجب ليس خياراً تجميلياً، بل إجراء وقائي أساسي لمنع التوقف القلبي المفاجئ.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+      <h3 class="card-title" style="font-size:16px">الهوامش والملاحظات التوثيقية</h3>
+      <span class="tag">NOTES</span>
+    </div>
+    <div class="notes-list">
+      <div class="note-row"><svg class="ico-sm" style="color:#FCD34D;margin-top:4px" aria-hidden="true"><use href="#i-info"/></svg><span>أرقام الجرعات في التجربة (<bdi>0.1</bdi> و<bdi>0.2</bdi> و<bdi>0.4</bdi> مل) والفواصل الزمنية (<bdi>1</bdi> و<bdi>2</bdi> دقيقة) مثبتة كما وردت في المصدر.</span></div>
+      <div class="note-row"><svg class="ico-sm" style="color:#FCD34D;margin-top:4px" aria-hidden="true"><use href="#i-info"/></svg><span>قوة الأنجيوتنسين المضاعفة (<bdi>70</bdi> مرة) وردت في إطار المسألة/القانون في المصدر، وهي قيمة مقارنة تقريبية.</span></div>
+      <div class="note-row"><svg class="ico-sm" style="color:#FCD34D;margin-top:4px" aria-hidden="true"><use href="#i-info"/></svg><span>نسبة إفراز الأدرينالين من لب الكظر <bdi>80%</bdi>، بينما يُفرز النورأدرينالين بنسبة <bdi>20%</bdi> تقريباً.</span></div>
+    </div>
+    <h3 class="h3" style="margin-top:22px;font-size:16px">
+      <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>
+      المصطلحات المختصرة
+    </h3>
+    <div class="abbr">
+      <div><span class="k">SNS</span><span>الجهاز العصبي الودي</span></div>
+      <div><span class="k">GPCR</span><span>مستقبلات مقترنة بالبروتين G</span></div>
+      <div><span class="k">cAMP</span><span>الأدينوزين أحادي الفوسفات الحلقي</span></div>
+      <div><span class="k">AV node</span><span>العقدة الأذينية البطينية</span></div>
+      <div><span class="k">CO</span><span>النتاج القلبي</span></div>
+      <div><span class="k">Lipolysis</span><span>تحلل الدسم</span></div>
+      <div><span class="k">Mydriasis</span><span>توسع الحدقة</span></div>
+      <div><span class="k">Inotropy</span><span>قلوصية العضلة القلبية</span></div>
+    </div>
+  </div>
+
+  <footer class="doc-foot">
+    <p style="margin:0"><b>الجهاز العصبي الودي</b> · الجلسة العملية الرابعة — الناهضات والحاجبات الأدرينيرجية</p>
+    <p style="margin:4px 0 0">مبني على محتوى المحاضرة · الوضع الداكن <bdi class="en">AMOLED</bdi> مع إضاءة نيون</p>
+  </footer>
+</div>
+
+<button class="totop" id="totop" aria-label="العودة إلى الأعلى">
+  <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  var readbar = document.getElementById('readbar');
+  var totop = document.getElementById('totop');
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    readbar.style.width = p + '%';
+    if(doc.scrollTop > 500){ totop.classList.add('show'); }
+    else { totop.classList.remove('show'); }
+  }
+
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
