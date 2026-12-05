@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الناهضات الأدرينرجية — محاضرة واختبارات تفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. TOKENS ===== */
+:root{
+  --font-head:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  --bg:#F1F5F9;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFC;
+  --surface-3:#EFF3F8;
+  --border:#CBD5E1;
+  --border-soft:#E2E8F0;
+  --text:#0F172A;
+  --text-2:#334155;
+  --muted:#475569;
+  --primary:#8B5CF6;
+  --primary-2:#5B21B6;
+  --primary-ink:#5B21B6;
+  --primary-soft:rgba(139,92,246,.09);
+  --cyan:#06B6D4;
+  --cyan-ink:#0E7490;
+  --cyan-soft:rgba(6,182,212,.10);
+  --green:#10B981;
+  --green-ink:#047857;
+  --green-soft:rgba(16,185,129,.10);
+  --amber:#F59E0B;
+  --amber-ink:#B45309;
+  --amber-soft:rgba(245,158,11,.11);
+  --rose:#F43F5E;
+  --rose-ink:#BE123C;
+  --rose-soft:rgba(244,63,94,.09);
+  --warn-border:rgba(244,63,94,.55);
+  --shadow:0 4px 16px -4px rgba(15,23,42,.07);
+  --shadow-lg:0 18px 46px -24px rgba(15,23,42,.22);
+  --topbar-bg:rgba(255,255,255,.84);
+  --radius:12px;
+  --radius-sm:9px;
+}
+[data-theme="dark"]{
+  --bg:#000000;
+  --surface:#0A0A12;
+  --surface-2:#101019;
+  --surface-3:#151522;
+  --border:#2B2B40;
+  --border-soft:#1E1E2E;
+  --text:#F8FAFC;
+  --text-2:#D7DEE8;
+  --muted:#9AA6B6;
+  --primary:#A78BFA;
+  --primary-2:#C4B5FD;
+  --primary-ink:#C4B5FD;
+  --primary-soft:rgba(139,92,246,.16);
+  --cyan:#22D3EE;
+  --cyan-ink:#67E8F9;
+  --cyan-soft:rgba(34,211,238,.12);
+  --green:#34D399;
+  --green-ink:#6EE7B7;
+  --green-soft:rgba(52,211,153,.12);
+  --amber:#FBBF24;
+  --amber-ink:#FCD34D;
+  --amber-soft:rgba(251,191,36,.12);
+  --rose:#FB7185;
+  --rose-ink:#FDA4AF;
+  --rose-soft:rgba(251,113,133,.12);
+  --warn-border:rgba(251,113,133,.55);
+  --shadow:0 0 0 1px rgba(139,92,246,.05),0 10px 30px -18px rgba(0,0,0,.9);
+  --shadow-lg:0 0 0 1px rgba(139,92,246,.12),0 24px 60px -26px rgba(139,92,246,.28);
+  --topbar-bg:rgba(8,8,14,.82);
+}
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.85;
+  color:var(--text-2);
+  text-align:right;
+  background:
+    radial-gradient(1000px 520px at 88% -8%,var(--primary-soft),transparent 62%),
+    radial-gradient(820px 460px at -6% 28%,var(--cyan-soft),transparent 60%),
+    var(--bg);
+  transition:background-color .35s ease,color .35s ease;
+}
+::selection{background:var(--primary);color:#fff}
+a{color:var(--primary-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--text);line-height:1.45;margin:0}
+p{margin:0 0 10px}
+ul,ol{margin:8px 0 4px;padding-inline-start:22px}
+li{margin:4px 0}
+bdi,.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.muted{color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+.icon{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+.shell{max-width:940px;margin:0 auto;padding:10px clamp(14px,3vw,26px) 90px}
+[hidden]{display:none!important}
+/* ===== 3. TOPBAR ===== */
+.topbar{
+  position:sticky;top:10px;z-index:60;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--topbar-bg);
+  border:1px solid var(--border);border-radius:16px;
+  padding:9px 12px;box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  margin-bottom:4px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-logo{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(135deg,#8B5CF6,#06B6D4);
+  box-shadow:0 6px 18px -6px rgba(139,92,246,.55);
+}
+[data-theme="dark"] .brand-logo{box-shadow:0 0 22px rgba(139,92,246,.55)}
+.brand-logo .icon{width:22px;height:22px}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-family:var(--font-head);font-size:1.02rem;color:var(--text);font-weight:800}
+.brand-text small{font-size:.68rem;color:var(--muted);letter-spacing:.03em}
+.nav{
+  display:flex;align-items:center;gap:3px;margin-inline-start:auto;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:4px;
+}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:0;background:transparent;color:var(--muted);
+  font-family:var(--font-body);font-size:.86rem;font-weight:600;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap;
+}
+.nav-btn:hover{color:var(--text);text-decoration:none}
+.nav-btn.active{background:var(--surface);color:var(--primary-ink);box-shadow:0 2px 8px -2px rgba(15,23,42,.16)}
+[data-theme="dark"] .nav-btn.active{background:var(--surface-3);box-shadow:0 0 16px rgba(139,92,246,.22)}
+.nav-badge{
+  min-width:26px;padding:1px 6px;border-radius:999px;
+  background:var(--primary-soft);color:var(--primary-ink);
+  font-size:.68rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;
+}
+.icon-btn{
+  width:40px;height:40px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--border);border-radius:12px;
+  background:var(--surface);color:var(--text-2);cursor:pointer;
+  transition:border-color .2s,color .2s,box-shadow .2s;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary-ink)}
+[data-theme="dark"] .icon-btn:hover{box-shadow:0 0 16px rgba(139,92,246,.28)}
+.theme-toggle .sun{display:none}
+.theme-toggle .moon{display:block}
+[data-theme="dark"] .theme-toggle .sun{display:block}
+[data-theme="dark"] .theme-toggle .moon{display:none}
+/* ===== 4. HERO ===== */
+.hero{
+  position:relative;overflow:hidden;margin-top:16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:clamp(20px,4vw,38px);
+  box-shadow:var(--shadow-lg);scroll-margin-top:110px;
+}
+.hero::before{
+  content:"";position:absolute;inset-block:0;inset-inline-end:0;width:6px;
+  background:linear-gradient(180deg,var(--primary),var(--cyan));
+}
+.hero::after{
+  content:"";position:absolute;inset-inline-start:-120px;inset-block-start:-140px;
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,var(--primary-soft),transparent 70%);
+  pointer-events:none;
+}
+.hero > *{position:relative;z-index:1}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--primary-soft);color:var(--primary-ink);
+  border-radius:999px;padding:6px 14px;
+  font-size:.74rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.pill .icon{width:15px;height:15px}
+.hero h1{font-size:clamp(2rem,4.6vw,2.9rem);font-weight:900;margin:16px 0 6px;letter-spacing:-.01em}
+.hero-en{
+  font-family:var(--font-head);font-size:clamp(.82rem,1.6vw,1rem);
+  font-weight:700;color:var(--primary-ink);text-transform:uppercase;letter-spacing:.16em;
+}
+.hero-lead{margin:14px 0 0;max-width:64ch;color:var(--text-2)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-item{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:5px 11px;
+  font-size:.76rem;color:var(--muted);font-weight:600;
+}
+.meta-item .icon{width:14px;height:14px;color:var(--primary-ink)}
+.objectives{
+  margin-top:20px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;box-shadow:inset -4px 0 0 var(--primary);
+}
+.obj-head{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:800;color:var(--text);font-size:.98rem;margin-bottom:6px}
+.obj-head .icon{color:var(--primary-ink);width:18px;height:18px}
+.objectives p{margin:0;font-size:.9rem;color:var(--text-2)}
+.objectives .obj-list{margin:4px 0 0;font-size:.9rem}
+/* ===== 5. ROADMAP ===== */
+.roadmap{margin-top:22px}
+.roadmap-title{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:10px}
+.roadmap-title .icon{width:15px;height:15px}
+.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.road-chip{
+  display:flex;align-items:flex-start;gap:9px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:9px 11px;color:var(--text);
+  text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.road-chip:hover{text-decoration:none;border-color:var(--primary);transform:translateY(-1px);box-shadow:var(--shadow)}
+[data-theme="dark"] .road-chip:hover{box-shadow:0 0 18px rgba(139,92,246,.22)}
+.rn{
+  flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);
+  font-family:var(--font-head);font-weight:800;font-size:.74rem;
+  font-variant-numeric:tabular-nums;
+}
+.rt{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.rt b{font-size:.8rem;font-weight:700;color:var(--text)}
+.road-sub{font-size:.66rem;color:var(--muted)}
+.road-chip--test .rn{background:var(--cyan-soft);color:var(--cyan-ink)}
+/* ===== 6. UNIT HEADS ===== */
+.unit-head{
+  position:relative;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:inset -4px 0 0 var(--primary),var(--shadow);
+  margin:34px 0 13px;scroll-margin-top:112px;
+}
+.unit-head--main{padding:clamp(20px,3.4vw,28px);border-radius:14px}
+.unit-head--sub{padding:15px 17px;margin-top:26px}
+.uh-main{flex:1 1 320px;min-width:0}
+.eyebrow{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-head);font-size:.69rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.13em;
+  margin-bottom:7px;
+}
+.num-badge{
+  display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;
+  border-radius:7px;background:var(--primary-soft);color:var(--primary-ink);
+  font-size:.68rem;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.unit-head h2{font-size:clamp(1.25rem,2.6vw,1.55rem);font-weight:800}
+.unit-head h3{font-size:clamp(1.08rem,2.2vw,1.26rem);font-weight:800}
+.u-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:3px 9px;font-size:.7rem;font-weight:600;color:var(--muted);
+}
+.chip--purple{background:var(--primary-soft);border-color:transparent;color:var(--primary-ink)}
+.chip--green{background:var(--green-soft);border-color:transparent;color:var(--green-ink)}
+.chip--cyan{background:var(--cyan-soft);border-color:transparent;color:var(--cyan-ink)}
+.chip--amber{background:var(--amber-soft);border-color:transparent;color:var(--amber-ink)}
+.chip--rose{background:var(--rose-soft);border-color:transparent;color:var(--rose-ink)}
+.quiz-jump{
+  flex:none;display:inline-flex;align-items:center;gap:7px;
+  background:var(--primary-soft);border:1px solid var(--primary);
+  color:var(--primary-ink);border-radius:999px;
+  padding:8px 14px;font-family:var(--font-body);font-size:.78rem;font-weight:700;
+  text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s;
+  white-space:nowrap;
+}
+.quiz-jump .icon{width:16px;height:16px}
+.quiz-jump:hover{background:var(--primary);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(139,92,246,.6)}
+[data-theme="dark"] .quiz-jump:hover{box-shadow:0 0 22px rgba(139,92,246,.45)}
+.quiz-jump.is-started{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.quiz-jump.is-done{background:var(--green-soft);border-color:var(--green);color:var(--green-ink)}
+.quiz-jump.is-done:hover{background:var(--green);color:#fff}
+/* ===== 7. CARDS ===== */
+.unit-body{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin-bottom:20px}
+.card{
+  --accent:transparent;
+  position:relative;min-width:0;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(16px,2.4vw,22px);
+  box-shadow:inset -4px 0 0 var(--accent),var(--shadow);
+}
+.card--info{--accent:var(--primary)}
+.card--tip{--accent:var(--amber)}
+.card--warn{--accent:var(--rose);border:1.5px dashed var(--warn-border)}
+.card--success{--accent:var(--green)}
+.card--cyan{--accent:var(--cyan)}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card-head h4{margin:0;font-size:1.02rem;font-weight:800}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--primary-soft);color:var(--primary-ink);
+  border-radius:999px;padding:3px 10px;
+  font-size:.68rem;font-weight:700;letter-spacing:.02em;
+}
+.badge .icon{width:13px;height:13px}
+.badge.green{background:var(--green-soft);color:var(--green-ink)}
+.badge.amber{background:var(--amber-soft);color:var(--amber-ink)}
+.badge.rose{background:var(--rose-soft);color:var(--rose-ink)}
+.badge.cyan{background:var(--cyan-soft);color:var(--cyan-ink)}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card h4{margin:14px 0 7px;font-size:.98rem;color:var(--text)}
+.card h4:first-child{margin-top:0}
+.card ul li::marker{color:var(--primary)}
+.card--warn ul li::marker{color:var(--rose)}
+.card--tip ul li::marker{color:var(--amber)}
+.card--success ul li::marker{color:var(--green)}
+.kv{
+  display:grid;grid-template-columns:minmax(96px,.36fr) 1fr;
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:12px 0;
+}
+.kv dt{
+  background:var(--surface-2);padding:9px 11px;font-weight:700;color:var(--text);
+  font-size:.82rem;border-bottom:1px solid var(--border-soft);
+}
+.kv dd{margin:0;padding:9px 11px;font-size:.86rem;border-bottom:1px solid var(--border-soft);min-width:0}
+.kv dt:nth-last-of-type(1),.kv dd:nth-last-of-type(1){border-bottom:0}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:13px 0}
+.compare-col{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:13px 14px;
+  border-top:3px solid var(--compare-accent,var(--primary));
+}
+.compare-col h5{
+  margin:0 0 6px;font-family:var(--font-head);font-size:.9rem;font-weight:800;color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.compare-col h5 .icon{width:15px;height:15px;color:var(--compare-accent,var(--primary))}
+.compare-col p,.compare-col ul{font-size:.83rem;margin-bottom:0}
+.compare-col--cyan{--compare-accent:var(--cyan)}
+.compare-col--green{--compare-accent:var(--green)}
+.compare-col--amber{--compare-accent:var(--amber)}
+.compare-col--rose{--compare-accent:var(--rose)}
+.compare-col--purple{--compare-accent:var(--primary)}
+.steps{display:grid;gap:8px;margin:12px 0}
+.step{
+  display:flex;gap:11px;align-items:flex-start;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+}
+.step .sn{
+  flex:none;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green-ink);
+  font-family:var(--font-head);font-weight:800;font-size:.76rem;font-variant-numeric:tabular-nums;
+}
+.step p{margin:0;font-size:.85rem}
+.figure{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin:14px 0;overflow:hidden}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{font-size:.76rem;color:var(--muted);margin-top:8px;text-align:center}
+.svg-t{fill:var(--text);font-family:var(--font-body);font-size:15px;font-weight:600;direction:rtl}
+.svg-m{fill:var(--muted);font-family:var(--font-body);font-size:13px;direction:rtl}
+.svg-xs{fill:var(--muted);font-family:var(--font-body);font-size:12px;direction:rtl}
+.svg-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.svg-box{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+.svg-purple{fill:var(--primary-soft);stroke:var(--primary);stroke-width:1.3}
+.svg-cyan{fill:var(--cyan-soft);stroke:var(--cyan);stroke-width:1.3}
+.svg-amber{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.3}
+.svg-green{fill:var(--green-soft);stroke:var(--green);stroke-width:1.3}
+.svg-rose{fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.3}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin:13px 0}
+.drug-mini{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.drug-mini h5{margin:0 0 7px;font-family:var(--font-head);font-size:.92rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px}
+.drug-mini h5 .icon{width:16px;height:16px;color:var(--primary-ink)}
+.drug-mini p,.drug-mini ul{font-size:.83rem;margin-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.87rem}
+thead{display:table-header-group}
+th{
+  background:var(--primary-soft);color:var(--primary-ink);
+  font-family:var(--font-head);font-weight:700;font-size:.8rem;
+  text-align:right;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+td{padding:10px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--text-2)}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:center}
+.fn{font-size:.68em;line-height:0}
+.fn a{color:var(--rose-ink);font-weight:700;text-decoration:none}
+.fn a:hover{text-decoration:underline}
+.footnotes{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.footnotes li{display:flex;gap:10px;font-size:.84rem;margin:0;scroll-margin-top:120px}
+.footnotes .fnum{
+  flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--rose-soft);color:var(--rose-ink);font-weight:800;font-size:.72rem;
+}
+.color-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}
+.leg{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:.78rem}
+.leg .dot{width:10px;height:10px;border-radius:50%;flex:none}
+/* ===== 8. BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--primary);border-radius:9px;
+  background:var(--primary);color:#fff;
+  font-family:var(--font-body);font-size:.84rem;font-weight:700;
+  padding:9px 16px;cursor:pointer;
+  transition:filter .2s,box-shadow .2s,transform .15s,background .2s,color .2s,border-color .2s;
+}
+.btn .icon{width:16px;height:16px}
+.btn:hover{filter:brightness(1.06);box-shadow:0 8px 18px -10px rgba(139,92,246,.65)}
+[data-theme="dark"] .btn:hover{box-shadow:0 0 20px rgba(139,92,246,.4)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--text-2);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary-ink);box-shadow:none}
+.btn.small{padding:6px 11px;font-size:.76rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;filter:none}
+/* ===== 9. TESTS HERO & PROGRESS ===== */
+.tests-hero{
+  position:relative;overflow:hidden;margin-top:16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:clamp(20px,4vw,34px);
+  box-shadow:var(--shadow-lg);
+}
+.tests-hero::before{
+  content:"";position:absolute;inset-block:0;inset-inline-end:0;width:6px;
+  background:linear-gradient(180deg,var(--cyan),var(--primary));
+}
+.tests-hero h1{font-size:clamp(1.7rem,4vw,2.35rem);font-weight:900;margin:14px 0 6px}
+.tests-hero .hero-lead{font-size:.92rem}
+.progress-panel{
+  margin-top:18px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;box-shadow:inset -4px 0 0 var(--cyan);
+}
+.progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.progress-top span{font-size:.82rem;font-weight:700;color:var(--text)}
+.progress-top b{font-family:var(--font-head);font-size:.9rem;color:var(--cyan-ink);font-variant-numeric:tabular-nums}
+.progress-track{height:10px;background:var(--surface-3);border:1px solid var(--border-soft);border-radius:999px;overflow:hidden}
+.progress-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--primary));
+  transition:width .5s ease;
+}
+[data-theme="dark"] .progress-fill{box-shadow:0 0 14px rgba(34,211,238,.45)}
+.progress-note{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.progress-note p{margin:0;font-size:.74rem;color:var(--muted)}
+.test-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-top:18px}
+.index-chip{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:9px;padding:6px 9px;text-decoration:none;color:var(--text);
+  transition:border-color .2s,box-shadow .2s;
+}
+.index-chip:hover{text-decoration:none;border-color:var(--primary);box-shadow:var(--shadow)}
+.ic-num{
+  flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);
+  font-family:var(--font-head);font-weight:800;font-size:.66rem;font-variant-numeric:tabular-nums;
+}
+.ic-label{font-size:.71rem;font-weight:600;color:var(--text-2);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index-chip.is-done{border-color:var(--green)}
+.index-chip.is-done .ic-num{background:var(--green-soft);color:var(--green-ink)}
+.index-chip.is-started{border-color:var(--amber)}
+.index-chip.is-started .ic-num{background:var(--amber-soft);color:var(--amber-ink)}
+/* ===== 10. TEST CARDS ===== */
+.test-card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:clamp(17px,2.8vw,26px);
+  box-shadow:var(--shadow);margin-top:16px;scroll-margin-top:112px;
+}
+.test-card.flash-hit{animation:flashHit 1.3s ease}
+@keyframes flashHit{
+  0%{box-shadow:0 0 0 3px var(--primary),var(--shadow-lg)}
+  100%{box-shadow:0 0 0 0 transparent,var(--shadow)}
+}
+.test-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border-soft);padding-bottom:13px;margin-bottom:15px;
+}
+.test-title{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1 1 260px}
+.test-num{
+  flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);
+  font-family:var(--font-head);font-weight:900;font-size:.86rem;font-variant-numeric:tabular-nums;
+}
+.test-title h2{font-size:clamp(1rem,2.2vw,1.2rem);font-weight:800;line-height:1.5}
+.test-title .eyebrow{margin-bottom:2px;font-size:.62rem}
+.test-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.state-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:3px 9px;font-size:.68rem;font-weight:700;color:var(--muted);
+  white-space:nowrap;
+}
+.state-chip.is-started{background:var(--amber-soft);border-color:transparent;color:var(--amber-ink)}
+.state-chip.is-done{background:var(--green-soft);border-color:transparent;color:var(--green-ink)}
+.back-link{
+  display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:600;
+  color:var(--muted);text-decoration:none;padding:3px 6px;border-radius:7px;
+}
+.back-link:hover{color:var(--primary-ink);text-decoration:none;background:var(--primary-soft)}
+.back-link .icon{width:13px;height:13px}
+.q-box{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:13px 15px;margin-bottom:13px;
+  box-shadow:inset -3px 0 0 var(--primary);
+}
+.q-box .q-label{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.66rem;font-weight:700;color:var(--primary-ink);
+  text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;
+}
+.q-box .q-label .icon{width:13px;height:13px}
+.q-box p{margin:0;font-size:.9rem;font-weight:600;color:var(--text)}
+.q-box .q-hint{font-size:.76rem;font-weight:400;color:var(--muted);margin-top:5px}
+.statement{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;margin-bottom:13px;
+  font-size:.92rem;color:var(--text);position:relative;
+  box-shadow:inset -3px 0 0 var(--amber);
+}
+.statement::before{
+  content:"«";position:absolute;inset-inline-end:8px;inset-block-start:-6px;
+  font-family:var(--font-head);font-size:2.2rem;color:var(--primary);opacity:.25;
+}
+/* ===== 11. OPTIONS ===== */
+.options{display:grid;gap:8px;margin-bottom:13px}
+.option{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 12px;cursor:pointer;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+  font-size:.86rem;color:var(--text-2);
+}
+.option:hover{border-color:var(--primary)}
+.option input[type="radio"],.option input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;
+  width:19px;height:19px;flex:none;margin:4px 0 0;
+  border:2px solid var(--border);border-radius:50%;
+  background:var(--surface);cursor:pointer;position:relative;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.option input[type="radio"]:checked,.option input[type="checkbox"]:checked{
+  border-color:var(--primary);background:var(--primary);
+  box-shadow:inset 0 0 0 3.5px var(--surface);
+}
+.option .opt-key{
+  flex:none;min-width:24px;height:24px;padding:0 5px;border-radius:7px;
+  display:inline-grid;place-items:center;
+  background:var(--surface-3);color:var(--muted);
+  font-family:var(--font-head);font-weight:800;font-size:.72rem;
+}
+.option .opt-text{min-width:0}
+.option .opt-text small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.option.is-selected{border-color:var(--primary);background:var(--primary-soft)}
+.option.is-selected .opt-key{background:var(--primary);color:#fff}
+.option.is-correct{border-color:var(--green);background:var(--green-soft)}
+.option.is-correct .opt-key{background:var(--green);color:#fff}
+.option.is-wrong{border-color:var(--rose);background:var(--rose-soft)}
+.option.is-wrong .opt-key{background:var(--rose);color:#fff}
+.option.is-correct::after,.option.is-wrong::after{
+  flex:none;margin-inline-start:auto;font-weight:800;font-size:.95rem;
+}
+.option.is-correct::after{content:"✓";color:var(--green-ink)}
+.option.is-wrong::after{content:"✕";color:var(--rose-ink)}
+.option input:disabled{cursor:default}
+/* ===== 12. TRUE / FALSE ===== */
+.tf-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.tf-opt{
+  flex:1 1 120px;display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--border);border-radius:10px;padding:10px 14px;
+  background:var(--surface-2);cursor:pointer;font-weight:700;font-size:.88rem;color:var(--text-2);
+  transition:border-color .18s,background .18s,color .18s;
+}
+.tf-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.tf-opt .icon{width:17px;height:17px}
+.tf-opt:hover{border-color:var(--primary)}
+.tf-opt.is-selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink)}
+.tf-opt.is-correct{border-color:var(--green);background:var(--green-soft);color:var(--green-ink)}
+.tf-opt.is-wrong{border-color:var(--rose);background:var(--rose-soft);color:var(--rose-ink)}
+.just-block{margin-top:6px}
+.just-title{
+  display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--muted);
+  margin-bottom:7px;
+}
+.just-title .icon{width:14px;height:14px}
+/* ===== 13. MATCHING TABLES ===== */
+.match-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:13px}
+.match-table{width:100%;min-width:620px;border-collapse:collapse;font-size:.84rem}
+.match-table th{font-size:.74rem}
+.match-table td{padding:8px 9px}
+.match-table select{
+  width:100%;min-width:150px;
+  font-family:var(--font-body);font-size:.79rem;color:var(--text);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:7px 8px;cursor:pointer;
+}
+.match-table select:focus{outline:2px solid var(--primary);outline-offset:1px}
+.match-table select.ok{border-color:var(--green);background:var(--green-soft);color:var(--green-ink)}
+.match-table select.bad{border-color:var(--rose);background:var(--rose-soft);color:var(--rose-ink)}
+.match-table .inline-correct{display:block;font-size:.67rem;color:var(--green-ink);margin-top:4px;font-weight:600}
+.match-table .inline-correct.bad{color:var(--rose-ink)}
+/* ===== 14. DRAG & DROP ===== */
+.dnd-hint{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);margin-bottom:9px}
+.dnd-hint .icon{width:14px;height:14px}
+.chip-pool{
+  display:flex;flex-wrap:wrap;gap:7px;min-height:48px;
+  background:var(--surface-2);border:1.5px dashed var(--border);
+  border-radius:10px;padding:9px;margin-bottom:10px;transition:border-color .18s,background .18s;
+}
+.chip-pool.drop-hover{border-color:var(--primary);background:var(--primary-soft)}
+.drug-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:5px 12px;
+  font-family:var(--font-body);font-size:.78rem;font-weight:600;color:var(--text);
+  cursor:grab;transition:border-color .18s,background .18s,box-shadow .18s,transform .15s;
+}
+.drug-chip:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.drug-chip.is-picked{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink);box-shadow:0 0 0 2px var(--primary-soft)}
+.drug-chip.ok{border-color:var(--green);background:var(--green-soft);color:var(--green-ink);cursor:default}
+.drug-chip.bad{border-color:var(--rose);background:var(--rose-soft);color:var(--rose-ink)}
+.dnd-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+.dnd-zone{
+  background:var(--surface-2);border:1.5px dashed var(--border);
+  border-radius:10px;padding:10px;min-height:120px;
+  transition:border-color .18s,background .18s;
+}
+.dnd-zone.drop-hover{border-color:var(--primary);background:var(--primary-soft)}
+.dnd-zone h5{
+  margin:0 0 7px;font-family:var(--font-head);font-size:.8rem;font-weight:800;color:var(--text);
+  display:flex;align-items:center;gap:5px;
+}
+.dnd-zone h5 .zone-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dnd-zone p{font-size:.68rem;color:var(--muted);margin:0 0 8px;line-height:1.5}
+.zone-body{display:flex;flex-wrap:wrap;gap:6px;min-height:32px}
+/* ===== 15. ORDERING ===== */
+.order-list{list-style:none;margin:0 0 13px;padding:0;display:grid;gap:8px}
+.order-item{
+  display:flex;align-items:center;gap:9px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;padding:9px 11px;font-size:.84rem;color:var(--text-2);
+}
+.order-item .oi-text{flex:1;min-width:0}
+.order-item .oi-btns{display:flex;gap:3px;flex:none}
+.oi-btn{
+  width:28px;height:28px;display:grid;place-items:center;
+  border:1px solid var(--border);border-radius:7px;background:var(--surface);
+  color:var(--muted);cursor:pointer;transition:border-color .18s,color .18s;
+}
+.oi-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary-ink)}
+.oi-btn:disabled{opacity:.3;cursor:not-allowed}
+.oi-btn .icon{width:14px;height:14px}
+.order-item .oi-num{
+  flex:none;width:23px;height:23px;border-radius:6px;display:grid;place-items:center;
+  background:var(--surface-3);color:var(--muted);font-size:.68rem;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.order-item.ok{border-color:var(--green);background:var(--green-soft)}
+.order-item.ok .oi-num{background:var(--green);color:#fff}
+.order-item.bad{border-color:var(--rose);background:var(--rose-soft)}
+.order-item.bad .oi-num{background:var(--rose);color:#fff}
+.correct-seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.correct-seq .cs{
+  display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);
+  border:1px solid var(--green);border-radius:8px;padding:4px 8px;font-size:.7rem;color:var(--green-ink);
+}
+.correct-seq .cs b{font-family:var(--font-head);font-weight:900}
+/* ===== 16. FLASHCARD ===== */
+.flashcard{
+  perspective:1400px;margin-bottom:13px;cursor:pointer;scroll-margin-top:112px;
+}
+.flash-inner{
+  display:grid;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.4,.1,.2,1);
+  min-height:200px;
+}
+.flashcard.is-flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{
+  grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:clamp(17px,3vw,26px);
+  box-shadow:inset -4px 0 0 var(--primary);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.flash-face.back{
+  transform:rotateY(180deg);
+  box-shadow:inset -4px 0 0 var(--green);
+  background:var(--surface);
+}
+.flash-label{
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  background:var(--primary-soft);color:var(--primary-ink);
+  border-radius:999px;padding:3px 9px;font-size:.66rem;font-weight:700;margin-bottom:9px;
+}
+.flash-face.back .flash-label{background:var(--green-soft);color:var(--green-ink)}
+.flash-label .icon{width:12px;height:12px}
+.flash-face .q-text{font-size:.94rem;font-weight:600;color:var(--text);margin:0}
+.flash-face .a-text{font-size:.86rem;color:var(--text-2)}
+.flash-face .a-text p:last-child,.flash-face .a-text ul:last-child{margin-bottom:0}
+.flash-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.flash-hint{font-size:.72rem;color:var(--muted)}
+/* ===== 17. FEEDBACK & ANALYSIS ===== */
+.quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.quiz-feedback{
+  margin-top:13px;border-radius:11px;padding:13px 15px;
+  background:var(--surface-2);border:1px solid var(--border);
+  animation:fadeUp .3s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.quiz-feedback.good{background:var(--green-soft);border-color:var(--green)}
+.quiz-feedback.bad{background:var(--rose-soft);border-color:var(--rose)}
+.verdict{
+  display:flex;align-items:flex-start;gap:8px;margin:0;
+  font-family:var(--font-head);font-weight:800;font-size:.92rem;color:var(--text);
+}
+.verdict .icon{width:19px;height:19px;margin-top:3px;flex:none}
+.quiz-feedback.good .verdict .icon{color:var(--green-ink)}
+.quiz-feedback.bad .verdict .icon{color:var(--rose-ink)}
+.verdict small{display:block;font-family:var(--font-body);font-weight:500;font-size:.76rem;color:var(--muted);margin-top:2px}
+.analysis{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+.analysis summary{
+  cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:.8rem;color:var(--text);
+  list-style:none;display:flex;align-items:center;gap:6px;
+}
+.analysis summary::-webkit-details-marker{display:none}
+.analysis summary .icon{width:14px;height:14px;transition:transform .2s}
+.analysis[open] summary .icon{transform:rotate(180deg)}
+.analysis-body{font-size:.82rem;color:var(--text-2);padding-top:8px}
+.analysis-body h5{margin:9px 0 4px;font-family:var(--font-head);font-size:.8rem;color:var(--text);font-weight:800}
+.analysis-body h5:first-child{margin-top:0}
+.analysis-body ul{margin:4px 0;padding-inline-start:19px}
+.analysis-body li{margin:3px 0}
+.analysis-body .why-ok{color:var(--green-ink);font-weight:700}
+.analysis-body .why-no{color:var(--rose-ink);font-weight:700}
+.analysis-body .when{color:var(--muted);font-size:.95em}
+.feedback-score{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;
+  padding:2px 9px;font-size:.68rem;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+/* ===== 18. TOAST & FOOTER ===== */
+.toast{
+  position:fixed;inset-block-end:22px;inset-inline-start:50%;transform:translate(50%,20px);
+  z-index:100;max-width:min(92vw,420px);
+  background:var(--text);color:var(--surface);
+  border-radius:10px;padding:10px 16px;font-size:.82rem;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+[data-theme="dark"] .toast{background:var(--surface-3);color:var(--text);border:1px solid var(--primary);box-shadow:0 0 24px rgba(139,92,246,.4)}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.app-footer{
+  margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:.74rem;color:var(--muted);
+}
+.app-footer .f-brand{display:flex;align-items:center;gap:7px}
+.app-footer .icon{width:14px;height:14px;color:var(--primary-ink)}
+/* ===== 19. SMALL PRINT & PRINT-FREE HELPERS ===== */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.note-line{font-size:.78rem;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.text-small{font-size:.8rem}
+</style>
+</head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.4A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.6L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.8-5"/></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.2 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.2a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.4 1 2.5h6c0-1.1.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5a5.5 5.5 0 0 0 1-8.9z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14"/><path d="m5 7-3 7h6L5 7zM19 7l-3 7h6l-3-7z"/><path d="M8 21h8"/></symbol>
+<symbol id="i-graduation" viewBox="0 0 24 24"><path d="m22 9-10-5L2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M4 3v6a5 5 0 0 0 10 0V3"/><path d="M4 3H2M14 3h2"/><path d="M9 14v2a5 5 0 0 0 10 0v-1"/><circle cx="19" cy="12" r="2"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0-3 3v.1A3.5 3.5 0 0 0 4 9.5c0 .6.2 1.2.5 1.7A3.5 3.5 0 0 0 3.5 14 3.5 3.5 0 0 0 7 17.5V18a3 3 0 0 0 6 0V3.5A3.5 3.5 0 0 0 9 3z"/><path d="M15 3a3 3 0 0 1 3 3v.1a3.5 3.5 0 0 1 2 3.4c0 .6-.2 1.2-.5 1.7a3.5 3.5 0 0 1 1 2.8 3.5 3.5 0 0 1-3.5 3.5V18a3 3 0 0 1-6 0"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/><path d="M10 11v6M14 11v6"/></symbol>
+</svg>
+<div class="shell">
+<header class="topbar" aria-label="شريط التطبيق">
+  <a class="brand" href="#top" data-nav="lecture" title="العودة إلى بداية المحاضرة">
+    <span class="brand-logo"><svg class="icon"><use href="#i-flask"/></svg></span>
+    <span class="brand-text">
+      <b>فارما</b>
+      <small>الناهضات الأدرينرجية · الجلسة ٨</small>
+    </span>
+  </a>
+  <nav class="nav" aria-label="التنقل بين المحاضرة والاختبارات">
+    <a class="nav-btn active" href="#top" data-nav="lecture" id="navLecture">
+      <svg class="icon"><use href="#i-book"/></svg>
+      <span>المحاضرة</span>
+    </a>
+    <a class="nav-btn" href="#tests" data-nav="tests" id="navTests">
+      <svg class="icon"><use href="#i-quiz"/></svg>
+      <span>الاختبارات</span>
+      <span class="nav-badge" id="navBadge">0/16</span>
+    </a>
+  </nav>
+  <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="التبديل إلى الوضع الداكن" aria-pressed="false">
+    <svg class="icon moon"><use href="#i-moon"/></svg>
+    <svg class="icon sun"><use href="#i-sun"/></svg>
+  </button>
+</header>
+<main id="view-lecture" class="view">
+<header class="hero" id="top">
+  <span class="pill"><svg class="icon"><use href="#i-graduation"/></svg> الجلسة الثامنة · Adrenergic Agonists</span>
+  <h1>الناهضات الأدرينرجية</h1>
+  <div class="hero-en">Adrenergic Agonists — Interactive Lecture</div>
+  <p class="hero-lead">
+    محاضرة دوائية شاملة عن الناهضات الأدرينرجية المباشرة وغير المباشرة والمختلطة،
+    مع بطاقات معرفية مدمجة بـ <b>16 اختبارًا تفاعليًا</b> يغطي كل فقرة من الدرس،
+    من آلية المستقبلات حتى المصفوفة المقارنة النهائية.
+  </p>
+  <div class="meta-row">
+    <span class="meta-item"><svg class="icon"><use href="#i-stethoscope"/></svg> علم الأدوية · Pharmacology</span>
+    <span class="meta-item"><svg class="icon"><use href="#i-graduation"/></svg> الصيدلة / الطب</span>
+    <span class="meta-item"><svg class="icon"><use href="#i-award"/></svg> الدكتورة: طلة قنبر</span>
+    <span class="meta-item"><svg class="icon"><use href="#i-clock"/></svg> العام الدراسي 2024–2025</span>
+  </div>
+  <div class="objectives">
+    <div class="obj-head"><svg class="icon"><use href="#i-target"/></svg> الوصف والأهداف الأكاديمية</div>
+    <p>بنهاية هذه الجلسة يكون الطالب قادرًا على:</p>
+    <ul class="obj-list">
+      <li>تصنيف الناهضات الأدرينرجية إلى مباشرة وغير مباشرة ومختلطة، وربط كل مجموعة بآلية عملها.</li>
+      <li>تمييز المستقبلات المستهدفة (α₁، α₂، β₁، β₂، β₃، D₁/D₂) وتأثيراتها القلبية والوعائية والتنفسية والكلوية.</li>
+      <li>استيعاب التأثيرات المعتمدة على الجرعة، والاستطبابات، والحرائك الدوائية لكل دواء.</li>
+      <li>تجنب الأخطاء الدوائية والتفاعلات الخطيرة: تفاعل الجبن، الاحتقان الارتدادي، والإيقاف المفاجئ للكلونيدين.</li>
+    </ul>
+  </div>
+  <div class="roadmap">
+    <div class="roadmap-title"><svg class="icon"><use href="#i-map"/></svg> خريطة المحاضرة السريعة</div>
+    <div class="road-grid">
+      <a class="road-chip" href="#unit-1"><span class="rn">01</span><span class="rt"><b>التصنيف وآلية العمل</b><span class="road-sub">Direct · Indirect · Mixed</span></span></a>
+      <a class="road-chip" href="#sec-2"><span class="rn">02</span><span class="rt"><b>الناهضات المباشرة</b><span class="road-sub">12 بطاقة دوائية</span></span></a>
+      <a class="road-chip" href="#unit-3"><span class="rn">03</span><span class="rt"><b>غير المباشرة التأثير</b><span class="road-sub">تفاعل الجبن</span></span></a>
+      <a class="road-chip" href="#unit-4"><span class="rn">04</span><span class="rt"><b>مختلطة التأثير</b><span class="road-sub">الإيفيدرين</span></span></a>
+      <a class="road-chip" href="#unit-5"><span class="rn">05</span><span class="rt"><b>مصفوفة المقارنة</b><span class="road-sub">16 دواءً</span></span></a>
+      <a class="road-chip" href="#unit-notes"><span class="rn">06</span><span class="rt"><b>الهوامش والملاحظات</b><span class="road-sub">التوثيق والتصحيحات</span></span></a>
+      <a class="road-chip road-chip--test" href="#tests" data-nav="tests"><span class="rn">16</span><span class="rt"><b>الاختبارات التقييمية</b><span class="road-sub">اختبر كل بطاقة</span></span></a>
+    </div>
+  </div>
+</header>
+<article class="unit">
+  <header class="unit-head unit-head--main" id="unit-1">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">01</span><span>SECTION · CLASSIFICATION &amp; MECHANISM</span></div>
+      <h2>1.0 تصنيف الناهضات الأدرينرجية وآلية العمل العامة</h2>
+      <div class="u-chips"><span class="chip chip--purple">Direct</span><span class="chip chip--cyan">Indirect</span><span class="chip chip--amber">Mixed</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-1" data-test-link="t1"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card card--info">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-info"/></svg> تعريف / مبدأ</span><h4>الناهضات الأدرينرجية ذات التأثير المباشر</h4></div>
+      <p>بوجه عام، ترتبط <b>الناهضات ذات التأثير المباشر</b> بالمستقبلات الأدرينرجية الموجودة على الأعضاء المستجيبة دون أن تتفاعل مع العصبون قبل المشبكي. وتُستخدم هذه العوامل كمجموعة دوائية على نطاق واسع في الممارسة السريرية.</p>
+    </div>
+    <div class="card card--warn">
+      <div class="card-head"><span class="badge rose"><svg class="icon"><use href="#i-alert"/></svg> تحذير / استثناء</span><h4>استثناء الكلونيدين من القاعدة العامة</h4></div>
+      <p>يُستثنى من القاعدة العامة للناهضات المباشرة: ناهضات مستقبلات <bdi>α₂</bdi> (مثل <b>الكلونيدين</b>)، التي تُحدث تأثيراتها من خلال الارتباط بالعصبون قبل المشبكي.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-layers"/></svg> مخطط تصنيفي</span><h4>المجموعات الثلاث وآلية كل مجموعة</h4></div>
+      <div class="figure">
+        <svg viewBox="0 0 860 380" role="img" aria-label="مخطط تصنيف الناهضات الأدرينرجية إلى مباشرة وغير مباشرة ومختلطة">
+          <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#94A3B8"/></marker></defs>
+          <rect x="305" y="10" width="250" height="54" rx="10" class="svg-purple"/>
+          <text x="430" y="43" text-anchor="middle" class="svg-t" style="font-size:17px;font-weight:800">الناهضات الأدرينرجية</text>
+          <text x="430" y="58" text-anchor="middle" class="svg-xs">Adrenergic Agonists</text>
+          <path d="M430 64 V90 M430 90 H145 V116 M430 90 H715 V116" class="svg-line" marker-end="url(#arr1)"/>
+          <rect x="20" y="120" width="250" height="215" rx="10" class="svg-purple"/>
+          <text x="145" y="149" text-anchor="middle" class="svg-t" style="font-size:16px;font-weight:700">مباشرة التأثير</text>
+          <text x="145" y="168" text-anchor="middle" class="svg-xs">Direct-Acting</text>
+          <text x="145" y="198" text-anchor="middle" class="svg-m">ترتبط بالمستقبلات بعد المشبكية</text>
+          <text x="145" y="218" text-anchor="middle" class="svg-m">وتفعّلها مباشرة</text>
+          <text x="145" y="258" text-anchor="middle" class="svg-xs" style="fill:var(--primary-ink)">الإبينفرين · النورإبينفرين</text>
+          <text x="145" y="278" text-anchor="middle" class="svg-xs" style="fill:var(--primary-ink)">الدوبامين</text>
+          <rect x="305" y="120" width="250" height="215" rx="10" class="svg-cyan"/>
+          <text x="430" y="149" text-anchor="middle" class="svg-t" style="font-size:16px;font-weight:700">غير مباشرة التأثير</text>
+          <text x="430" y="168" text-anchor="middle" class="svg-xs">Indirect-Acting</text>
+          <text x="430" y="198" text-anchor="middle" class="svg-m">تزيد تحرر الناقل العصبي أو تثبط</text>
+          <text x="430" y="218" text-anchor="middle" class="svg-m">إعادة قبطه أو استقلابه</text>
+          <text x="430" y="258" text-anchor="middle" class="svg-xs" style="fill:var(--cyan-ink)">الأمفيتامين · التيرامين</text>
+          <text x="430" y="278" text-anchor="middle" class="svg-xs" style="fill:var(--cyan-ink)">الكوكايين</text>
+          <rect x="590" y="120" width="250" height="215" rx="10" class="svg-amber"/>
+          <text x="715" y="149" text-anchor="middle" class="svg-t" style="font-size:16px;font-weight:700">مختلطة التأثير</text>
+          <text x="715" y="168" text-anchor="middle" class="svg-xs">Mixed-Action</text>
+          <text x="715" y="198" text-anchor="middle" class="svg-m">تحفز المستقبلات مباشرة وتزيد</text>
+          <text x="715" y="218" text-anchor="middle" class="svg-m">تحرير النورإبينفرين المخزّن</text>
+          <text x="715" y="258" text-anchor="middle" class="svg-xs" style="fill:var(--amber-ink)">الإيفيدرين</text>
+          <text x="715" y="278" text-anchor="middle" class="svg-xs" style="fill:var(--amber-ink)">السودوإيفيدرين</text>
+          <text x="430" y="366" text-anchor="middle" class="svg-xs">ملاحظة: الكلونيدين ناهض مباشر لمستقبلات α₂ لكنه يعمل عبر العصبون قبل المشبكي</text>
+        </svg>
+        <div class="figcap">مخطط ١ — تصنيف الناهضات الأدرينرجية بحسب آلية العمل الأساسية.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<header class="unit-head unit-head--main" id="sec-2">
+  <div class="uh-main">
+    <div class="eyebrow"><span class="num-badge">02</span><span>SECTION · DIRECT-ACTING ADRENERGIC AGONISTS</span></div>
+    <h2>2.0 الناهضات الأدرينرجية ذات التأثير المباشر</h2>
+    <p class="muted" style="margin:6px 0 0;font-size:.86rem">اثنتا عشرة بطاقة دوائية: المستقبلات، التأثيرات، الاستخدامات، والحرائك الدوائية — وكل بطاقة مدمجة باختبارها.</p>
+    <div class="u-chips"><span class="chip chip--purple">Direct-Acting</span><span class="chip">α / β / D</span><span class="chip">12 بطاقة</span></div>
+  </div>
+</header>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-1">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.1</span><span>DIRECT-ACTING · CATECHOLAMINE</span></div>
+      <h3>الإبينفرين <bdi class="en">(Epinephrine / Adrenalin)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α + β</span><span class="chip chip--amber">تأثير يعتمد على الجرعة</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-1" data-test-link="t2-1"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الإبينفرين <bdi>(Epinephrine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الإبينفرين</b> <bdi>(Epinephrine)</bdi></dd>
+        <dt>التصنيف الدوائي</dt><dd>ناهض أدرينرجي مباشر التأثير (كاتيكولامين)</dd>
+        <dt>المستقبلات المستهدفة</dt><dd>يترابط مع كل من مستقبلات <bdi>α</bdi> و <bdi>β</bdi>.</dd>
+        <dt>الآلية بحسب الجرعة</dt><dd>عند الجرعات المنخفضة تسود تأثيرات <bdi>β</bdi> (توسّع الأوعية الدموية) على الجهاز الوعائي؛ وعند الجرعات المرتفعة تكون تأثيرات <bdi>α</bdi> (تضيّق الأوعية الدموية) هي الأقوى.</dd>
+      </dl>
+      <div class="compare-grid">
+        <div class="compare-col compare-col--cyan"><h5><svg class="icon"><use href="#i-arrow-down"/></svg> جرعات منخفضة</h5><p>تسود تأثيرات <bdi>β</bdi> الوعائية ← توسّع الأوعية الدموية.</p></div>
+        <div class="compare-col compare-col--rose"><h5><svg class="icon"><use href="#i-arrow-down"/></svg> جرعات مرتفعة</h5><p>تسود تأثيرات <bdi>α</bdi> الوعائية ← تضيّق الأوعية الدموية.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-heart"/></svg> تأثيرات</span><h4>التأثيرات القلبية الوعائية</h4></div>
+      <ul>
+        <li><b>تعزيز الوظيفة القلبية:</b> يُعزز الإبينفرين قوة تقلص عضلة القلب ويزيد معدل تقلصها، مما يؤدي إلى زيادة النتاج القلبي (نتيجة تأثيره على مستقبلات <bdi>β₁</bdi>).</li>
+        <li><b>الطلب على الأكسجين:</b> تؤدي هذه التأثيرات إلى زيادة الطلب على الأكسجين في عضلة القلب.</li>
+        <li><b>تحرير الرينين:</b> يُنشّط الإبينفرين مستقبلات <bdi>β₁</bdi> في الكلية، مما يؤدي إلى تحرر الرينين الذي يشارك في إنتاج الأنجيوتنسين <bdi>II</bdi>، وهو عامل قوي قابض للأوعية الدموية.</li>
+        <li><b>تأثيرات الأوعية الدموية المحيطية:</b>
+          <ul>
+            <li>يُحدث الإبينفرين تضيّقًا في الشرايين الموجودة في الجلد والأغشية المخاطية والأحشاء (تأثيرات <bdi>α</bdi>).</li>
+            <li>يسبب توسّع الأوعية الدموية المتجهة إلى الكبد والعضلات الهيكلية (تأثيرات <bdi>β₂</bdi>).</li>
+            <li>تؤدي هذه التأثيرات مجتمعة إلى انخفاض الجريان الدموي الكلوي.</li>
+          </ul>
+        </li>
+        <li><b>المحصلة النهائية على ضغط الدم:</b> ارتفاع ضغط الدم الانقباضي، مترافقًا مع انخفاض طفيف في ضغط الدم الانبساطي، نتيجة توسّع الأوعية الدموية بوساطة مستقبلات <bdi>β₂</bdi> في الأوعية الدموية للعضلات الهيكلية.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-activity"/></svg> تأثيرات</span><h4>التأثيرات التنفسية</h4></div>
+      <ul>
+        <li><b>التوسع القصبي:</b> يُحدث الإبينفرين توسعًا قصبيًا قويًا من خلال تأثيره المباشر على العضلات الملساء القصبية (تأثير مستقبلات <bdi>β₂</bdi>).</li>
+        <li><b>تثبيط الوسائط التحسسية:</b> يثبط تحرر الوسائط التحسسية مثل الهيستامين من الخلايا البدينة.</li>
+      </ul>
+    </div>
+    <div class="card card--tip">
+      <div class="card-head"><span class="badge amber"><svg class="icon"><use href="#i-bulb"/></svg> ملاحظة محورية</span><h4>فرط سكر الدم (Hyperglycemia) الناجم عن الإبينفرين</h4></div>
+      <p>يمتلك الإبينفرين تأثيرًا مهمًا رافعًا لسكر الدم، وذلك نتيجة:</p>
+      <ul>
+        <li><b>زيادة تحلل الغليكوجين</b> في الكبد (تأثير مستقبلات <bdi>β₂</bdi>).</li>
+        <li><b>زيادة تحرر الغلوكاغون</b> (تأثير مستقبلات <bdi>β₂</bdi>).</li>
+        <li><b>انخفاض تحرر الإنسولين</b> (تأثير مستقبلات <bdi>α₂</bdi>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge green"><svg class="icon"><use href="#i-check-circle"/></svg> استطبابات</span><h4>الاستخدامات العلاجية للإبينفرين</h4></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاستخدام العلاجي</th><th>آلية التأثير والوصف الدوائي</th></tr></thead>
+          <tbody>
+            <tr><td><b>التشنج القصبي <bdi>(Bronchospasm)</bdi></b></td><td>يُعد الدواء الأساسي في المعالجة الإسعافية للحالات التنفسية التي يؤدي فيها التضيّق القصبي إلى تراجع الوظيفة التنفسية. بعد بضع دقائق من إعطائه عضليًا أو تحت الجلد، تتحسن الوظيفة التنفسية بدرجة كبيرة.</td></tr>
+            <tr><td><b>الصدمة التأقية <bdi>(Anaphylactic Shock)</bdi></b></td><td>الدواء المفضل لعلاج تفاعلات فرط التحسس من النمط الأول (التأق <bdi>Anaphylaxis</bdi>)، الناجمة عن التعرض لمُحسِّسات، ويمكن أن يكون منقذًا للحياة.</td></tr>
+            <tr><td><b>توقف القلب</b></td><td>يُستخدم لاستعادة النظم القلبي لدى المرضى المصابين بتوقف القلب.</td></tr>
+            <tr><td><b>مادة مساعدة في التخدير الموضعي</b></td><td>يزيد مدة التخدير الموضعي من خلال إحداث تضيّق وعائي في موضع الحقن، وبالتالي يقلل من الامتصاص الجهازي للمخدر الموضعي.</td></tr>
+            <tr><td><b>الجراحة داخل العين</b></td><td>يُستخدم لإحداث توسع الحدقة <bdi>(Mydriasis)</bdi> والمحافظة عليه أثناء الجراحة داخل العين.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card--info">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-target"/></svg> تفصيل مستقبلي</span><h4>تفصيل مستقبلات الإبينفرين في الصدمة التأقية</h4></div>
+      <p>يمتلك الإبينفرين تأثيرات على ثلاثة أنواع رئيسية من المستقبلات في التأق:</p>
+      <ul>
+        <li><b><bdi>α₁</bdi>:</b> يؤدي إلى تقبّض الأوعية الدموية.</li>
+        <li><b><bdi>β₁</bdi>:</b> يسبب زيادة معدل ضربات القلب وقوة التقلص.</li>
+        <li><b><bdi>β₂</bdi><sup class="fn"><a href="#fn-1" title="انظر الملاحظة التوثيقية ١">١</a></sup>:</b> يؤدي إلى إرخاء العضلات الملساء القصبية، وبالتالي معالجة التشنج القصبي، كما يساهم تنبيه <bdi>β₂</bdi> في تثبيط تحرر الهيستامين من الخلايا البدينة.</li>
+        <li><b>الشكل الدوائي:</b> يتوافر عادة على شكل حاقنات ذاتية <bdi>(Autoinjectors)</bdi> لاستخدام المرضى المعرضين لتفاعلات تحسسية شديدة.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-clock"/></svg> حرائك دوائية</span><h4>الحرائك الدوائية <bdi>(Pharmacokinetics)</bdi> للإبينفرين</h4></div>
+      <ul>
+        <li><b>بدء ومدة التأثير:</b> يمتلك بدء تأثير سريع، ولكن مدة تأثيره قصيرة (بسبب سرعة تحلله).</li>
+        <li><b>الاستقلاب والإطراح:</b> يُستقلب بسرعة بواسطة إنزيم <bdi>MAO</bdi> وإنزيم <bdi>COMT</bdi>، وتُطرح مستقلباته في البول.</li>
+        <li><b>طرق الإعطاء:</b> وريديًا، تحت الجلد، الحقن العضلي، عبر الأنبوب داخل الرغامي، عن طريق الاستنشاق، وموضعية داخل العين.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-2">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.2</span><span>DIRECT-ACTING · NEUROTRANSMITTER</span></div>
+      <h3>النورإبينفرين <bdi class="en">(Norepinephrine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α أساسًا + β₁</span><span class="chip">ناقل عصبي أدرينرجي</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-2" data-test-link="t2-2"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>النورإبينفرين <bdi>(Norepinephrine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>النورإبينفرين</b> <bdi>(Norepinephrine)</bdi></dd>
+        <dt>التصنيف</dt><dd>الناقل العصبي في العصبونات الأدرينرجية / ناهض أدرينرجي مباشر.</dd>
+        <dt>الانتقائية</dt><dd>بالرغم من أنه ينبه جميع المستقبلات نظريًا، إلا أن تأثيره الأكبر عند الجرعات العلاجية يكون على مستقبلات <bdi>α</bdi>.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-heart"/></svg> تأثيرات</span><h4>التأثيرات القلبية الوعائية</h4></div>
+      <ul>
+        <li><b>تقبض الأوعية الدموية:</b> يسبب ارتفاعًا في المقاومة المحيطية نتيجة إحداثه تقبضًا وعائيًا شديدًا في معظم الأوعية الدموية، بما في ذلك الأوعية الدموية الكلوية (بوساطة مستقبلات <bdi>α₁</bdi>). ويرتفع كل من ضغط الدم الانقباضي والانبساطي.</li>
+        <li><b>مقارنة مع الإبينفرين:</b> يسبب النورإبينفرين تقبّضًا وعائيًا أكبر من الإبينفرين؛ لأنه لا يُحدث توسعًا وعائيًا تعويضيًا بوساطة مستقبلات <bdi>β₂</bdi><sup class="fn"><a href="#fn-2" title="انظر الملاحظة التوثيقية ٢">٢</a></sup> الموجودة على الأوعية الدموية المغذية للعضلات الهيكلية.</li>
+        <li><b>محدودية الاستخدام التنفسي:</b> يُفسر النشاط الضعيف لـ النورإبينفرين على مستقبلات <bdi>β₂</bdi> عدم فائدته في علاج التشنج القصبي أو التأق.</li>
+      </ul>
+    </div>
+    <div class="card card--tip">
+      <div class="card-head"><span class="badge amber"><svg class="icon"><use href="#i-bulb"/></svg> آلية عمل</span><h4>منعكس مستقبلات الضغط <bdi>(Baroreceptor Reflex)</bdi></h4></div>
+      <div class="figure">
+        <svg viewBox="0 0 860 170" role="img" aria-label="تسلسل منعكس مستقبلات الضغط بعد إعطاء النورإبينفرين">
+          <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#94A3B8"/></marker></defs>
+          <rect x="15" y="42" width="185" height="60" rx="9" class="svg-rose"/>
+          <text x="107" y="70" text-anchor="middle" class="svg-t" style="font-size:14px">↑ ضغط الدم</text>
+          <text x="107" y="88" text-anchor="middle" class="svg-xs">بسبب تقبض α₁</text>
+          <path d="M200 72 H225" class="svg-line" marker-end="url(#arr2)"/>
+          <rect x="228" y="42" width="185" height="60" rx="9" class="svg-box"/>
+          <text x="320" y="70" text-anchor="middle" class="svg-t" style="font-size:14px">تنبيه مستقبلات الضغط</text>
+          <text x="320" y="88" text-anchor="middle" class="svg-xs">Baroreceptors</text>
+          <path d="M413 72 H438" class="svg-line" marker-end="url(#arr2)"/>
+          <rect x="441" y="42" width="185" height="60" rx="9" class="svg-box"/>
+          <text x="533" y="70" text-anchor="middle" class="svg-t" style="font-size:14px">↑ النشاط المبهمي</text>
+          <text x="533" y="88" text-anchor="middle" class="svg-xs">Vagal activity</text>
+          <path d="M626 72 H651" class="svg-line" marker-end="url(#arr2)"/>
+          <rect x="654" y="42" width="191" height="60" rx="9" class="svg-cyan"/>
+          <text x="749" y="70" text-anchor="middle" class="svg-t" style="font-size:14px">بطء قلب انعكاسي</text>
+          <text x="749" y="88" text-anchor="middle" class="svg-xs">Reflex Bradycardia</text>
+          <text x="430" y="140" text-anchor="middle" class="svg-xs">هذا التعويض الانعكاسي لا يؤثر في التأثيرات الإيجابية المقوية لعضلة القلب للنورإبينفرين</text>
+          <text x="430" y="158" text-anchor="middle" class="svg-xs" style="fill:var(--primary-ink)">الأتروبين يحصر التأثير المبهمي ← يظهر تسارع القلب</text>
+        </svg>
+        <div class="figcap">مخطط ٢ — منعكس مستقبلات الضغط بعد ارتفاع الضغط بوساطة النورإبينفرين.</div>
+      </div>
+      <ul>
+        <li><b>التسلسل:</b> يرفع النورإبينفرين ضغط الدم ← تنبيه مستقبلات الضغط ← زيادة النشاط المبهمي ← حدوث بطء قلب انعكاسي.</li>
+        <li><b>ملاحظة:</b> هذا التعويض الانعكاسي لا يؤثر في التأثيرات الإيجابية المقوية لعضلة القلب للنورإبينفرين.</li>
+        <li><b>تأثير الأتروبين:</b> عند إعطاء الأتروبين <bdi>(Atropine)</bdi> الذي يحصر انتقال التأثيرات المبهمية قبل إعطاء النورإبينفرين، يصبح تنبيه القلب بواسطة النورإبينفرين واضحًا على شكل تسرّع قلب <bdi>(Tachycardia)</bdi>.</li>
+      </ul>
+    </div>
+    <div class="card card--success">
+      <div class="card-head"><span class="badge green"><svg class="icon"><use href="#i-check-circle"/></svg> استطباب</span><h4>الاستخدامات العلاجية للنورإبينفرين</h4></div>
+      <ul>
+        <li><b>الصدمة الإنتانية <bdi>(Septic shock)</bdi>:</b> يُستخدم لعلاج الصدمة الإنتانية لأنه يزيد المقاومة الوعائية، ويُعطى عادة على شكل تسريب وريدي مستمر، وليس له استخدامات سريرية أخرى ذات أهمية.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-3">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.3</span><span>DIRECT-ACTING · DOPAMINERGIC + ADRENERGIC</span></div>
+      <h3>الدوبامين <bdi class="en">(Dopamine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α + β + D₁/D₂</span><span class="chip chip--amber">تأثير يعتمد على الجرعة</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-3" data-test-link="t2-3"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الدوبامين <bdi>(Dopamine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الدوبامين</b> <bdi>(Dopamine)</bdi></dd>
+        <dt>الاصطناع والوجود</dt><dd>الطليعة الاستقلابية المباشرة للنورإبينفرين، يوجد طبيعيًا في الجهاز العصبي المركزي <bdi>(CNS)</bdi> وفي لب الغدة الكظرية.</dd>
+        <dt>المستقبلات</dt><dd>يستطيع تنشيط مستقبلات <bdi>α</bdi> و <bdi>β</bdi>، بالإضافة إلى المستقبلات الدوبامينية <bdi>D₁</bdi> و <bdi>D₂</bdi>.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-activity"/></svg> تأثيرات</span><h4>التأثيرات القلبية الوعائية والكلوية بحسب الجرعة</h4></div>
+      <div class="figure">
+        <svg viewBox="0 0 860 330" role="img" aria-label="سلم الجرعات الدوائية للدوبامين ومستقبلات كل مستوى">
+          <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#94A3B8"/></marker></defs>
+          <rect x="25" y="22" width="215" height="80" rx="9" class="svg-cyan"/>
+          <text x="132" y="50" text-anchor="middle" class="svg-t" style="font-size:15px;font-weight:700">جرعات منخفضة جدًا</text>
+          <text x="132" y="69" text-anchor="middle" class="svg-xs">الجرعات الكلوية</text>
+          <text x="132" y="87" text-anchor="middle" class="svg-xs" style="fill:var(--cyan-ink)">D₁ / D₂</text>
+          <path d="M240 62 H270" class="svg-line" marker-end="url(#arr3)"/>
+          <rect x="273" y="22" width="560" height="80" rx="9" class="svg-box"/>
+          <text x="553" y="54" text-anchor="middle" class="svg-m">إرخاء الشرايين الكلوية والأحشائية ← ↑ تدفق الدم الكلوي</text>
+          <text x="553" y="76" text-anchor="middle" class="svg-m">↑ معدل الترشيح الكبيبي (GFR) ← إدرار البول</text>
+          <rect x="25" y="120" width="215" height="80" rx="9" class="svg-purple"/>
+          <text x="132" y="148" text-anchor="middle" class="svg-t" style="font-size:15px;font-weight:700">جرعات متوسطة</text>
+          <text x="132" y="167" text-anchor="middle" class="svg-xs">الجرعات القلبية</text>
+          <text x="132" y="185" text-anchor="middle" class="svg-xs" style="fill:var(--primary-ink)">β₁</text>
+          <path d="M240 160 H270" class="svg-line" marker-end="url(#arr3)"/>
+          <rect x="273" y="120" width="560" height="80" rx="9" class="svg-box"/>
+          <text x="553" y="152" text-anchor="middle" class="svg-m">تأثيرات إيجابية مقوية وتسرّع القلب ← ↑ النتاج القلبي</text>
+          <text x="553" y="174" text-anchor="middle" class="svg-m">تنبيه مستقبلات β₁ القلبية</text>
+          <rect x="25" y="218" width="215" height="80" rx="9" class="svg-rose"/>
+          <text x="132" y="246" text-anchor="middle" class="svg-t" style="font-size:15px;font-weight:700">جرعات عالية</text>
+          <text x="132" y="265" text-anchor="middle" class="svg-xs">الجرعات الضاغطة</text>
+          <text x="132" y="283" text-anchor="middle" class="svg-xs" style="fill:var(--rose-ink)">α₁</text>
+          <path d="M240 258 H270" class="svg-line" marker-end="url(#arr3)"/>
+          <rect x="273" y="218" width="560" height="80" rx="9" class="svg-box"/>
+          <text x="553" y="250" text-anchor="middle" class="svg-m">تقبّض وعائي محيطي ← ↑ المقاومة الوعائية الجهازية</text>
+          <text x="553" y="272" text-anchor="middle" class="svg-m">تنبيه مستقبلات α₁ الوعائية</text>
+          <text x="430" y="320" text-anchor="middle" class="svg-xs">كلما ارتفعت الجرعة انتقل التأثير من الدوباميني الكلوي إلى β₁ القلبي ثم α₁ الوعائي</text>
+        </svg>
+        <div class="figcap">مخطط ٣ — التأثير المعتمد على الجرعة للدوبامين: كلوي ← قلبي ← وعائي.</div>
+      </div>
+      <ul>
+        <li><b>التأثيرات الكلوية والحشوية:</b> يوسّع الدوبامين الشريانات الكلوية والأحشائية عبر تنشيط المستقبلات الدوبامينية (التي لا تتأثر بحاصرات <bdi>α</bdi> أو <bdi>β</bdi>)، مما يزيد تدفق الدم إلى الكليتين، ويعزز معدل الترشيح الكبيبي <bdi>(Glomerular filtration rate - GFR)</bdi> ويحدث إدرار البول.</li>
+      </ul>
+    </div>
+    <div class="card card--success">
+      <div class="card-head"><span class="badge green"><svg class="icon"><use href="#i-check-circle"/></svg> استطبابات</span><h4>الاستخدامات العلاجية للدوبامين</h4></div>
+      <ul>
+        <li>علاج الصدمة قلبية المنشأ <bdi>(Cardiogenic shock)</bdi> والصدمة الإنتانية (عن طريق التسريب الوريدي المستمر).</li>
+        <li>علاج انخفاض ضغط الدم، وقصور القلب الشديد، وبطء القلب الذي لا يستجيب للعلاجات الأخرى.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-4">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.4</span><span>DIRECT-ACTING · SYNTHETIC α₁ AGONIST</span></div>
+      <h3>الفينيليفرين <bdi class="en">(Phenylephrine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α₁</span><span class="chip">صنعي · مباشر</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-4" data-test-link="t2-4"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الفينيليفرين <bdi>(Phenylephrine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الفينيليفرين</b> <bdi>(Phenylephrine)</bdi></dd>
+        <dt>النمط</dt><dd>دواء أدرينرجي صنعي ذو تأثير مباشر.</dd>
+        <dt>المستقبلات</dt><dd>يرتبط بصورة رئيسية بمستقبلات <bdi>α₁</bdi>.</dd>
+        <dt>التأثير الوعائي</dt><dd>مقبض وعائي يرفع ضغط الدم الانقباضي والانبساطي.</dd>
+        <dt>التأثير القلبي</dt><dd>ليس له تأثير مباشر في القلب، بل يُحدث بطء قلب انعكاسي عند الإعطاء الحقني.</dd>
+        <dt>الاستخدامات</dt><dd>مزيل للاحتقان الأنفي (موضعي أو فموي)، ومحاليل عينية لإحداث توسع الحدقة <bdi>(Mydriasis)</bdi>.</dd>
+      </dl>
+      <div class="tag-row"><span class="chip chip--purple">α₁ انتقائي</span><span class="chip chip--green">Nasal decongestant</span><span class="chip chip--cyan">Mydriasis</span></div>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-5">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.5</span><span>DIRECT-ACTING · TOPICAL α₁/α₂ AGONISTS</span></div>
+      <h3>النافازولين والأوكسيميتازولين والتتراهيدروزولين</h3>
+      <div class="u-chips"><span class="chip chip--purple">α₁ + α₂</span><span class="chip chip--rose">احتقان ارتدادي</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-5" data-test-link="t2-5"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>النافازولين، الأوكسيميتازولين، والتتراهيدروزولين</h4></div>
+      <dl class="kv">
+        <dt>الأسماء الدوائية</dt><dd><b>النافازولين</b> <bdi>(Naphazoline)</bdi>، <b>الأوكسيميتازولين</b> <bdi>(Oxymetazoline)</bdi>، <b>التتراهيدروزولين</b> <bdi>(Tetrahydrozoline)</bdi>.</dd>
+        <dt>الآلية</dt><dd>ناهضات أدرينرجية صنعوية ذات تأثير مباشر تنبه كلاً من مستقبلات <bdi>α₁</bdi> و <bdi>α₂</bdi>.</dd>
+        <dt>التأثير الموضعي</dt><dd>تُحدث تقبّضًا وعائيًا موضعيًا عند تطبيقها موضعيًا (تأثير <bdi>α₁</bdi>).</dd>
+        <dt>الاستخدامات السريرية</dt><dd>بخاخات الأنف المزيلة للاحتقان المتاحة دون وصفة طبية (إزالة احتقان المخاطية الأنفية)، وقطرات العين لتخفيف احمرار الملتحمة، وكريم موضعي من الأوكسيميتازولين لتخفيف احمرار الجلد المرتبط بالوردية.</dd>
+      </dl>
+    </div>
+    <div class="card card--warn">
+      <div class="card-head"><span class="badge rose"><svg class="icon"><use href="#i-alert"/></svg> تحذير / مدة الاستخدام</span><h4>لا تتجاوز ٣ أيام</h4></div>
+      <p>لا يُنصح باستخدام هذه القطرات والبخاخات لمدة تزيد على <b>3 أيام</b>، إذ قد يحدث <b>احتقان ارتدادي</b>.</p>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-6">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.6</span><span>DIRECT-ACTING · PRODRUG α₁ AGONIST</span></div>
+      <h3>الميدودرين <bdi class="en">(Midodrine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α₁ انتقائي</span><span class="chip chip--amber">Prodrug</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-6" data-test-link="t2-6"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الميدودرين <bdi>(Midodrine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الميدودرين</b> <bdi>(Midodrine)</bdi></dd>
+        <dt>البيولوجيا</dt><dd>طليعة دوائية <bdi>(Prodrug)</bdi> يُستقلب إلى مستقلبه الفعال دوائيًا <bdi>(Desglymidodrine)</bdi>.</dd>
+        <dt>الآلية</dt><dd>ناهض انتقائي لمستقبلات <bdi>α₁</bdi>.</dd>
+        <dt>الاستخدام العلاجي</dt><dd>يُستطب لعلاج انخفاض ضغط الدم الانتصابي <bdi>(Orthostatic hypotension)</bdi>.</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-7">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.7</span><span>DIRECT-ACTING · CENTRAL α₂ AGONIST</span></div>
+      <h3>الكلونيدين <bdi class="en">(Clonidine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">α₂ قبل مشبكي</span><span class="chip chip--rose">ارتداد عند الإيقاف</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-7" data-test-link="t2-7"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الكلونيدين <bdi>(Clonidine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الكلونيدين</b> <bdi>(Clonidine)</bdi></dd>
+        <dt>الآلية</dt><dd>ناهض لمستقبلات <bdi>α₂</bdi><sup class="fn"><a href="#fn-3" title="انظر الملاحظة التوثيقية ٣">٣</a></sup> قبل المشبكية.</dd>
+        <dt>آلية العمل المركزية</dt><dd>يعمل مركزيًا على تثبيط المراكز المحركة الوعائية الودية، مخفضًا التدفق الودي إلى المحيط.</dd>
+        <dt>الاستخدامات العلاجية</dt><dd>علاج ارتفاع ضغط الدم، والتخفيف من أعراض الانسحاب الناجمة عن المواد الأفيونية، والتدخين، والبنزوديازيبينات.</dd>
+      </dl>
+    </div>
+    <div class="card card--warn">
+      <div class="card-head"><span class="badge rose"><svg class="icon"><use href="#i-alert"/></svg> تحذير / خطر الإيقاف المفاجئ</span><h4>ارتفاع ضغط الدم الارتدادي</h4></div>
+      <p>يجب تجنب الإيقاف المفاجئ لدواء الكلونيدين منعًا لحدوث <b>ارتفاع ضغط الدم الارتدادي</b>.</p>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-8">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.8</span><span>DIRECT-ACTING · SYNTHETIC β₁ AGONIST</span></div>
+      <h3>الدوبوتامين <bdi class="en">(Dobutamine)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">β₁ أساسًا</span><span class="chip chip--green">دعم قلبي</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-8" data-test-link="t2-8"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الدوبوتامين <bdi>(Dobutamine)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الدوبوتامين</b> <bdi>(Dobutamine)</bdi></dd>
+        <dt>النمط</dt><dd>كاتيكولامين صنعي ذو تأثير مباشر.</dd>
+        <dt>الانتقائية</dt><dd>ناهض لمستقبلات <bdi>β₁</bdi> بصورة رئيسية، مع تأثيرات طفيفة على مستقبلات <bdi>β₂</bdi><sup class="fn"><a href="#fn-4" title="انظر الملاحظة التوثيقية ٤">٤</a></sup> و <bdi>α₁</bdi>.</dd>
+        <dt>التأثير القلبي</dt><dd>يزيد معدل ضربات القلب والنتاج القلبي، مع إحداث تأثيرات وعائية قليلة.</dd>
+        <dt>الميزة التفاضلية</dt><dd>يزيد النتاج القلبي، ولا يرفع احتياجات عضلة القلب من الأكسجين بالقدر نفسه الذي ترفعه به الأدوية المحاكية للجهاز الودي الأخرى.</dd>
+        <dt>الاستخدامات العلاجية</dt><dd>زيادة النتاج القلبي في قصور القلب الحاد، وتوفير الدعم القلبي بعد جراحة القلب.</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-9">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.9</span><span>DIRECT-ACTING · NONSELECTIVE β AGONIST</span></div>
+      <h3>الإيزوبروتيرينول <bdi class="en">(Isoproterenol)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">β₁ + β₂</span><span class="chip chip--rose">نادر الاستخدام</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-9" data-test-link="t2-9"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الإيزوبروتيرينول <bdi>(Isoproterenol)</bdi></h4></div>
+      <dl class="kv">
+        <dt>الاسم</dt><dd><b>الإيزوبروتيرينول</b> <bdi>(Isoproterenol)</bdi></dd>
+        <dt>النمط</dt><dd>كاتيكولامين صنعي ذو تأثير مباشر ينبه كلاً من المستقبلات <bdi>β₁</bdi> و <bdi>β₂</bdi>.</dd>
+        <dt>العيب الدوائي</dt><dd>عدم انتقائيته هي السبب في ندرة استخدامه علاجيًا، وتأثيره على <bdi>α</bdi> ضئيل للغاية.</dd>
+      </dl>
+      <h4>التأثيرات</h4>
+      <ul>
+        <li><b>تنبيه شديد للقلب (تأثير <bdi>β₁</bdi>):</b> زيادة معدل الضربات، وقوة التقلص، والنتاج القلبي.</li>
+        <li><b>توسع شرايين العضلات الهيكلية (تأثير <bdi>β₂</bdi>):</b> انخفاض المقاومة المحيطية.</li>
+        <li><b>ضغط الدم:</b> ارتفاع طفيف في ضغط الدم الانقباضي، مع انخفاض كبير في متوسط الضغط الشرياني وضغط الدم الانبساطي.</li>
+        <li><b>التنفس:</b> موسع قصبي قوي (تأثير <bdi>β₂</bdi>).</li>
+      </ul>
+      <h4>التأثيرات الضارة</h4>
+      <p>تتشابه مع التأثيرات الجانبية المرتبطة بتنبيه مستقبلات <bdi>β</bdi> للإبينفرين.</p>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-10">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.10</span><span>DIRECT-ACTING · SHORT-ACTING β₂ AGONISTS</span></div>
+      <h3>ناهضات مستقبلات <bdi>β₂</bdi> قصيرة المفعول <bdi class="en">(SABA)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">β₂ انتقائي</span><span class="chip chip--cyan">إسعافي</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-10" data-test-link="t2-10"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>ناهضات <bdi>β₂</bdi> قصيرة المفعول</h4></div>
+      <dl class="kv">
+        <dt>المركبات</dt><dd>الألبوتيرول <bdi>(Albuterol)</bdi>، الليفالبوتيرول <bdi>(Levalbuterol)</bdi>، الميتابروتيرينول <bdi>(Metaproterenol)</bdi>، التيربوتالين <bdi>(Terbutaline)</bdi>.</dd>
+        <dt>الآلية والاستخدام الرئيسي</dt><dd>ناهضات قصيرة المفعول لمستقبلات <bdi>β₂</bdi><sup class="fn"><a href="#fn-5" title="انظر الملاحظة التوثيقية ٥">٥</a></sup> تُستخدم بصورة رئيسية كموسعات قصبية عبر أجهزة الاستنشاق محددة الجرعة.</dd>
+        <dt>الخيار المفضل</dt><dd>يُعد الألبوتيرول ومتماكبه المرآتي من النمط <bdi>R</bdi> (الليفالبوتيرول) الخيارين المفضلين لتدبير التشنج القصبي الحاد، لكونهما أكثر انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالميتابروتيرينول.</dd>
+        <dt>استخدام التيربوتالين خارج الاستطباب</dt><dd>يُستخدم التيربوتالين مرخيًا لعضلة الرحم لتثبيط المخاض المبكر <bdi>(Off-label)</bdi>.</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-11">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.11</span><span>DIRECT-ACTING · LONG-ACTING β₂ AGONISTS</span></div>
+      <h3>ناهضات مستقبلات <bdi>β₂</bdi> طويلة المفعول <bdi class="en">(LABA)</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">β₂ انتقائي</span><span class="chip chip--green">حتى ١٢ ساعة</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-11" data-test-link="t2-11"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>ناهضات <bdi>β₂</bdi> طويلة المفعول</h4></div>
+      <dl class="kv">
+        <dt>المركبات</dt><dd>الفورموتيرول <bdi>(Formoterol)</bdi> والسالميتيرول <bdi>(Salmeterol)</bdi>.</dd>
+        <dt>الخاصية الدوائية</dt><dd>ناهضات انتقائية طويلة المفعول لمستقبلات <bdi>β₂</bdi>.</dd>
+        <dt>مدة التأثير</dt><dd>توفر الجرعة الواحدة توسعًا قصبيًا مستمرًا لمدة تصل إلى <b>12 ساعة</b> (مقارنة بأقل من <b>3 ساعات</b> للألبوتيرول).</dd>
+        <dt>الاستخدام</dt><dd>تدبير الاضطرابات التنفسية كالربو ومرض الانسداد الرئوي المزمن <bdi>(COPD)</bdi>، وتتمتع بفعالية عالية عند مشاركتها مع الكورتيكوستيرويد المستنشق.</dd>
+      </dl>
+      <div class="figure">
+        <svg viewBox="0 0 860 250" role="img" aria-label="مقارنة مدة التوسع القصبي بين ناهضات بيتا 2 قصيرة وطويلة المفعول">
+          <text x="430" y="24" text-anchor="middle" class="svg-t" style="font-size:15px;font-weight:700">مدة التوسع القصبي (بالساعات)</text>
+          <g class="svg-xs">
+            <line x1="100" y1="45" x2="100" y2="196" class="svg-line" stroke-dasharray="3 4"/>
+            <line x1="275" y1="45" x2="275" y2="196" class="svg-line" stroke-dasharray="3 4"/>
+            <line x1="450" y1="45" x2="450" y2="196" class="svg-line" stroke-dasharray="3 4"/>
+            <line x1="625" y1="45" x2="625" y2="196" class="svg-line" stroke-dasharray="3 4"/>
+            <line x1="800" y1="45" x2="800" y2="196" class="svg-line" stroke-dasharray="3 4"/>
+            <text x="100" y="212" text-anchor="middle">0</text>
+            <text x="275" y="212" text-anchor="middle">3</text>
+            <text x="450" y="212" text-anchor="middle">6</text>
+            <text x="625" y="212" text-anchor="middle">9</text>
+            <text x="800" y="212" text-anchor="middle">12</text>
+          </g>
+          <text x="800" y="62" text-anchor="end" class="svg-t" style="font-size:14px">الألبوتيرول <tspan class="svg-xs">(SABA)</tspan></text>
+          <rect x="100" y="70" width="175" height="34" rx="7" class="svg-cyan"/>
+          <text x="187" y="92" text-anchor="middle" class="svg-t" style="font-size:13px;font-weight:700">أقل من 3 ساعات</text>
+          <text x="800" y="142" text-anchor="end" class="svg-t" style="font-size:14px">السالميتيرول / الفورموتيرول <tspan class="svg-xs">(LABA)</tspan></text>
+          <rect x="100" y="150" width="700" height="34" rx="7" class="svg-purple"/>
+          <text x="450" y="172" text-anchor="middle" class="svg-t" style="font-size:13px;font-weight:700">حتى 12 ساعة</text>
+          <text x="430" y="238" text-anchor="middle" class="svg-xs">الجرعة الواحدة من LABA توفر توسعًا قصبيًا مستمرًا حتى 12 ساعة، مقابل أقل من 3 ساعات للألبوتيرول.</text>
+        </svg>
+        <div class="figcap">مخطط ٤ — مقارنة مدة التأثير: SABA أقل من ٣ ساعات مقابل LABA حتى ١٢ ساعة.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--sub" id="unit-2-12">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">2.12</span><span>DIRECT-ACTING · β₃ AGONISTS</span></div>
+      <h3>ناهضات مستقبلات <bdi>β₃</bdi></h3>
+      <div class="u-chips"><span class="chip chip--purple">β₃</span><span class="chip chip--cyan">فرط نشاط المثانة</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-2-12" data-test-link="t2-12"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>ناهضات مستقبلات <bdi>β₃</bdi></h4></div>
+      <dl class="kv">
+        <dt>المركبات</dt><dd>الميرابيغرون <bdi>(Mirabegron)</bdi> والفيبيغرون <bdi>(Vibegron)</bdi>.</dd>
+        <dt>الآلية</dt><dd>ناهضان لمستقبلات <bdi>β₃</bdi> يؤديان إلى إرخاء العضلة الملساء النافصة للمثانة <bdi>(Detrusor smooth muscle)</bdi> وزيادة سعة المثانة.</dd>
+        <dt>الاستخدام العلاجي</dt><dd>لدى المرضى المصابين بفرط نشاط المثانة <bdi>(Overactive bladder)</bdi>.</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--main" id="unit-3">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">03</span><span>SECTION · INDIRECT-ACTING ADRENERGIC AGONISTS</span></div>
+      <h2>3.0 الناهضات الأدرينرجية غير المباشرة التأثير</h2>
+      <div class="u-chips"><span class="chip chip--cyan">Amphetamine</span><span class="chip chip--cyan">Tyramine</span><span class="chip chip--cyan">Cocaine</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-3" data-test-link="t3"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card card--info">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-info"/></svg> تعريف / مبدأ</span><h4>كيف تعمل الناهضات غير المباشرة؟</h4></div>
+      <p>تسبب هذه الناهضات <b>تحرّر الإبينفرين أو النورإبينفرين</b>، أو <b>تثبيط إعادة قبطهما</b>، أو <b>تثبيط استقلابهما</b>. وهي تعزز تأثيرات النواقل المنتجة داخليًا، ولكنها <b>لا ترتبط مباشرة</b> بالمستقبلات بعد المشبكية ولا تؤثر فيها بشكل مباشر.</p>
+    </div>
+    <div class="grid-cards">
+      <div class="drug-mini">
+        <h5><svg class="icon"><use href="#i-brain"/></svg> الأمفيتامين <bdi>(Amphetamine)</bdi></h5>
+        <ul>
+          <li><b>الآلية الدوائية:</b> تتوسط تأثيراته زيادة التحرر غير الحويصلي للكاتيكولامينات (مثل الدوبامين والنورإبينفرين) من النهايات العصبية.</li>
+          <li><b>الآليات المرافقة:</b> تترافق هذه العملية مع تثبيط إعادة قبط الكاتيكولامينات، وتثبيط إنزيم أوكسيداز أحادي الأمين <bdi>(MAO)</bdi>.</li>
+        </ul>
+      </div>
+      <div class="drug-mini">
+        <h5><svg class="icon"><use href="#i-flask"/></svg> التيرامين <bdi>(Tyramine)</bdi></h5>
+        <ul>
+          <li><b>الطبيعة والأصل:</b> ليس دواء ذا فائدة سريرية، بل يوجد في الأطعمة المخمّرة (الأجبان المعتقة والنبيذ)، وهو ناتج ثانوي طبيعي لاستقلاب التيروزين.</li>
+          <li><b>الآلية:</b> يدخل النهاية العصبية ويزيح النورإبينفرين المخزّن فيها ليؤثر في المستقبلات الأدرينرجية.</li>
+        </ul>
+      </div>
+      <div class="drug-mini">
+        <h5><svg class="icon"><use href="#i-refresh"/></svg> الكوكايين <bdi>(Cocaine)</bdi></h5>
+        <ul>
+          <li><b>الآلية الدوائية:</b> يثبط إعادة قبط النورإبينفرين إلى العصبون الأدرينرجي، وبالتالي يتراكم النورإبينفرين في الحيز المشبكي.</li>
+          <li><b>المحصلة:</b> تعزيز النشاط الودي وزيادة تأثيرات الإبينفرين والنورإبينفرين.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card--warn">
+      <div class="card-head"><span class="badge rose"><svg class="icon"><use href="#i-alert"/></svg> تحذير / تفاعل دوائي</span><h4>تفاعل التيرامين مع مثبطات MAO — «تفاعل الجبن»</h4></div>
+      <p>يُؤكسَد التيرامين عادةً بواسطة إنزيم <bdi>MAO</bdi> في السبيل الهضمي. ولكن إذا كان المريض يتناول <b>مثبطات هذا الإنزيم <bdi>(MAOIs)</bdi></b>، فقد يؤدي التيرامين إلى حدوث <b>نوبات خطيرة من ارتفاع ضغط الدم</b> نتيجة تأثيره الرافع للضغط.</p>
+      <div class="steps">
+        <div class="step"><span class="sn">١</span><p>تناول أطعمة مخمّرة غنية بالتيرامين (أجبان معتقة أو نبيذ).</p></div>
+        <div class="step"><span class="sn">٢</span><p>غياب الاستقلاب الهضمي للتيرامين بسبب تثبيط <bdi>MAO</bdi> المسبق.</p></div>
+        <div class="step"><span class="sn">٣</span><p>دخول التيرامين إلى النهايات العصبية وإزاحة النورإبينفرين المخزّن.</p></div>
+        <div class="step"><span class="sn">٤</span><p>زيادة تركيز النورإبينفرين المشبكي وتنشيط مكثف لمستقبلات <bdi>α₁</bdi> الوعائية ← نوبة ارتفاع ضغط حادة.</p></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--main" id="unit-4">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">04</span><span>SECTION · MIXED-ACTION ADRENERGIC AGONISTS</span></div>
+      <h2>4.0 الناهضات الأدرينرجية مختلطة التأثير</h2>
+      <div class="u-chips"><span class="chip chip--amber">Ephedrine</span><span class="chip chip--amber">Pseudoephedrine</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-4" data-test-link="t4"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card card--info">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-info"/></svg> تعريف / مبدأ</span><h4>ما معنى «مختلطة التأثير»؟</h4></div>
+      <p>تجمع هذه العوامل بين <b>تعزيز تحرير النورإبينفرين</b> المخزّن من النهايات العصبية و<b>تحفيز مستقبلات <bdi>α</bdi> و <bdi>β</bdi> بصورة مباشرة</b>.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-pill"/></svg> بطاقة تعريف (Profile)</span><h4>الإيفيدرين والسودوإيفيدرين</h4></div>
+      <dl class="kv">
+        <dt>المركبان</dt><dd><b>الإيفيدرين</b> <bdi>(Ephedrine)</bdi> و<b>السودوإيفيدرين</b> <bdi>(Pseudoephedrine)</bdi>.</dd>
+        <dt>الخصائص الكيميائية والحرائك</dt><dd>لا يُصنفان ضمن الكاتيكولامينات. وهما ركيزتان ضعيفتان لكل من إنزيمي <bdi>COMT</bdi> و <bdi>MAO</bdi>، ولذلك يتميزان بمدة تأثير طويلة. كما يمتلكان امتصاصًا فمويًا ممتازًا، وقدرة على اختراق الجهاز العصبي المركزي <bdi>(CNS)</bdi> (تأثيرات السودوإيفيدرين على <bdi>CNS</bdi> أقل من الإيفيدرين).</dd>
+      </dl>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الدواء</th><th>التأثير الفسيولوجي والآلية</th><th>الاستخدام العلاجي والملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td><b>الإيفيدرين <bdi>(Ephedrine)</bdi></b></td><td>يرفع ضغط الدم الانقباضي والانبساطي عبر إحداث تضيّق وعائي وتحفيز القلب.</td><td>استخدام أدرينرجي واسع التأثير، وتأثيرات أشد على الجهاز العصبي المركزي.</td></tr>
+            <tr><td><b>السودوإيفيدرين <bdi>(Pseudoephedrine)</bdi></b></td><td>تقبّض وعائي موضعي في المخاطية الأنفية مع تأثيرات أقل على <bdi>CNS</bdi>.</td><td>يُستخدم فمويًا لعلاج احتقان الأنف والجيوب الأنفية. (استُخدم غير قانوني في تصنيع الميثامفيتامين).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--main" id="unit-5">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">05</span><span>SECTION · COMPREHENSIVE COMPARISON MATRIX</span></div>
+      <h2>5.0 مصفوفة مقارنة شاملة للناهضات الأدرينرجية</h2>
+      <div class="u-chips"><span class="chip chip--purple">16 دواءً</span><span class="chip chip--cyan">مراجعة سريعة</span></div>
+    </div>
+    <a class="quiz-jump" href="#test-5" data-test-link="t5"><svg class="icon"><use href="#i-clipboard"/></svg><span class="qj-label">اختبر نفسك</span></a>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-scale"/></svg> مصفوفة شاملة</span><h4>الدواء · الآلية · المستقبلات · الاستخدام السريري</h4></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الدواء</th><th>آلية التأثير</th><th>المستقبلات المستهدفة</th><th>الاستخدام السريري الرئيسي</th></tr></thead>
+          <tbody>
+            <tr><td><b>الإبينفرين</b></td><td>مباشر</td><td><bdi>α₁, α₂, β₁, β₂</bdi></td><td>الصدمة التأقية، التشنج القصبي، توقف القلب، التخدير</td></tr>
+            <tr><td><b>النورإبينفرين</b></td><td>مباشر</td><td><bdi>α₁</bdi> (أساسًا)، <bdi>α₂, β₁</bdi></td><td>الصدمة الإنتانية (رفع المقاومة الوعائية)</td></tr>
+            <tr><td><b>الدوبامين</b></td><td>مباشر</td><td><bdi>β₁</bdi> (منخفضة)، <bdi>α₁</bdi> (مرتفعة)، <bdi>D₁/D₂</bdi></td><td>الصدمة قلبية المنشأ والإنتانية، إدرار البول الكلوي</td></tr>
+            <tr><td><b>الفينيليفرين</b></td><td>مباشر</td><td><bdi>α₁</bdi></td><td>احتقان الأنف، توسع الحدقة، رفع ضغط الدم</td></tr>
+            <tr><td><b>النافازولين / الأوكسيميتازولين</b></td><td>مباشر</td><td><bdi>α₁, α₂</bdi></td><td>احتقان الأنف والعيون، كريم الوردية (الأوكسيميتازولين)</td></tr>
+            <tr><td><b>الميدودرين</b></td><td>مباشر (طليعة)</td><td><bdi>α₁</bdi></td><td>انخفاض ضغط الدم الانتصابي</td></tr>
+            <tr><td><b>الكلونيدين</b></td><td>مباشر (قبل مشبكي)</td><td><bdi>α₂</bdi></td><td>ارتفاع ضغط الدم، أعراض الانسحاب</td></tr>
+            <tr><td><b>الدوبوتامين</b></td><td>مباشر</td><td><bdi>β₁</bdi> (أساسًا)</td><td>قصور القلب الحاد، الدعم بعد جراحة القلب</td></tr>
+            <tr><td><b>الإيزوبروتيرينول</b></td><td>مباشر</td><td><bdi>β₁, β₂</bdi></td><td>تنبيه قلبي وموسع قصبي (نادر الاستخدام لعدم الانتقائية)</td></tr>
+            <tr><td><b>الألبوتيرول / الليفالبوتيرول</b></td><td>مباشر</td><td><bdi>β₂</bdi> (قصيرة المفعول)</td><td>التشنج القصبي الحاد (الربو)</td></tr>
+            <tr><td><b>الفورموتيرول / السالميتيرول</b></td><td>مباشر</td><td><bdi>β₂</bdi> (طويلة المفعول)</td><td>الوقاية والتدبير المزمن للربو و <bdi>COPD</bdi></td></tr>
+            <tr><td><b>الميرابيغرون / الفيبيغرون</b></td><td>مباشر</td><td><bdi>β₃</bdi></td><td>فرط نشاط المثانة</td></tr>
+            <tr><td><b>الأمفيتامين</b></td><td>غير مباشر</td><td>تحرير الكاتيكولامينات + تثبيط <bdi>MAO</bdi>/قبط</td><td>منبه للجهاز العصبي المركزي</td></tr>
+            <tr><td><b>التيرامين</b></td><td>غير مباشر</td><td>إزاحة النورإبينفرين المخزّن</td><td>لا يوجد (تفاعل خطير مع <bdi>MAOIs</bdi>)</td></tr>
+            <tr><td><b>الكوكايين</b></td><td>غير مباشر</td><td>تثبيط إعادة قبط النورإبينفرين</td><td>تعزيز التأثيرات الودية</td></tr>
+            <tr><td><b>الإيفيدرين / السودوإيفيدرين</b></td><td>مختلط</td><td>مباشر (<bdi>α, β</bdi>) + تحرير النورإبينفرين</td><td>احتقان الأنف ورفع ضغط الدم</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">تُستخدم هذه المصفوفة كمراجعة ختامية سريعة؛ وقد وُضع اختبار ربط شامل في بطاقة الاختبار رقم 16.</p>
+    </div>
+  </div>
+</article>
+
+<article class="unit">
+  <header class="unit-head unit-head--main" id="unit-notes">
+    <div class="uh-main">
+      <div class="eyebrow"><span class="num-badge">06</span><span>APPENDIX · DOCUMENTATION NOTES</span></div>
+      <h2>الهوامش والملاحظات التوثيقية</h2>
+      <div class="u-chips"><span class="chip chip--rose">تصحيحات طباعية</span><span class="chip chip--amber">مفتاح الألوان الأصلي</span></div>
+    </div>
+  </header>
+  <div class="unit-body">
+    <div class="card">
+      <div class="card-head"><span class="badge rose"><svg class="icon"><use href="#i-list"/></svg> الهوامش المرجعية</span><h4>ملاحظات رموز المستقبلات الواردة في المصدر</h4></div>
+      <ol class="footnotes">
+        <li id="fn-1"><span class="fnum">١</span><span>ورد في المصدر رمز «β0» (مستقبلات β0) في عدة مواضع، وهو خطأ طباعي في النص الأصلي، والمقصود به علميًا مستقبلات بيتا 2 (<bdi>β₂</bdi>).</span></li>
+        <li id="fn-2"><span class="fnum">٢</span><span>ورد في المصدر: «مستقبلات β0 الموجودة على الأوعية الدموية»، وتُوثق كما هي مع التنويه بأن المقصود مستقبلات <bdi>β₂</bdi>.</span></li>
+        <li id="fn-3"><span class="fnum">٣</span><span>ورد في المصدر رمز «α0» (مستقبلات α0)، وهو خطأ طباعي في الأصل، والمقصود به مستقبلات ألفا 2 (<bdi>α₂</bdi>).</span></li>
+        <li id="fn-4"><span class="fnum">٤</span><span>ورد في المصدر رمز «β0» في سياق تأثيرات الدوبوتامين والإيزوبروتيرينول، والمقصود علميًا مستقبلات <bdi>β₂</bdi>.</span></li>
+        <li id="fn-5"><span class="fnum">٥</span><span>ورد في المصدر رمز «β0» في سياق ناهضات <bdi>β₂</bdi> قصيرة وطويلة المفعول، والمقصود علميًا مستقبلات <bdi>β₂</bdi>.</span></li>
+      </ol>
+    </div>
+    <div class="card card--tip">
+      <div class="card-head"><span class="badge amber"><svg class="icon"><use href="#i-bulb"/></svg> التوثيق</span><h4>تصحيحات طباعية وتنسيقية أُجريت عند التحويل</h4></div>
+      <ul>
+        <li>صُحح رمز السهم المكسور في المصدر إلى سهم سليم «←» داخل مخطط منعكس الضغط.</li>
+        <li>صُحح «الجيوية الأنفية» إلى «الجيوب الأنفية» في جدول السودوإيفيدرين.</li>
+        <li>حُذف التكرار اللفظي «تسبب هذه الناهضات تسبب» من تعريف الناهضات غير المباشرة.</li>
+        <li>عُرضت جميع رموز <bdi>β0</bdi> و<bdi>α0</bdi> الواردة في المصدر بصيغتها العلمية الصحيحة (<bdi>β₂</bdi> و<bdi>α₂</bdi>) مع توثيق الأصل في الهوامش أعلاه.</li>
+        <li>لم تُحذف أي معلومة علمية أو قيمة رقمية أو استطباب أو تحذير من محتوى المحاضرة الأصلي.</li>
+      </ul>
+    </div>
+    <div class="card card--info">
+      <div class="card-head"><span class="badge"><svg class="icon"><use href="#i-layers"/></svg> مفتاح الألوان الأصلي</span><h4>دلالات الألوان في ملف المحاضرة المصدر</h4></div>
+      <div class="color-legend">
+        <div class="leg"><span class="dot" style="background:#F59E0B"></span><span><b>برتقالي:</b> مصطلح رئيسي أو تعريف</span></div>
+        <div class="leg"><span class="dot" style="background:#3B82F6"></span><span><b>أزرق:</b> اسم، مادة، علم، أو مكان</span></div>
+        <div class="leg"><span class="dot" style="background:#10B981"></span><span><b>أخضر:</b> رقم، نسبة، قيمة، أو وحدة</span></div>
+        <div class="leg"><span class="dot" style="background:#F43F5E"></span><span><b>أحمر:</b> شرط، تحذير، أو استثناء</span></div>
+      </div>
+      <p class="note-line">في هذا التطبيق حُلّت الألوان الأصلية إلى نظام دلالي وظيفي (بنفسجي للبنية، سماوي للمقارنات، أخضر للاستطبابات، كهرماني للملاحظات، وردي للتحذيرات) مع إبقاء الشارات النصية والأيقونات حتى لا يعتمد الفهم على اللون وحده.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="badge cyan"><svg class="icon"><use href="#i-book"/></svg> بيانات المصدر</span><h4>بطاقة الجلسة</h4></div>
+      <dl class="kv">
+        <dt>المادة</dt><dd>علم الأدوية <bdi>(Pharmacology)</bdi></dd>
+        <dt>التخصص</dt><dd>الصيدلة / الطب</dd>
+        <dt>الجلسة</dt><dd>الجلسة الثامنة: الناهضات الأدرينرجية <bdi>(Adrenergic Agonists)</bdi></dd>
+        <dt>المحاضرة</dt><dd>الدكتورة طلة قنبر — العام الدراسي 2024–2025</dd>
+        <dt>المحتوى</dt><dd>ملف المحاضرة «الناهضات_الأدرينرجية» + ملف «اختبارات_الناهضات_الأدرينرجية»</dd>
+      </dl>
+      <p class="note-line">تم بناء هذا التطبيق كتطبيق ويب تفاعلي فقط، دون أي ميزة تحويل إلى PDF أو أنماط طباعة. جميع الرسوم متجهية مضمّنة، والواجهة تعمل دون مكتبات خارجية عدا الخطوط.</p>
+    </div>
+  </div>
+</article>
+</main>
+<main id="view-tests" class="view" hidden>
+<header class="tests-hero" id="tests">
+  <span class="pill"><svg class="icon"><use href="#i-quiz"/></svg> Assessment · 16 Tests</span>
+  <h1>الاختبارات التقييمية</h1>
+  <p class="hero-lead">
+    اختبار مخصص لكل فقرة من فقرات الدرس، مع اختيار النمط الأنسب لطبيعة المحتوى:
+    اختيار من متعدد، صح وخطأ مع التعليل، توصيل، تصنيف بالسحب والإفلات، ترتيب تسلسلي، وبطاقات فلاش.
+    كل بطاقة في المحاضرة مدمجة بزر يقودك مباشرة إلى اختبارها، وكل اختبار يعيدك إلى بطاقته.
+  </p>
+  <div class="progress-panel">
+    <div class="progress-top"><span>التقدم الكلي</span><b id="progressText">0 / 16</b></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-note">
+      <p>يُحتسب الاختبار مكتملًا عند الإجابة الصحيحة على جميع عناصره. تُحفظ النتائج في هذا المتصفح.</p>
+      <button class="btn ghost small" id="resetProgress" type="button"><svg class="icon"><use href="#i-trash"/></svg> إعادة ضبط التقدم</button>
+    </div>
+  </div>
+  <nav class="test-index" id="testIndex" aria-label="فهرس الاختبارات"></nav>
+</header>
+
+<article class="test-card" id="test-1" data-test-card="t1" data-title="تصنيف الناهضات" data-max="8" data-type="classify">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">01</span>
+      <div><div class="eyebrow">QUIZ · CLASSIFICATION &amp; DRAG &amp; DROP</div><h2>تصنيف الناهضات الأدرينرجية</h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t1">لم يبدأ</span><a class="back-link" href="#unit-1"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-filter"/></svg> صنّف</span>
+      <p>صنّف المركبات والأدوية التالية بحسب آلية عملها الأساسية إلى المجموعة المناسبة:</p>
+      <p class="q-hint">تنبيه: الكلونيدين يرتبط بالمستقبل قبل المشبكي <bdi>α₂</bdi>، لكنه يُصنف ضمن الناهضات المباشرة في هذا التمرين.</p>
+    </div>
+    <div class="dnd" data-dnd>
+      <p class="dnd-hint"><svg class="icon"><use href="#i-layers"/></svg> انقر على المركّب ثم على العمود المناسب، أو اسحبه وأفلته. يمكنك إعادة المركّب إلى المخزن بالنقر عليه ثم النقر على المخزن.</p>
+      <div class="chip-pool" data-zone="pool" tabindex="0" role="group" aria-label="مخزن المركبات غير المصنفة">
+        <button type="button" class="drug-chip" draggable="true" data-correct="indirect">الأمفيتامين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="direct">الإبينفرين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="mixed">الإيفيدرين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="indirect">الكوكايين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="direct">الكلونيدين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="mixed">السودوإيفيدرين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="direct">الدوبوتامين</button>
+        <button type="button" class="drug-chip" draggable="true" data-correct="indirect">التيرامين</button>
+      </div>
+      <div class="dnd-zones">
+        <div class="dnd-zone" data-zone="direct" tabindex="0" role="group" aria-label="ناهضات ذات تأثير مباشر">
+          <h5><span class="zone-dot" style="background:var(--primary)"></span> مباشرة التأثير</h5>
+          <p>ترتبط بالمستقبلات الأدرينرجية بعد المشبكية مباشرة وتفعّلها.</p>
+          <div class="zone-body"></div>
+        </div>
+        <div class="dnd-zone" data-zone="indirect" tabindex="0" role="group" aria-label="ناهضات غير مباشرة التأثير">
+          <h5><span class="zone-dot" style="background:var(--cyan)"></span> غير مباشرة التأثير</h5>
+          <p>تعزز تحرر النواقل، أو تثبط إعادة قبطها، أو تثبط استقلابها دون ارتباط مباشر.</p>
+          <div class="zone-body"></div>
+        </div>
+        <div class="dnd-zone" data-zone="mixed" tabindex="0" role="group" aria-label="ناهضات مختلطة التأثير">
+          <h5><span class="zone-dot" style="background:var(--amber)"></span> مختلطة التأثير</h5>
+          <p>تحفز المستقبلات مباشرة وتزيد في الوقت نفسه تحرير النورإبينفرين المخزّن.</p>
+          <div class="zone-body"></div>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من التصنيف</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> مفتاح الحل والتصنيف الصحيح</summary>
+        <div class="analysis-body">
+          <ul>
+            <li><span class="why-ok">ناهضات ذات تأثير مباشر:</span> الإبينفرين، الكلونيدين، الدوبوتامين.</li>
+            <li><span class="why-ok">ناهضات غير مباشرة التأثير:</span> الأمفيتامين، الكوكايين، التيرامين.</li>
+            <li><span class="why-ok">ناهضات مختلطة التأثير:</span> الإيفيدرين، السودوإيفيدرين.</li>
+          </ul>
+          <h5>آلية كل مجموعة</h5>
+          <ul>
+            <li><b>المباشرة:</b> ترتبط بالمستقبلات الأدرينرجية بعد المشبكية مباشرة وتفعّلها. والكلونيدين ناهض مباشر لمستقبلات <bdi>α₂</bdi> لكنه يرتبط بالمستقبل قبل المشبكي.</li>
+            <li><b>غير المباشرة:</b> تعزز تحرر النواقل العصبية الودية، أو تثبط إعادة قبطها، أو تثبط استقلابها دون ارتباط مباشر بالمستقبل.</li>
+            <li><b>المختلطة:</b> تحفز المستقبلات مباشرة وتزيد في الوقت نفسه من تحرير النورإبينفرين المخزّن من النهايات العصبية.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-1" data-test-card="t2-1" data-title="الإبينفرين" data-max="1" data-type="mcq" data-answer="b">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">02</span>
+      <div><div class="eyebrow">QUIZ · SINGLE CHOICE</div><h2>الإبينفرين <bdi>(Epinephrine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-1">لم يبدأ</span><a class="back-link" href="#unit-2-1"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-target"/></svg> اختر إجابة واحدة</span>
+      <p>عند حقن مريض بجرعة عالية جدًا من الإبينفرين <bdi>(Epinephrine)</bdi> أثناء إسعاف حالة طارئة، ما هو التأثير الوعائي والمحصلة النهائية المتوقعة على ضغط الدم الشرياني؟</p>
+    </div>
+    <div class="options" data-options>
+      <label class="option"><input type="radio" name="q-t2-1" value="a"><span class="opt-key">أ</span><span class="opt-text">سيطرة توسع الأوعية الدموية في الجلد والأحشاء عبر مستقبلات <bdi>β₂</bdi>، مما يؤدي إلى انخفاض حاد في ضغط الدم الانقباضي والانبساطي.</span></label>
+      <label class="option"><input type="radio" name="q-t2-1" value="b"><span class="opt-key">ب</span><span class="opt-text">سيطرة تقبض الأوعية الدموية المحيطية عبر مستقبلات <bdi>α₁</bdi>، مما يسبب ارتفاع ضغط الدم الانقباضي مع انخفاض طفيف في الانبساطي.</span></label>
+      <label class="option"><input type="radio" name="q-t2-1" value="c"><span class="opt-key">ج</span><span class="opt-text">سيطرة التوسع الوعائي الكلي في العضلات الهيكلية عبر مستقبلات <bdi>β₁</bdi>، مما يسبب انخفاض الضغط الانقباضي وارتفاع الانبساطي.</span></label>
+      <label class="option"><input type="radio" name="q-t2-1" value="d"><span class="opt-key">د</span><span class="opt-text">تثبيط تحرر الرينين من الكلية عبر حصر مستقبلات <bdi>α₂</bdi>، مما يمنع تشكل الأنجيوتنسين <bdi>II</bdi> ويخفض الضغط الشرياني الوسطي.</span></label>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>لماذا الإجابة (ب) صحيحة؟</h5>
+          <p>بالجرعات العالية، تكون تأثيرات الإبينفرين على مستقبلات <bdi>α₁</bdi> المسببة للتقبض الوعائي في الجلد والأحشاء والأغشية المخاطية هي المسيطرة، مما يرفع ضغط الدم الانقباضي بشكل ملحوظ. وفي الوقت نفسه، يسبب تنبيه مستقبلات <bdi>β₂</bdi> توسعًا في أوعية العضلات الهيكلية، مما يقلل المقاومة المحيطية جزئيًا وينعكس في شكل انخفاض طفيف في الضغط الانبساطي.</p>
+          <h5>لماذا الخيارات الأخرى خاطئة؟ ومتى تكون صحيحة؟</h5>
+          <ul>
+            <li><span class="why-no">الخيار (أ) خاطئ:</span> لأن الأوعية الدموية في الجلد والأحشاء تحتوي على مستقبلات <bdi>α₁</bdi> وتتقبض ولا تتوسع، وتأثيرات <bdi>β₂</bdi> تسبب التوسع في أوعية العضلات الهيكلية وليس الجلد. <span class="when">متى يكون الخيار (أ) قريبًا من الصحة؟ عند استخدام جرعات منخفضة جدًا من الإبينفرين حيث تسود تأثيرات <bdi>β₂</bdi> الوعائية، ولكن دون تقبض الأوعية الأحشائية.</span></li>
+            <li><span class="why-no">الخيار (ج) خاطئ:</span> لأن التوسع الوعائي في العضلات الهيكلية يتوسطه مستقبلات <bdi>β₂</bdi> وليس <bdi>β₁</bdi>، ومستقبلات <bdi>β₁</bdi> تزيد القلوصية والنتاج القلبي ولا تسبب انخفاض الضغط الانقباضي. <span class="when">متى يكون تنبيه <bdi>β₁</bdi> مسؤولًا عن زيادة الضغط؟ في القلب والكلية (تحرير الرينين).</span></li>
+            <li><span class="why-no">الخيار (د) خاطئ:</span> لأن الإبينفرين يحفز (ينبه) مستقبلات <bdi>β₁</bdi> في الكلية لزيادة إفراز الرينين وليس حصر <bdi>α₂</bdi>، وبالتالي يعزز تشكل الأنجيوتنسين <bdi>II</bdi> القوي المقبض للأوعية.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-2" data-test-card="t2-2" data-title="النورإبينفرين" data-max="1" data-type="tf" data-answer="false" data-just="1">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">03</span>
+      <div><div class="eyebrow">QUIZ · TRUE / FALSE + JUSTIFICATION</div><h2>النورإبينفرين <bdi>(Norepinephrine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-2">لم يبدأ</span><a class="back-link" href="#unit-2-2"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-scale"/></svg> صح أم خطأ؟ ثم اختر التعليل</span>
+      <p>اقرأ العبارة، وحدّد صحتها، ثم اختر التعليل الأنسب.</p>
+    </div>
+    <div class="statement">«يسبب إعطاء النورإبينفرين <bdi>(Norepinephrine)</bdi> تسارعًا مباشرًا في ضربات القلب <bdi>(Tachycardia)</bdi> نتيجة تنبيهه القوي لمستقبلات <bdi>β₁</bdi> القلبية، ولكن إعطاء الأتروبين مسبقًا يلغي هذا التأثير ويتسبب في بطء القلب.»</div>
+    <div class="tf-row" role="radiogroup" aria-label="الحكم على العبارة">
+      <label class="tf-opt"><input type="radio" name="q-t2-2" value="true"><svg class="icon"><use href="#i-check"/></svg> صح</label>
+      <label class="tf-opt"><input type="radio" name="q-t2-2" value="false"><svg class="icon"><use href="#i-x-circle"/></svg> خطأ</label>
+    </div>
+    <div class="just-block">
+      <div class="just-title"><svg class="icon"><use href="#i-list"/></svg> اختر التعليل المناسب عند اختيار «خطأ»:</div>
+      <div class="options" data-options>
+        <label class="option"><input type="radio" name="q-t2-2-just" value="1"><span class="opt-key">١</span><span class="opt-text">النورإبينفرين يسبب بطء قلب انعكاسي <bdi>(Reflex Bradycardia)</bdi> بسبب ارتفاع ضغط الدم وتنبيه مستقبلات الضغط، وعند إعطاء الأتروبين الذي يحصر المبهم يصبح تسارع القلب واضحًا.</span></label>
+        <label class="option"><input type="radio" name="q-t2-2-just" value="2"><span class="opt-key">٢</span><span class="opt-text">النورإبينفرين لا ينبه مستقبلات <bdi>β₁</bdi> إطلاقًا، وتأثيره محصور على مستقبلات <bdi>β₂</bdi> التنفسية التي تسبب هبوط الضغط الشرياني.</span></label>
+        <label class="option"><input type="radio" name="q-t2-2-just" value="3"><span class="opt-key">٣</span><span class="opt-text">الأتروبين هو دواء ناهض ودي يسبب انخفاض الضغط وتثبيط الجريان الدموي الكلوي بشكل مباشر.</span></label>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>الحكم الصحيح: العبارة خطأ — والتعليل الصحيح هو (١)</h5>
+          <p>يرفع النورإبينفرين ضغط الدم بقوة عبر تقبض الأوعية بوساطة <bdi>α₁</bdi> ← تنبيه مستقبلات الضغط <bdi>(Baroreceptors)</bdi> ← زيادة النشاط المبهمي <bdi>(Vagal activity)</bdi> ← حدوث بطء قلب انعكاسي <bdi>(Reflex Bradycardia)</bdi>. لذلك لا يظهر تسارع القلب بشكل مباشر عند الجرعات العلاجية.</p>
+          <ul>
+            <li><b>ملاحظة:</b> هذا التعويض الانعكاسي لا يؤثر في التأثيرات الإيجابية المقوية لعضلة القلب للنورإبينفرين.</li>
+            <li><b>تأثير الأتروبين:</b> عند إعطاء الأتروبين <bdi>(Atropine)</bdi> الذي يحصر انتقال التأثيرات المبهمية قبل إعطاء النورإبينفرين، يصبح تنبيه القلب بواسطة النورإبينفرين واضحًا على شكل تسرّع قلب <bdi>(Tachycardia)</bdi>.</li>
+            <li><span class="why-no">التعليل (٢) خاطئ:</span> لأن النورإبينفرين ينبه مستقبلات <bdi>β₁</bdi> فعليًا، لكن تسارع القلب يُقنَّع بمنعكس الضغط؛ كما أن تأثيره الوعائي الأساسي تقبض بوساطة <bdi>α₁</bdi> وليس هبوط ضغط بوساطة <bdi>β₂</bdi>.</li>
+            <li><span class="why-no">التعليل (٣) خاطئ:</span> لأن الأتروبين ليس ناهضًا وديًا، بل حاصر لمستقبلات الأستيل كولين الموسكارينية، ويُستخدم هنا لحصر التأثير المبهمي القلبي.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-3" data-test-card="t2-3" data-title="الدوبامين" data-max="6" data-type="match">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">04</span>
+      <div><div class="eyebrow">QUIZ · MATCHING</div><h2>الدوبامين <bdi>(Dopamine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-3">لم يبدأ</span><a class="back-link" href="#unit-2-3"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-layers"/></svg> توصيل</span>
+      <p>اربط الجرعة الدوائية بالمستقبل المستهدف أساسًا والاستجابة الفسيولوجية المناسبة:</p>
+    </div>
+    <div class="match-wrap">
+      <table class="match-table">
+        <thead><tr><th>الجرعة / التطبيق الدوائي</th><th>المستقبل المستهدف</th><th>التأثير الفسيولوجي والاستخدام السريري</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1. الجرعات المنخفضة جدًا</b><br><small class="muted">الجرعات الكلوية</small></td>
+            <td><select data-answer="b" aria-label="مستقبل الجرعات المنخفضة جدًا">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) مستقبلات α₁ الوعائية</option>
+              <option value="b">(ب) المستقبلات الدوبامينية D₁ و D₂</option>
+              <option value="c">(ج) مستقبلات β₁ القلبية</option>
+            </select></td>
+            <td><select data-answer="x" aria-label="تأثير الجرعات المنخفضة جدًا">
+              <option value="">— اختر —</option>
+              <option value="x">(X) إرخاء الشرايين الكلوية والأحشائية، زيادة GFR وإدرار البول.</option>
+              <option value="y">(Y) تقبض وعائي محيطي شديد وارتفاع المقاومة الوعائية الجهازية.</option>
+              <option value="z">(Z) زيادة قلوصية العضلة القلبية ومعدل ضربات القلب والنتاج القلبي.</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>2. الجرعات المتوسطة</b><br><small class="muted">الجرعات القلبية</small></td>
+            <td><select data-answer="c" aria-label="مستقبل الجرعات المتوسطة">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) مستقبلات α₁ الوعائية</option>
+              <option value="b">(ب) المستقبلات الدوبامينية D₁ و D₂</option>
+              <option value="c">(ج) مستقبلات β₁ القلبية</option>
+            </select></td>
+            <td><select data-answer="z" aria-label="تأثير الجرعات المتوسطة">
+              <option value="">— اختر —</option>
+              <option value="x">(X) إرخاء الشرايين الكلوية والأحشائية، زيادة GFR وإدرار البول.</option>
+              <option value="y">(Y) تقبض وعائي محيطي شديد وارتفاع المقاومة الوعائية الجهازية.</option>
+              <option value="z">(Z) زيادة قلوصية العضلة القلبية ومعدل ضربات القلب والنتاج القلبي.</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>3. الجرعات العالية</b><br><small class="muted">الجرعات الضاغطة</small></td>
+            <td><select data-answer="a" aria-label="مستقبل الجرعات العالية">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) مستقبلات α₁ الوعائية</option>
+              <option value="b">(ب) المستقبلات الدوبامينية D₁ و D₂</option>
+              <option value="c">(ج) مستقبلات β₁ القلبية</option>
+            </select></td>
+            <td><select data-answer="y" aria-label="تأثير الجرعات العالية">
+              <option value="">— اختر —</option>
+              <option value="x">(X) إرخاء الشرايين الكلوية والأحشائية، زيادة GFR وإدرار البول.</option>
+              <option value="y">(Y) تقبض وعائي محيطي شديد وارتفاع المقاومة الوعائية الجهازية.</option>
+              <option value="z">(Z) زيادة قلوصية العضلة القلبية ومعدل ضربات القلب والنتاج القلبي.</option>
+            </select></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من التوصيل</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الإجابة الصحيحة للتوصيل</summary>
+        <div class="analysis-body">
+          <ul>
+            <li><span class="why-ok">1 ← (ب) ← (X):</span> الجرعات المنخفضة جدًا/الكلوية تنشط المستقبلات الدوبامينية <bdi>D₁</bdi> و <bdi>D₂</bdi>، فتحدث إرخاءً للشرايين الكلوية والأحشائية وزيادة <bdi>GFR</bdi> وإدرار البول.</li>
+            <li><span class="why-ok">2 ← (ج) ← (Z):</span> الجرعات المتوسطة تنشط مستقبلات <bdi>β₁</bdi> القلبية، فتزيد القلوصية ومعدل الضربات والنتاج القلبي.</li>
+            <li><span class="why-ok">3 ← (أ) ← (Y):</span> الجرعات العالية تنشط مستقبلات <bdi>α₁</bdi> الوعائية، فتحدث تقبضًا وعائيًا محيطيًا وارتفاعًا في المقاومة الوعائية الجهازية.</li>
+          </ul>
+          <p class="when">ملاحظة: التأثيرات الكلوية للدوبامين تتوسطها مستقبلات دوبامينية لا تتأثر بحاصرات <bdi>α</bdi> أو <bdi>β</bdi>، ولذلك تُحفظ التروية الكلوية عند الجرعات المنخفضة.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-4" data-test-card="t2-4" data-title="الفينيليفرين" data-max="1" data-type="tf" data-answer="false" data-just="1">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">05</span>
+      <div><div class="eyebrow">QUIZ · TRUE / FALSE + JUSTIFICATION</div><h2>الفينيليفرين <bdi>(Phenylephrine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-4">لم يبدأ</span><a class="back-link" href="#unit-2-4"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-scale"/></svg> صح أم خطأ؟ ثم اختر التعليل</span>
+      <p>حدّد صحة العبارة، ثم اختر التعليل الأقرب للصواب.</p>
+    </div>
+    <div class="statement">«يُعد الفينيليفرين <bdi>(Phenylephrine)</bdi> ناهضًا أدرينرجيًا انتقائيًا لمستقبلات <bdi>α₁</bdi>، ويزيد من النتاج القلبي مباشرة عن طريق تحفيز العضلات القلبية دون التأثير على ضغط الدم.»</div>
+    <div class="tf-row" role="radiogroup" aria-label="الحكم على العبارة">
+      <label class="tf-opt"><input type="radio" name="q-t2-4" value="true"><svg class="icon"><use href="#i-check"/></svg> صح</label>
+      <label class="tf-opt"><input type="radio" name="q-t2-4" value="false"><svg class="icon"><use href="#i-x-circle"/></svg> خطأ</label>
+    </div>
+    <div class="just-block">
+      <div class="just-title"><svg class="icon"><use href="#i-list"/></svg> اختر التعليل المناسب عند اختيار «خطأ»:</div>
+      <div class="options" data-options>
+        <label class="option"><input type="radio" name="q-t2-4-just" value="1"><span class="opt-key">١</span><span class="opt-text">الفينيليفرين مقبض وعائي يرفع الضغط الشرياني الانقباضي والانبساطي، وليس له تأثير مباشر على القلب، بل يحدث بطء قلب انعكاسي عند الإعطاء الحقني.</span></label>
+        <label class="option"><input type="radio" name="q-t2-4-just" value="2"><span class="opt-key">٢</span><span class="opt-text">الفينيليفرين هو ناهض غير مباشر ينبه مستقبلات <bdi>β₂</bdi> ويزيل احتقان الأنف عبر توسيع الأوعية الدموية.</span></label>
+        <label class="option"><input type="radio" name="q-t2-4-just" value="3"><span class="opt-key">٣</span><span class="opt-text">الفينيليفرين هو حاصر لمستقبلات <bdi>α₁</bdi> يسبب انخفاض الضغط الانتصابي وتسرع القلب الانعكاسي.</span></label>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>الحكم الصحيح: العبارة خطأ — والتعليل الصحيح هو (١)</h5>
+          <p>الجزء الأول من العبارة صحيح (الفينيليفرين ناهض انتقائي لمستقبلات <bdi>α₁</bdi>)، لكن الجزء الثاني خاطئ: فالفينيليفرين <b>مقبض وعائي</b> يرفع الضغط الشرياني الانقباضي والانبساطي، وليس له تأثير مباشر على القلب، بل يحدث <b>بطء قلب انعكاسي</b> عند الإعطاء الحقني.</p>
+          <ul>
+            <li><span class="why-no">التعليل (٢) خاطئ:</span> لأنه ناهض مباشر وليس غير مباشر، ويعمل عبر تقبض <bdi>α₁</bdi> وليس توسيع <bdi>β₂</bdi>.</li>
+            <li><span class="why-no">التعليل (٣) خاطئ:</span> لأنه ناهض (وليس حاصرًا) لمستقبلات <bdi>α₁</bdi>، ولذلك يرفع الضغط ولا يخفضه.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-5" data-test-card="t2-5" data-title="النافازولين والأوكسيميتازولين" data-max="1" data-type="mcq" data-answer="b">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">06</span>
+      <div><div class="eyebrow">QUIZ · SINGLE CHOICE</div><h2>النافازولين والأوكسيميتازولين</h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-5">لم يبدأ</span><a class="back-link" href="#unit-2-5"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-target"/></svg> اختر إجابة واحدة</span>
+      <p>لماذا يُحذر الأطباء بشدة من استخدام قطرات الأنف المزيلة للاحتقان مثل الأوكسيميتازولين <bdi>(Oxymetazoline)</bdi> لمدة تتجاوز 3 أيام متتالية؟</p>
+    </div>
+    <div class="options" data-options>
+      <label class="option"><input type="radio" name="q-t2-5" value="a"><span class="opt-key">أ</span><span class="opt-text">لأنها تسبب تحللًا سريعًا للغليكوجين الكبدي وانخفاضًا حادًا في مستويات سكر الدم نتيجة تنبيه <bdi>α₂</bdi>.</span></label>
+      <label class="option"><input type="radio" name="q-t2-5" value="b"><span class="opt-key">ب</span><span class="opt-text">لأن الاستخدام الممتد يؤدي إلى حدوث احتقان ارتدادي شديد <bdi>(Rebound Congestion)</bdi> وتفاقم الأعراض الأنفية.</span></label>
+      <label class="option"><input type="radio" name="q-t2-5" value="c"><span class="opt-key">ج</span><span class="opt-text">لأنها تثبط إنزيم <bdi>MAO</bdi> في الجملة العصبية المركزية وتؤدي إلى حدوث متلازمة الجبن وانخفاض الضغط.</span></label>
+      <label class="option"><input type="radio" name="q-t2-5" value="d"><span class="opt-key">د</span><span class="opt-text">لأنها تسبب توسعًا شديدًا في الأوعية الدموية المخاطية من خلال الارتباط المباشر بمستقبلات <bdi>β₂</bdi>.</span></label>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>لماذا الإجابة (ب) صحيحة؟</h5>
+          <p>الاستخدام الموضعي لناهضات <bdi>α₁</bdi> و <bdi>α₂</bdi> مثل الأوكسيميتازولين لأكثر من 3 أيام يسبب تحملًا دوائيًا <bdi>(Tachyphylaxis)</bdi> ونقصًا في استجابة المستقبلات، مما يؤدي عند زوال تأثير الدواء إلى احتقان ارتدادي أشد من الاحتقان الأصلي.</p>
+          <h5>لماذا الخيارات الأخرى خاطئة؟ ومتى تكون صحيحة؟</h5>
+          <ul>
+            <li><span class="why-no">الخيار (أ) خاطئ:</span> لأن التطبيق الموضعي الأنفي لا يسبب تأثيرات جهازية على سكر الدم، وتنبيه <bdi>α₂</bdi> يثبط الإنسولين ويرفع السكر جهازيًا بالجرعات العالية.</li>
+            <li><span class="why-no">الخيار (ج) خاطئ:</span> لأن الأوكسيميتازولين ناهض مباشر للمستقبلات وليس مثبطًا لإنزيم <bdi>MAO</bdi>.</li>
+            <li><span class="why-no">الخيار (د) خاطئ:</span> لأن هذه الأدوية تسبب تقبضًا وعائيًا عبر <bdi>α₁</bdi> وليس توسعًا وعائيًا عبر <bdi>β₂</bdi>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-6" data-test-card="t2-6" data-title="الميدودرين" data-max="1" data-type="flash">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">07</span>
+      <div><div class="eyebrow">QUIZ · FLASHCARD</div><h2>الميدودرين <bdi>(Midodrine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-6">لم يبدأ</span><a class="back-link" href="#unit-2-6"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-rotate"/></svg> بطاقة فلاش</span>
+      <p>اقلب البطاقة للإجابة، وحاول استدعاء الإجابة قبل القلب.</p>
+    </div>
+    <div class="flashcard" data-flashcard tabindex="0" role="button" aria-label="اقلب بطاقة الميدودرين" aria-pressed="false">
+      <div class="flash-inner">
+        <div class="flash-face front">
+          <span class="flash-label"><svg class="icon"><use href="#i-quiz"/></svg> السؤال</span>
+          <p class="q-text">ما هي الطبيعة البيولوجية لدواء <b>الميدودرين <bdi>(Midodrine)</bdi></b>؟ وما هو استطبابه العلاجي الرئيسي ومستقبله المستهدف؟</p>
+        </div>
+        <div class="flash-face back">
+          <span class="flash-label"><svg class="icon"><use href="#i-check-circle"/></svg> الإجابة والشرح</span>
+          <div class="a-text">
+            <ul>
+              <li><b>الطبيعة البيولوجية:</b> طليعة دوائية <bdi>(Prodrug)</bdi> تتحول استقلابيًا إلى المستقلب الفعال دوائيًا <bdi>(Desglymidodrine)</bdi>.</li>
+              <li><b>المستقبل المستهدف:</b> ناهض انتقائي لمستقبلات <bdi>α₁</bdi> الأدرينرجية.</li>
+              <li><b>الاستخدام العلاجي:</b> يُستخدم لعلاج <b>انخفاض ضغط الدم الانتصابي <bdi>(Orthostatic Hypotension)</bdi></b> عبر زيادة المقاومة الوعائية المحيطية والعود الوريدي.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-actions">
+      <button class="btn" type="button" data-flip><svg class="icon"><use href="#i-rotate"/></svg> اقلب البطاقة</button>
+      <button class="btn ghost small" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+      <span class="flash-hint">تكتمل البطاقة بعد قلبها ومراجعة الإجابة.</span>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> تثبيت المعلومة</summary>
+        <div class="analysis-body">
+          <ul>
+            <li>الميدودرين نفسه غير فعال؛ الفعالية تعود للمستقلب <bdi>Desglymidodrine</bdi>.</li>
+            <li>الانتقائية لمستقبلات <bdi>α₁</bdi> ترفع المقاومة الوعائية المحيطية والعود الوريدي، وهذا هو أساس استخدامه في انخفاض ضغط الدم الانتصابي.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-7" data-test-card="t2-7" data-title="الكلونيدين" data-max="1" data-type="tf" data-answer="false" data-just="1">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">08</span>
+      <div><div class="eyebrow">QUIZ · TRUE / FALSE + JUSTIFICATION</div><h2>الكلونيدين <bdi>(Clonidine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-7">لم يبدأ</span><a class="back-link" href="#unit-2-7"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-scale"/></svg> صح أم خطأ؟ ثم اختر التعليل</span>
+      <p>حدّد صحة العبارة، ثم اختر التعليل الأقرب للصواب.</p>
+    </div>
+    <div class="statement">«يعمل الكلونيدين <bdi>(Clonidine)</bdi> كناهض لمستقبلات <bdi>α₂</bdi> قبل المشبكية في الجهاز العصبي المركزي لتخفيض الضغط، ويمكن إيقافه فجأة دون أي احتياطات طبية عند انتهاء العلاج.»</div>
+    <div class="tf-row" role="radiogroup" aria-label="الحكم على العبارة">
+      <label class="tf-opt"><input type="radio" name="q-t2-7" value="true"><svg class="icon"><use href="#i-check"/></svg> صح</label>
+      <label class="tf-opt"><input type="radio" name="q-t2-7" value="false"><svg class="icon"><use href="#i-x-circle"/></svg> خطأ</label>
+    </div>
+    <div class="just-block">
+      <div class="just-title"><svg class="icon"><use href="#i-list"/></svg> اختر التعليل المناسب عند اختيار «خطأ»:</div>
+      <div class="options" data-options>
+        <label class="option"><input type="radio" name="q-t2-7-just" value="1"><span class="opt-key">١</span><span class="opt-text">يجب تجنب الإيقاف المفاجئ للكلونيدين منعًا لحدوث ارتفاع ضغط دم ارتدادي <bdi>(Rebound Hypertension)</bdi> خطير نتيجة فرط نشاط الجهاز الودي بعد رفع التثبيط المركزي.</span></label>
+        <label class="option"><input type="radio" name="q-t2-7-just" value="2"><span class="opt-key">٢</span><span class="opt-text">الكلونيدين هو حاصر بعد مشبكي لمستقبلات <bdi>β₁</bdi> يسبب هبوطًا حادًا في ضربات القلب عند إيقافه.</span></label>
+        <label class="option"><input type="radio" name="q-t2-7-just" value="3"><span class="opt-key">٣</span><span class="opt-text">يجب إيقاف الكلونيدين فجأة لمنع حدوث التسمم الكبدي الناجم عن تراكم الكاتيكولامينات.</span></label>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>الحكم الصحيح: العبارة خطأ — والتعليل الصحيح هو (١)</h5>
+          <p>الجزء الأول من العبارة صحيح: الكلونيدين ناهض لمستقبلات <bdi>α₂</bdi> قبل المشبكية ويعمل مركزيًا على تثبيط المراكز المحركة الوعائية الودية. لكن الجزء الثاني خاطئ: يجب تجنب الإيقاف المفاجئ منعًا لحدوث <b>ارتفاع ضغط دم ارتدادي</b> خطير نتيجة فرط نشاط الجهاز الودي بعد رفع التثبيط المركزي.</p>
+          <ul>
+            <li><span class="why-no">التعليل (٢) خاطئ:</span> لأن الكلونيدين ناهض <bdi>α₂</bdi> مركزي وليس حاصرًا بعد مشبكيًا لمستقبلات <bdi>β₁</bdi>.</li>
+            <li><span class="why-no">التعليل (٣) خاطئ:</span> لأن الإيقاف المفاجئ هو الخطر، ولا يوجد أساس للتسمم الكبدي الناجم عن تراكم الكاتيكولامينات في هذه الآلية.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-8" data-test-card="t2-8" data-title="الدوبوتامين" data-max="1" data-type="mcq" data-answer="b">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">09</span>
+      <div><div class="eyebrow">QUIZ · SINGLE CHOICE</div><h2>الدوبوتامين <bdi>(Dobutamine)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-8">لم يبدأ</span><a class="back-link" href="#unit-2-8"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-target"/></svg> اختر إجابة واحدة</span>
+      <p>ما الميزة التفاضلية الرئيسية لدواء الدوبوتامين <bdi>(Dobutamine)</bdi> عند استخدامه في تدبير قصور القلب الحاد مقارنة بغيره من المنشطات الودية؟</p>
+    </div>
+    <div class="options" data-options>
+      <label class="option"><input type="radio" name="q-t2-8" value="a"><span class="opt-key">أ</span><span class="opt-text">يسبب تقبضًا وعائيًا كلويًا شديدًا يرفع ضغط الدم الانبساطي دون التأثير على النتاج القلبي.</span></label>
+      <label class="option"><input type="radio" name="q-t2-8" value="b"><span class="opt-key">ب</span><span class="opt-text">يرفع النتاج القلبي وقوة التقلص دون زيادة احتياج عضلة القلب للأكسجين بنفس قدر الأدوية الأخرى.</span></label>
+      <label class="option"><input type="radio" name="q-t2-8" value="c"><span class="opt-key">ج</span><span class="opt-text">يعمل كناهض غير مباشر يزيد من تحرير التيرامين من العصبونات قبل المشبكية في الأوعية.</span></label>
+      <label class="option"><input type="radio" name="q-t2-8" value="d"><span class="opt-key">د</span><span class="opt-text">يمتلك فترة تأثير طويلة تمتد لـ 24 ساعة بعد الحقن العضلي المفرد دون الحاجة لتسريب وريدي.</span></label>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>لماذا الإجابة (ب) صحيحة؟</h5>
+          <p>الدوبوتامين ناهض انتقائي لمستقبلات <bdi>β₁</bdi> يزيد قوة تقلص القلب والنتاج القلبي بفاعلية عالية، وتأثيراته على معدل الضربات واستهلاك الأكسجين أقل نسبيًا مقارنة بالإبينفرين أو الإيزوبروتيرينول.</p>
+          <h5>لماذا الخيارات الأخرى خاطئة؟ ومتى تكون صحيحة؟</h5>
+          <ul>
+            <li><span class="why-no">الخيار (أ) خاطئ:</span> لأن الدوبوتامين لا يسبب تقبضًا كلويًا شديدًا، بل يحافظ على التروية ويعزز النتاج القلبي. <span class="when">متى يكون التقبض الكلوي شديدًا؟ مع الجرعات العالية من النورإبينفرين أو الفينيليفرين.</span></li>
+            <li><span class="why-no">الخيار (ج) خاطئ:</span> لأن الدوبوتامين كاتيكولامين صنعي مباشر التأثير ولا يعتمد على التيرامين.</li>
+            <li><span class="why-no">الخيار (د) خاطئ:</span> لأن عمره النصفي قصير جدًا (حوالي دقيقتين) ويُعطى بالتسريب الوريدي المستمر.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-9" data-test-card="t2-9" data-title="الإيزوبروتيرينول" data-max="1" data-type="tf" data-answer="false" data-just="1">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">10</span>
+      <div><div class="eyebrow">QUIZ · TRUE / FALSE + JUSTIFICATION</div><h2>الإيزوبروتيرينول <bdi>(Isoproterenol)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-9">لم يبدأ</span><a class="back-link" href="#unit-2-9"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-scale"/></svg> صح أم خطأ؟ ثم اختر التعليل</span>
+      <p>حدّد صحة العبارة، ثم اختر التعليل الأقرب للصواب.</p>
+    </div>
+    <div class="statement">«يُستخدم الإيزوبروتيرينول <bdi>(Isoproterenol)</bdi> على نطاق واسع في العلاج اليومي للربو الشعبي بسبب انتقائيته العالية جدًا لمستقبلات <bdi>β₂</bdi> التنفسية وعدم تأثيره على القلب.»</div>
+    <div class="tf-row" role="radiogroup" aria-label="الحكم على العبارة">
+      <label class="tf-opt"><input type="radio" name="q-t2-9" value="true"><svg class="icon"><use href="#i-check"/></svg> صح</label>
+      <label class="tf-opt"><input type="radio" name="q-t2-9" value="false"><svg class="icon"><use href="#i-x-circle"/></svg> خطأ</label>
+    </div>
+    <div class="just-block">
+      <div class="just-title"><svg class="icon"><use href="#i-list"/></svg> اختر التعليل المناسب عند اختيار «خطأ»:</div>
+      <div class="options" data-options>
+        <label class="option"><input type="radio" name="q-t2-9-just" value="1"><span class="opt-key">١</span><span class="opt-text">الإيزوبروتيرينول دواء غير انتقائي ينبه كلاً من مستقبلات <bdi>β₁</bdi> و <bdi>β₂</bdi>، مما يسبب تنبيهًا قلبيًا شديدًا وتسرع قلب، ولذلك ندر استخدامه سريريًا وتم استبداله بناهضات <bdi>β₂</bdi> الانتقائية.</span></label>
+        <label class="option"><input type="radio" name="q-t2-9-just" value="2"><span class="opt-key">٢</span><span class="opt-text">الإيزوبروتيرينول يسبب تضيّقًا قصبيًا شديدًا لأنه حاصر لمستقبلات <bdi>β₂</bdi> ومقوض للتنفس.</span></label>
+        <label class="option"><input type="radio" name="q-t2-9-just" value="3"><span class="opt-key">٣</span><span class="opt-text">الدواء يسبب ارتفاعًا حادًا في ضغط الدم الانبساطي بسبب تنبيهه القوي لمستقبلات <bdi>α₁</bdi>.</span></label>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>الحكم الصحيح: العبارة خطأ — والتعليل الصحيح هو (١)</h5>
+          <p>الإيزوبروتيرينول دواء غير انتقائي ينبه كلاً من مستقبلات <bdi>β₁</bdi> و <bdi>β₂</bdi>، مما يسبب تنبيهًا قلبيًا شديدًا وتسرع قلب، ولذلك ندر استخدامه سريريًا وتم استبداله بناهضات <bdi>β₂</bdi> الانتقائية. كما أن تأثيره على مستقبلات <bdi>α</bdi> ضئيل للغاية، وهذا لا يجعل ضغط الدم الانبساطي يرتفع.</p>
+          <ul>
+            <li><span class="why-no">التعليل (٢) خاطئ:</span> لأنه ناهض (موسع قصبي) وليس حاصرًا لمستقبلات <bdi>β₂</bdi>.</li>
+            <li><span class="why-no">التعليل (٣) خاطئ:</span> لأن تأثيره على <bdi>α₁</bdi> ضئيل للغاية، وفي الواقع يسبب توسعًا وعائيًا بوساطة <bdi>β₂</bdi> وانخفاضًا في المقاومة المحيطية.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-10" data-test-card="t2-10" data-title="ناهضات β₂ قصيرة المفعول" data-max="3" data-type="match">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">11</span>
+      <div><div class="eyebrow">QUIZ · MATCHING</div><h2>ناهضات <bdi>β₂</bdi> قصيرة المفعول <bdi>(SABA)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-10">لم يبدأ</span><a class="back-link" href="#unit-2-10"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-layers"/></svg> توصيل</span>
+      <p>اربط كل دواء من عائلة <bdi>SABA</bdi> بالخاصية الدوائية أو الاستخدام السريري المميز له:</p>
+    </div>
+    <div class="match-wrap">
+      <table class="match-table">
+        <thead><tr><th>الدواء <bdi>(SABA)</bdi></th><th>الخاصية / الاستخدام المميز</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1. الليفالبوتيرول <bdi>(Levalbuterol)</bdi></b></td>
+            <td><select data-answer="b" aria-label="خاصية الليفالبوتيرول">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) يُستخدم خارج الاستطباب <bdi>(Off-label)</bdi> كمرخٍ لعضلة الرحم لتثبيط المخاض المبكر.</option>
+              <option value="b">(ب) المتماكب المرآتي النقي <bdi>(R-enantiomer)</bdi> للألبوتيرول ويوفر انتقائية أعلى وتأثيرات جانبية أقل.</option>
+              <option value="c">(ج) دواء موسع قصبي تقليدي ولكنه أقل انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالألبوتيرول.</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>2. التيربوتالين <bdi>(Terbutaline)</bdi></b></td>
+            <td><select data-answer="a" aria-label="خاصية التيربوتالين">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) يُستخدم خارج الاستطباب <bdi>(Off-label)</bdi> كمرخٍ لعضلة الرحم لتثبيط المخاض المبكر.</option>
+              <option value="b">(ب) المتماكب المرآتي النقي <bdi>(R-enantiomer)</bdi> للألبوتيرول ويوفر انتقائية أعلى وتأثيرات جانبية أقل.</option>
+              <option value="c">(ج) دواء موسع قصبي تقليدي ولكنه أقل انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالألبوتيرول.</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>3. الميتابروتيرينول <bdi>(Metaproterenol)</bdi></b></td>
+            <td><select data-answer="c" aria-label="خاصية الميتابروتيرينول">
+              <option value="">— اختر —</option>
+              <option value="a">(أ) يُستخدم خارج الاستطباب <bdi>(Off-label)</bdi> كمرخٍ لعضلة الرحم لتثبيط المخاض المبكر.</option>
+              <option value="b">(ب) المتماكب المرآتي النقي <bdi>(R-enantiomer)</bdi> للألبوتيرول ويوفر انتقائية أعلى وتأثيرات جانبية أقل.</option>
+              <option value="c">(ج) دواء موسع قصبي تقليدي ولكنه أقل انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالألبوتيرول.</option>
+            </select></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من التوصيل</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الحل الصحيح</summary>
+        <div class="analysis-body">
+          <ul>
+            <li><span class="why-ok">1 ← (ب):</span> الليفالبوتيرول هو المتماكب المرآتي النقي <bdi>(R-enantiomer)</bdi> للألبوتيرول، ويوفر انتقائية أعلى لمستقبلات <bdi>β₂</bdi> وتأثيرات جانبية أقل.</li>
+            <li><span class="why-ok">2 ← (أ):</span> يُستخدم التيربوتالين خارج الاستطباب <bdi>(Off-label)</bdi> كمرخٍ لعضلة الرحم لتثبيط المخاض المبكر.</li>
+            <li><span class="why-ok">3 ← (ج):</span> الميتابروتيرينول موسع قصبي تقليدي، لكنه أقل انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالألبوتيرول.</li>
+          </ul>
+          <p class="when">الخياران المفضلان لتدبير التشنج القصبي الحاد هما الألبوتيرول والليفالبوتيرول، لكونهما أكثر انتقائية لمستقبلات <bdi>β₂</bdi> مقارنة بالميتابروتيرينول.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-11" data-test-card="t2-11" data-title="ناهضات β₂ طويلة المفعول" data-max="1" data-type="flash">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">12</span>
+      <div><div class="eyebrow">QUIZ · FLASHCARD</div><h2>ناهضات <bdi>β₂</bdi> طويلة المفعول <bdi>(LABA)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-11">لم يبدأ</span><a class="back-link" href="#unit-2-11"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-rotate"/></svg> بطاقة فلاش</span>
+      <p>قارن بين <bdi>LABA</bdi> و<bdi>SABA</bdi> في مدة التأثير والاستخدام السريري، ثم اقلب البطاقة.</p>
+    </div>
+    <div class="flashcard" data-flashcard tabindex="0" role="button" aria-label="اقلب بطاقة ناهضات بيتا 2 طويلة المفعول" aria-pressed="false">
+      <div class="flash-inner">
+        <div class="flash-face front">
+          <span class="flash-label"><svg class="icon"><use href="#i-quiz"/></svg> السؤال</span>
+          <p class="q-text">ما الفرق الأساسي في مدة التأثير والاستخدام السريري بين ناهضات <bdi>β₂</bdi> طويلة المفعول <bdi>(LABA)</bdi> مثل السالميتيرول، والناهضات قصيرة المفعول <bdi>(SABA)</bdi> مثل الألبوتيرول؟</p>
+        </div>
+        <div class="flash-face back">
+          <span class="flash-label"><svg class="icon"><use href="#i-check-circle"/></svg> الإجابة والشرح</span>
+          <div class="a-text">
+            <ul>
+              <li><b>مدة التأثير:</b> توفر أدوية <bdi>LABA</bdi> (مثل السالميتيرول والفورموتيرول) توسعًا قصبيًا مستمرًا لمدة تصل إلى <b>12 ساعة</b>، بينما تدوم <bdi>SABA</bdi> لأقل من <b>3 ساعات</b>.</li>
+              <li><b>الاستخدام السريري:</b>
+                <ul>
+                  <li><b><bdi>LABA</bdi>:</b> للوقاية والتدبير المزمن للربو و<bdi>COPD</bdi> (وتُستخدم بالمشاركة مع الكورتيكوستيرويدات المستنشقة)، ولا تُستخدم لإيقاف الهجمات الحادة.</li>
+                  <li><b><bdi>SABA</bdi>:</b> هي العلاج الإسعافي الأول لإيقاف نوبات التشنج القصبي الحاد.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-actions">
+      <button class="btn" type="button" data-flip><svg class="icon"><use href="#i-rotate"/></svg> اقلب البطاقة</button>
+      <button class="btn ghost small" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+      <span class="flash-hint">تكتمل البطاقة بعد قلبها ومراجعة الإجابة.</span>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> تثبيت المعلومة</summary>
+        <div class="analysis-body">
+          <ul>
+            <li>قاعدة الاستخدام: <bdi>LABA</bdi> للوقاية والضبط المزمن، و<bdi>SABA</bdi> للإسعاف السريع.</li>
+            <li>لا تُستخدم <bdi>LABA</bdi> وحدها لإيقاف هجمة ربو حادة، ويُعزز تأثيرها عند مشاركتها مع الكورتيكوستيرويد المستنشق.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-2-12" data-test-card="t2-12" data-title="ناهضات β₃" data-max="1" data-type="tf" data-answer="false" data-just="1">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">13</span>
+      <div><div class="eyebrow">QUIZ · TRUE / FALSE + JUSTIFICATION</div><h2>ناهضات <bdi>β₃</bdi> — الميرابيغرون والفيبيغرون</h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t2-12">لم يبدأ</span><a class="back-link" href="#unit-2-12"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-scale"/></svg> صح أم خطأ؟ ثم اختر التعليل</span>
+      <p>حدّد صحة العبارة، ثم اختر التعليل الأقرب للصواب.</p>
+    </div>
+    <div class="statement">«يعمل الميرابيغرون <bdi>(Mirabegron)</bdi> على تقبيض العضلة النافضة للمثانة من خلال حصر مستقبلات <bdi>β₃</bdi>، مما يقلل من سعة المثانة ويزيد عدد مرات التبول.»</div>
+    <div class="tf-row" role="radiogroup" aria-label="الحكم على العبارة">
+      <label class="tf-opt"><input type="radio" name="q-t2-12" value="true"><svg class="icon"><use href="#i-check"/></svg> صح</label>
+      <label class="tf-opt"><input type="radio" name="q-t2-12" value="false"><svg class="icon"><use href="#i-x-circle"/></svg> خطأ</label>
+    </div>
+    <div class="just-block">
+      <div class="just-title"><svg class="icon"><use href="#i-list"/></svg> اختر التعليل المناسب عند اختيار «خطأ»:</div>
+      <div class="options" data-options>
+        <label class="option"><input type="radio" name="q-t2-12-just" value="1"><span class="opt-key">١</span><span class="opt-text">الميرابيغرون هو ناهض لمستقبلات <bdi>β₃</bdi> يؤدي إلى إرخاء العضلة النافضة للمثانة وزيادة سعتها، ويُستطب لعلاج فرط نشاط المثانة <bdi>(Overactive Bladder)</bdi>.</span></label>
+        <label class="option"><input type="radio" name="q-t2-12-just" value="2"><span class="opt-key">٢</span><span class="opt-text">الميرابيغرون يثبط إفراز الأنسولين من البنكرياس ويسبب حصيات كلوية حادة.</span></label>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>الحكم الصحيح: العبارة خطأ — والتعليل الصحيح هو (١)</h5>
+          <p>الميرابيغرون هو <b>ناهض</b> (وليس حاصرًا) لمستقبلات <bdi>β₃</bdi>، ويؤدي إلى إرخاء العضلة النافضة للمثانة <bdi>(Detrusor)</bdi> وزيادة سعتها، ويُستطب لعلاج فرط نشاط المثانة. لذلك فهو يقلل عدد مرات التبول ولا يزيده.</p>
+          <ul>
+            <li><span class="why-no">التعليل (٢) خاطئ:</span> لا يثبط الميرابيغرون إفراز الأنسولين ولا يسبب حصيات كلوية حادة ضمن آليته الموصوفة.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-3" data-test-card="t3" data-title="تفاعل الجبن — الترتيب" data-max="5" data-type="order" data-correct-order="eat,noMetabolism,enter,norepi,crisis">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">14</span>
+      <div><div class="eyebrow">QUIZ · ORDERING &amp; CATEGORIZATION</div><h2>تفاعل الجبن <bdi>(Cheese Reaction)</bdi></h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t3">لم يبدأ</span><a class="back-link" href="#unit-3"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-list"/></svg> رتّب الخطوات</span>
+      <p>رتّب الخطوات التسلسلية التالية لتشكّل <b>«تفاعل الجبن» <bdi>(Cheese Reaction)</bdi></b> الخطير الناجم عن تناول التيرامين لدى مرضى عولجوا بمثبطات إنزيم <bdi>MAO</bdi>:</p>
+      <p class="q-hint">استخدم سهمَي الأعلى والأسفل لتحريك كل خطوة إلى موضعها الصحيح.</p>
+    </div>
+    <ol class="order-list" data-order-list>
+      <li class="order-item" data-step="norepi" data-initial="0">
+        <span class="oi-num">1</span>
+        <span class="oi-text">زيادة تركيز النورإبينفرين المشبكي وتنشيط مكثف لمستقبلات <bdi>α₁</bdi> الوعائية.</span>
+        <span class="oi-btns"><button type="button" class="oi-btn" data-move="up" aria-label="تحريك الخطوة للأعلى"><svg class="icon"><use href="#i-chevron-up"/></svg></button><button type="button" class="oi-btn" data-move="down" aria-label="تحريك الخطوة للأسفل"><svg class="icon"><use href="#i-chevron-down"/></svg></button></span>
+      </li>
+      <li class="order-item" data-step="eat" data-initial="1">
+        <span class="oi-num">2</span>
+        <span class="oi-text">تناول أطعمة مخمرة غنية بالتيرامين (مثل الأجبان المعتقة أو النبيذ).</span>
+        <span class="oi-btns"><button type="button" class="oi-btn" data-move="up" aria-label="تحريك الخطوة للأعلى"><svg class="icon"><use href="#i-chevron-up"/></svg></button><button type="button" class="oi-btn" data-move="down" aria-label="تحريك الخطوة للأسفل"><svg class="icon"><use href="#i-chevron-down"/></svg></button></span>
+      </li>
+      <li class="order-item" data-step="enter" data-initial="2">
+        <span class="oi-num">3</span>
+        <span class="oi-text">دخول التيرامين إلى النهايات العصبية الأدرينرجية وإزاحة النورإبينفرين المخزن.</span>
+        <span class="oi-btns"><button type="button" class="oi-btn" data-move="up" aria-label="تحريك الخطوة للأعلى"><svg class="icon"><use href="#i-chevron-up"/></svg></button><button type="button" class="oi-btn" data-move="down" aria-label="تحريك الخطوة للأسفل"><svg class="icon"><use href="#i-chevron-down"/></svg></button></span>
+      </li>
+      <li class="order-item" data-step="crisis" data-initial="3">
+        <span class="oi-num">4</span>
+        <span class="oi-text">حدوث نوبة ارتفاع ضغط دم حادة وخطيرة تهدد الحياة.</span>
+        <span class="oi-btns"><button type="button" class="oi-btn" data-move="up" aria-label="تحريك الخطوة للأعلى"><svg class="icon"><use href="#i-chevron-up"/></svg></button><button type="button" class="oi-btn" data-move="down" aria-label="تحريك الخطوة للأسفل"><svg class="icon"><use href="#i-chevron-down"/></svg></button></span>
+      </li>
+      <li class="order-item" data-step="noMetabolism" data-initial="4">
+        <span class="oi-num">5</span>
+        <span class="oi-text">غياب الاستقلاب الهضمي للتيرامين بسبب تثبيط إنزيم <bdi>MAO</bdi> المسبق.</span>
+        <span class="oi-btns"><button type="button" class="oi-btn" data-move="up" aria-label="تحريك الخطوة للأعلى"><svg class="icon"><use href="#i-chevron-up"/></svg></button><button type="button" class="oi-btn" data-move="down" aria-label="تحريك الخطوة للأسفل"><svg class="icon"><use href="#i-chevron-down"/></svg></button></span>
+      </li>
+    </ol>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الترتيب</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الترتيب التسلسلي الصحيح</summary>
+        <div class="analysis-body">
+          <p><b>2 ← 5 ← 3 ← 1 ← 4</b></p>
+          <ol>
+            <li>تناول أطعمة مخمرة غنية بالتيرامين.</li>
+            <li>غياب الاستقلاب الهضمي للتيرامين بسبب تثبيط إنزيم <bdi>MAO</bdi> المسبق.</li>
+            <li>دخول التيرامين إلى النهايات العصبية الأدرينرجية وإزاحة النورإبينفرين المخزن.</li>
+            <li>زيادة تركيز النورإبينفرين المشبكي وتنشيط مكثف لمستقبلات <bdi>α₁</bdi> الوعائية.</li>
+            <li>حدوث نوبة ارتفاع ضغط دم حادة وخطيرة تهدد الحياة.</li>
+          </ol>
+          <p class="when">يُؤكسَد التيرامين عادةً بواسطة <bdi>MAO</bdi> في السبيل الهضمي؛ وعند تثبيط الإنزيم يمر إلى الدوران ويُحدث التأثيرات الودية المفرطة.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-4" data-test-card="t4" data-title="الإيفيدرين والسودوإيفيدرين" data-max="1" data-type="mcq" data-answer="b">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">15</span>
+      <div><div class="eyebrow">QUIZ · SINGLE CHOICE</div><h2>الإيفيدرين والسودوإيفيدرين</h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t4">لم يبدأ</span><a class="back-link" href="#unit-4"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-target"/></svg> اختر إجابة واحدة</span>
+      <p>ما الميزة الكيميائية والحركية التي تمنح الإيفيدرين <bdi>(Ephedrine)</bdi> والسودوإيفيدرين <bdi>(Pseudoephedrine)</bdi> مدة تأثير طويلة وفاعلية عند الإعطاء الفموي مقارنة بالكاتيكولامينات الطبيعية؟</p>
+    </div>
+    <div class="options" data-options>
+      <label class="option"><input type="radio" name="q-t4" value="a"><span class="opt-key">أ</span><span class="opt-text">امتلاكهما بنية كاتيكولامينية سريعة التحلل بواسطة إنزيم الببتيداز الكبدي.</span></label>
+      <label class="option"><input type="radio" name="q-t4" value="b"><span class="opt-key">ب</span><span class="opt-text">كونهما ركيزتين ضعيفتين لإنزيمي <bdi>COMT</bdi> و <bdi>MAO</bdi> مما يمنع استقلابهما السريع.</span></label>
+      <label class="option"><input type="radio" name="q-t4" value="c"><span class="opt-key">ج</span><span class="opt-text">قدرتهما الحصرية على الارتباط غير العكوس بمستقبلات <bdi>D₁</bdi> و <bdi>D₂</bdi> الكلوية فقط.</span></label>
+      <label class="option"><input type="radio" name="q-t4" value="d"><span class="opt-key">د</span><span class="opt-text">تحولهما الاستقلابي الفوري في الدم إلى مركبات أفيونية ذات تأثير مخدر.</span></label>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الإجابة</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> الشرح والتحليل التفصيلي</summary>
+        <div class="analysis-body">
+          <h5>لماذا الإجابة (ب) صحيحة؟</h5>
+          <p>الإيفيدرين والسودوإيفيدرين ليسا من الكاتيكولامينات، وبالتالي لا يُستقلبان بسهولة بواسطة إنزيمي <bdi>COMT</bdi> و <bdi>MAO</bdi>، مما يمنحهما امتصاصًا فمويًا ممتازًا وعمرًا نصفيًا طويلًا.</p>
+          <h5>لماذا الخيارات الأخرى خاطئة؟ ومتى تكون صحيحة؟</h5>
+          <ul>
+            <li><span class="why-no">الخيار (أ) خاطئ:</span> لأن البنية ليست كاتيكولامينية، وهي مقاومة للاستقلاب وليست سريعة التحلل.</li>
+            <li><span class="why-no">الخيار (ج) خاطئ:</span> لأن تأثيرهما يعتمد على تنبيه <bdi>α</bdi> و <bdi>β</bdi> وتحرير النورإبينفرين، وليس على المستقبلات الدوبامينية.</li>
+            <li><span class="why-no">الخيار (د) خاطئ:</span> لأن هذه الأدوية محاكيات ودية وليست أفيونيات، ولا تتحول إلى مخدرات أفيونية.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article class="test-card" id="test-5" data-test-card="t5" data-title="مصفوفة الربط الشاملة" data-max="10" data-type="match">
+  <header class="test-head">
+    <div class="test-title">
+      <span class="test-num">16</span>
+      <div><div class="eyebrow">QUIZ · COMPREHENSIVE MATCHING MATRIX</div><h2>مصفوفة ربط شاملة لأهم الأدوية والمستقبلات</h2></div>
+    </div>
+    <div class="test-tools"><span class="state-chip" data-state-for="t5">لم يبدأ</span><a class="back-link" href="#unit-5"><svg class="icon"><use href="#i-arrow-left"/></svg> البطاقة</a></div>
+  </header>
+  <div class="test-body">
+    <div class="q-box">
+      <span class="q-label"><svg class="icon"><use href="#i-layers"/></svg> توصيل شامل</span>
+      <p>اربط كل دواء بمستقبله الرئيسي واستخدامه العلاجي الأبرز:</p>
+    </div>
+    <div class="match-wrap">
+      <table class="match-table">
+        <thead><tr><th>الدواء</th><th>المستقبل الرئيسي</th><th>الاستخدام العلاجي الأبرز</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1. الألبوتيرول</b></td>
+            <td><select data-answer="b2" aria-label="مستقبل الألبوتيرول">
+              <option value="">— اختر —</option>
+              <option value="b1">β₁</option>
+              <option value="a1">α₁</option>
+              <option value="b2">β₂</option>
+              <option value="a2">α₂ (قبل مشبكي)</option>
+            </select></td>
+            <td><select data-answer="x" aria-label="استخدام الألبوتيرول">
+              <option value="">— اختر —</option>
+              <option value="x">(X) تدبير التشنج القصبي الحاد إسعافيًا</option>
+              <option value="y">(Y) الصدمة الإنتانية لرفع المقاومة الوعائية</option>
+              <option value="z">(Z) قصور القلب الحاد ودعم النتاج القلبي</option>
+              <option value="v">(V) خفض الضغط الشرياني وأعراض الانسحاب</option>
+              <option value="w">(W) علاج انخفاض ضغط الدم الانتصابي</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>2. الدوبوتامين</b></td>
+            <td><select data-answer="b1" aria-label="مستقبل الدوبوتامين">
+              <option value="">— اختر —</option>
+              <option value="b1">β₁</option>
+              <option value="a1">α₁</option>
+              <option value="b2">β₂</option>
+              <option value="a2">α₂ (قبل مشبكي)</option>
+            </select></td>
+            <td><select data-answer="z" aria-label="استخدام الدوبوتامين">
+              <option value="">— اختر —</option>
+              <option value="x">(X) تدبير التشنج القصبي الحاد إسعافيًا</option>
+              <option value="y">(Y) الصدمة الإنتانية لرفع المقاومة الوعائية</option>
+              <option value="z">(Z) قصور القلب الحاد ودعم النتاج القلبي</option>
+              <option value="v">(V) خفض الضغط الشرياني وأعراض الانسحاب</option>
+              <option value="w">(W) علاج انخفاض ضغط الدم الانتصابي</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>3. الكلونيدين</b></td>
+            <td><select data-answer="a2" aria-label="مستقبل الكلونيدين">
+              <option value="">— اختر —</option>
+              <option value="b1">β₁</option>
+              <option value="a1">α₁</option>
+              <option value="b2">β₂</option>
+              <option value="a2">α₂ (قبل مشبكي)</option>
+            </select></td>
+            <td><select data-answer="v" aria-label="استخدام الكلونيدين">
+              <option value="">— اختر —</option>
+              <option value="x">(X) تدبير التشنج القصبي الحاد إسعافيًا</option>
+              <option value="y">(Y) الصدمة الإنتانية لرفع المقاومة الوعائية</option>
+              <option value="z">(Z) قصور القلب الحاد ودعم النتاج القلبي</option>
+              <option value="v">(V) خفض الضغط الشرياني وأعراض الانسحاب</option>
+              <option value="w">(W) علاج انخفاض ضغط الدم الانتصابي</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>4. النورإبينفرين</b></td>
+            <td><select data-answer="a1" aria-label="مستقبل النورإبينفرين">
+              <option value="">— اختر —</option>
+              <option value="b1">β₁</option>
+              <option value="a1">α₁</option>
+              <option value="b2">β₂</option>
+              <option value="a2">α₂ (قبل مشبكي)</option>
+            </select></td>
+            <td><select data-answer="y" aria-label="استخدام النورإبينفرين">
+              <option value="">— اختر —</option>
+              <option value="x">(X) تدبير التشنج القصبي الحاد إسعافيًا</option>
+              <option value="y">(Y) الصدمة الإنتانية لرفع المقاومة الوعائية</option>
+              <option value="z">(Z) قصور القلب الحاد ودعم النتاج القلبي</option>
+              <option value="v">(V) خفض الضغط الشرياني وأعراض الانسحاب</option>
+              <option value="w">(W) علاج انخفاض ضغط الدم الانتصابي</option>
+            </select></td>
+          </tr>
+          <tr>
+            <td><b>5. الميدودرين</b></td>
+            <td><select data-answer="a1" aria-label="مستقبل الميدودرين">
+              <option value="">— اختر —</option>
+              <option value="b1">β₁</option>
+              <option value="a1">α₁</option>
+              <option value="b2">β₂</option>
+              <option value="a2">α₂ (قبل مشبكي)</option>
+            </select></td>
+            <td><select data-answer="w" aria-label="استخدام الميدودرين">
+              <option value="">— اختر —</option>
+              <option value="x">(X) تدبير التشنج القصبي الحاد إسعافيًا</option>
+              <option value="y">(Y) الصدمة الإنتانية لرفع المقاومة الوعائية</option>
+              <option value="z">(Z) قصور القلب الحاد ودعم النتاج القلبي</option>
+              <option value="v">(V) خفض الضغط الشرياني وأعراض الانسحاب</option>
+              <option value="w">(W) علاج انخفاض ضغط الدم الانتصابي</option>
+            </select></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn" type="button" data-check><svg class="icon"><use href="#i-check-circle"/></svg> تحقق من الربط</button>
+      <button class="btn ghost" type="button" data-reset><svg class="icon"><use href="#i-refresh"/></svg> إعادة المحاولة</button>
+    </div>
+    <div class="quiz-feedback" hidden aria-live="polite">
+      <p class="verdict"></p>
+      <span class="feedback-score"></span>
+      <details class="analysis" open>
+        <summary><svg class="icon"><use href="#i-chevron-down"/></svg> مفتاح الربط الكامل</summary>
+        <div class="analysis-body">
+          <ul>
+            <li><span class="why-ok">1 ← (ج) ← (X):</span> الألبوتيرول ناهض <bdi>β₂</bdi> يُستخدم لتدبير التشنج القصبي الحاد إسعافيًا.</li>
+            <li><span class="why-ok">2 ← (أ) ← (Z):</span> الدوبوتامين ناهض <bdi>β₁</bdi> يُستخدم في قصور القلب الحاد ودعم النتاج القلبي.</li>
+            <li><span class="why-ok">3 ← (د) ← (V):</span> الكلونيدين ناهض <bdi>α₂</bdi> قبل مشبكي يُستخدم لخفض الضغط الشرياني وأعراض الانسحاب.</li>
+            <li><span class="why-ok">4 ← (ب) ← (Y):</span> النورإبينفرين ناهض <bdi>α₁</bdi> أساسًا يُستخدم في الصدمة الإنتانية لرفع المقاومة الوعائية.</li>
+            <li><span class="why-ok">5 ← (هـ) ← (W):</span> الميدودرين ناهض <bdi>α₁</bdi> يُستخدم لعلاج انخفاض ضغط الدم الانتصابي.</li>
+          </ul>
+          <p class="when">ملاحظة: النورإبينفرين والميدودرين يشتركان في استهداف <bdi>α₁</bdi>، لكن سياق الاستخدام يختلف: الصدمة الإنتانية مقابل انخفاض الضغط الانتصابي.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="app-footer">
+  <span class="f-brand"><svg class="icon"><use href="#i-flask"/></svg> فارما · الناهضات الأدرينرجية — الجلسة الثامنة</span>
+  <span>تطبيق ويب تفاعلي · 16 اختبارًا مدمجًا · بدون تحويل PDF</span>
+  <button class="btn ghost small" type="button" id="toTop"><svg class="icon"><use href="#i-chevron-up"/></svg> إلى الأعلى</button>
+</footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const STORE_KEY = 'adr-app-progress-v1';
+  const THEME_KEY = 'adr-app-theme';
+  const html = document.documentElement;
+  const lectureView = $('#view-lecture');
+  const testsView = $('#view-tests');
+  const TOTAL = $$('.test-card').length;
+  let progress = loadProgress();
+  let toastTimer = null;
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+    } catch (err) { /* التخزين غير متاح */ }
+  }
+
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  /* ===== الثيم ===== */
+  const themeToggle = $('#themeToggle');
+
+  function applyTheme(theme, persist = true) {
+    html.dataset.theme = theme;
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
+    }
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (err) { /* تجاهل */ }
+    }
+  }
+
+  if (themeToggle) {
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (err) { /* تجاهل */ }
+    applyTheme(savedTheme, false);
+    themeToggle.addEventListener('click', () => {
+      applyTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* ===== التنقل بين المحاضرة والاختبارات ===== */
+  function setView(view) {
+    if (!lectureView || !testsView) return;
+    const isLecture = view === 'lecture';
+    lectureView.hidden = !isLecture;
+    testsView.hidden = isLecture;
+    const navLecture = $('#navLecture');
+    const navTests = $('#navTests');
+    if (navLecture) {
+      navLecture.classList.toggle('active', isLecture);
+      if (isLecture) navLecture.setAttribute('aria-current', 'page');
+      else navLecture.removeAttribute('aria-current');
+    }
+    if (navTests) {
+      navTests.classList.toggle('active', !isLecture);
+      if (!isLecture) navTests.setAttribute('aria-current', 'page');
+      else navTests.removeAttribute('aria-current');
+    }
+  }
+
+  function route(hash, smooth = true) {
+    const id = String(hash || '').replace(/^#/, '');
+    const isTests = id === 'tests' || id.startsWith('test-');
+    setView(isTests ? 'tests' : 'lecture');
+    requestAnimationFrame(() => {
+      if (id && id !== 'tests' && id !== 'lecture') {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+          if (id.startsWith('test-')) {
+            target.classList.remove('flash-hit');
+            void target.offsetWidth;
+            target.classList.add('flash-hit');
+          }
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  }
+
+  function navigate(id) {
+    const target = '#' + id;
+    if (location.hash === target) {
+      route(id);
+      return;
+    }
+    try {
+      history.pushState(null, '', target);
+      route(id);
+    } catch (err) {
+      location.hash = target;
+    }
+  }
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!id) return;
+    event.preventDefault();
+    navigate(id);
+  });
+
+  window.addEventListener('popstate', () => route(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => route(location.hash.slice(1)));
+
+  const toTop = $('#toTop');
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ===== فهرس الاختبارات ===== */
+  function buildTestIndex() {
+    const index = $('#testIndex');
+    if (!index) return;
+    index.innerHTML = '';
+    $$('.test-card').forEach((card) => {
+      const number = $('.test-num', card)?.textContent.trim() || '';
+      const chip = document.createElement('a');
+      chip.className = 'index-chip';
+      chip.href = '#' + card.id;
+      chip.dataset.test = card.dataset.testCard || '';
+      chip.innerHTML = '<span class="ic-num">' + number + '</span><span class="ic-label"></span>';
+      const label = $('.ic-label', chip);
+      if (label) label.textContent = card.dataset.title || '';
+      index.appendChild(chip);
+    });
+  }
+
+  /* ===== التقدم والحفظ ===== */
+  function recordResult(card, score) {
+    const id = card.dataset.testCard;
+    const max = Number(card.dataset.max) || 1;
+    const clean = Math.max(0, Math.min(score, max));
+    const prev = progress[id] || { score: 0, complete: false };
+    const wasComplete = Boolean(prev.complete);
+    const complete = wasComplete || clean >= max;
+    const best = Math.max(Number(prev.score) || 0, clean);
+    progress[id] = { score: best, complete, max };
+    saveProgress();
+    updateProgressUI();
+    if (!wasComplete && complete) {
+      toast('أحسنت! اكتمل اختبار «' + (card.dataset.title || '') + '» بعلامة كاملة.');
+    }
+    return { best, complete, max };
+  }
+
+  function updateProgressUI() {
+    const cards = $$('.test-card');
+    const ids = cards.map((card) => card.dataset.testCard);
+    const done = ids.filter((id) => progress[id] && progress[id].complete).length;
+    const percent = TOTAL ? Math.round((done / TOTAL) * 100) : 0;
+
+    const progressText = $('#progressText');
+    if (progressText) progressText.textContent = done + ' / ' + TOTAL;
+    const progressFill = $('#progressFill');
+    if (progressFill) progressFill.style.width = percent + '%';
+    const navBadge = $('#navBadge');
+    if (navBadge) navBadge.textContent = done + '/' + TOTAL;
+
+    cards.forEach((card) => {
+      const id = card.dataset.testCard;
+      const entry = progress[id];
+      const max = Number(card.dataset.max) || 1;
+      const state = $('.state-chip', card);
+      if (state) {
+        state.classList.remove('is-done', 'is-started');
+        if (entry && entry.complete) {
+          state.classList.add('is-done');
+          state.textContent = card.dataset.type === 'flash'
+            ? 'تمت المراجعة'
+            : 'مكتمل · ' + (entry.score || 0) + '/' + max;
+        } else if (entry) {
+          state.classList.add('is-started');
+          state.textContent = 'قيد المراجعة · ' + (entry.score || 0) + '/' + max;
+        } else {
+          state.textContent = 'لم يبدأ';
+        }
+      }
+    });
+
+    $$('#testIndex .index-chip').forEach((chip) => {
+      const entry = progress[chip.dataset.test];
+      chip.classList.toggle('is-done', Boolean(entry && entry.complete));
+      chip.classList.toggle('is-started', Boolean(entry && !entry.complete));
+    });
+
+    $$('.quiz-jump').forEach((button) => {
+      const entry = progress[button.dataset.testLink];
+      const label = $('.qj-label', button);
+      const iconUse = $('use', button);
+      button.classList.remove('is-done', 'is-started');
+      if (entry && entry.complete) {
+        button.classList.add('is-done');
+        if (label) label.textContent = 'مراجعة الاختبار';
+        if (iconUse) iconUse.setAttribute('href', '#i-check-circle');
+      } else if (entry) {
+        button.classList.add('is-started');
+        if (label) label.textContent = 'أكمل الاختبار';
+        if (iconUse) iconUse.setAttribute('href', '#i-clipboard');
+      } else {
+        if (label) label.textContent = 'اختبر نفسك';
+        if (iconUse) iconUse.setAttribute('href', '#i-clipboard');
+      }
+    });
+  }
+
+  /* ===== أدوات التغذية الراجعة ===== */
+  function clearResultMarks(card) {
+    $$('.option.is-correct, .option.is-wrong', card).forEach((el) => el.classList.remove('is-correct', 'is-wrong'));
+    $$('.tf-opt.is-correct, .tf-opt.is-wrong', card).forEach((el) => el.classList.remove('is-correct', 'is-wrong'));
+    $$('select.ok, select.bad', card).forEach((el) => el.classList.remove('ok', 'bad'));
+    $$('.inline-correct', card).forEach((el) => el.remove());
+    $$('.drug-chip.ok, .drug-chip.bad', card).forEach((el) => el.classList.remove('ok', 'bad'));
+    $$('.order-item.ok, .order-item.bad', card).forEach((el) => el.classList.remove('ok', 'bad'));
+    const feedback = $('.quiz-feedback', card);
+    if (feedback) {
+      feedback.hidden = true;
+      feedback.classList.remove('good', 'bad');
+    }
+  }
+
+  function setFeedback(card, isGood, message, score, max) {
+    const feedback = $('.quiz-feedback', card);
+    if (!feedback) return;
+    feedback.hidden = false;
+    feedback.classList.toggle('good', isGood);
+    feedback.classList.toggle('bad', !isGood);
+    const verdict = $('.verdict', feedback);
+    if (verdict) {
+      verdict.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' +
+        (isGood ? 'i-check-circle' : 'i-x-circle') + '"></use></svg><span>' + message + '</span>';
+    }
+    const scoreEl = $('.feedback-score', feedback);
+    if (scoreEl) scoreEl.textContent = 'النتيجة: ' + score + ' / ' + max;
+    const details = $('.analysis', feedback);
+    if (details) details.open = true;
+  }
+
+  function markOptions(card, selector, correctValue, selected) {
+    $$(selector, card).forEach((option) => {
+      const input = $('input', option);
+      if (!input) return;
+      option.classList.remove('is-correct', 'is-wrong');
+      if (input.value === correctValue) option.classList.add('is-correct');
+      else if (input.checked) option.classList.add('is-wrong');
+    });
+  }
+
+  function optionKey(card, groupSelector, value) {
+    const input = $$(groupSelector, card).find((item) => item.value === value);
+    if (!input) return value;
+    const option = input.closest('.option');
+    return $('.opt-key', option)?.textContent.trim() || value;
+  }
+
+  function optionText(select, value) {
+    const opt = Array.from(select.options || []).find((item) => item.value === value);
+    return opt ? opt.textContent.trim() : value;
+  }
+
+  function need(card, message) {
+    toast(message);
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ===== الاختيار من متعدد ===== */
+  function checkMcq(card) {
+    const selected = $('.options input[type="radio"]:checked', card);
+    if (!selected) {
+      need(card, 'اختر إجابة واحدة أولًا.');
+      return;
+    }
+    const answer = card.dataset.answer;
+    const isGood = selected.value === answer;
+    markOptions(card, '.options .option', answer);
+    const correctKey = optionKey(card, '.options .option input', answer);
+    const result = recordResult(card, isGood ? 1 : 0);
+    setFeedback(
+      card,
+      isGood,
+      isGood ? 'إجابة صحيحة — أحسنت.' : 'إجابة غير صحيحة. الإجابة الصحيحة هي (' + correctKey + ').',
+      isGood ? 1 : 0,
+      result.max
+    );
+  }
+
+  /* ===== صح / خطأ مع التعليل ===== */
+  function checkTf(card) {
+    const tf = $('.tf-row input[type="radio"]:checked', card);
+    const just = $('.just-block input[type="radio"]:checked', card);
+    if (!tf) {
+      need(card, 'حدّد أولًا: صح أم خطأ؟');
+      return;
+    }
+    if (!just) {
+      need(card, 'اختر التعليل المناسب أيضًا.');
+      return;
+    }
+    const correctTf = card.dataset.answer;
+    const correctJust = card.dataset.just;
+    const goodTf = tf.value === correctTf;
+    const goodJust = just.value === correctJust;
+    const isGood = goodTf && goodJust;
+
+    $$('.tf-opt', card).forEach((option) => {
+      const input = $('input', option);
+      if (!input) return;
+      option.classList.remove('is-correct', 'is-wrong');
+      if (input.value === correctTf) option.classList.add('is-correct');
+      else if (input.checked) option.classList.add('is-wrong');
+    });
+    markOptions(card, '.just-block .option', correctJust);
+
+    const tfLabel = correctTf === 'true' ? 'صح' : 'خطأ';
+    const justLabel = optionKey(card, '.just-block .option input', correctJust);
+    let message;
+    if (isGood) {
+      message = 'إجابة صحيحة — الحكم والتعليل متطابقان.';
+    } else if (!goodTf) {
+      message = 'الحكم غير صحيح. الإجابة الصحيحة: ' + tfLabel + ' + التعليل (' + justLabel + ').';
+    } else {
+      message = 'الحكم صحيح، لكن التعليل غير دقيق. التعليل الصحيح هو (' + justLabel + ').';
+    }
+    const result = recordResult(card, isGood ? 1 : 0);
+    setFeedback(card, isGood, message, isGood ? 1 : 0, result.max);
+  }
+
+  /* ===== التوصيل ===== */
+  function checkMatch(card) {
+    const selects = $$('select[data-answer]', card);
+    if (!selects.length) return;
+    if (selects.some((select) => !select.value)) {
+      need(card, 'أكمل جميع القوائم المنسدلة أولًا.');
+      return;
+    }
+    let score = 0;
+    selects.forEach((select) => {
+      const isGood = select.value === select.dataset.answer;
+      select.classList.toggle('ok', isGood);
+      select.classList.toggle('bad', !isGood);
+      const cell = select.closest('td');
+      if (cell) {
+        const oldHint = $('.inline-correct', cell);
+        if (oldHint) oldHint.remove();
+        if (!isGood) {
+          const hint = document.createElement('span');
+          hint.className = 'inline-correct';
+          hint.textContent = 'الصحيح: ' + optionText(select, select.dataset.answer);
+          cell.appendChild(hint);
+        }
+      }
+      if (isGood) score++;
+    });
+    const max = selects.length;
+    const result = recordResult(card, score);
+    setFeedback(
+      card,
+      score === max,
+      score === max ? 'توصيل صحيح بالكامل — أحسنت.' : 'بعض الروابط غير صحيحة. راجع الإجابات المظللة بالأحمر.',
+      score,
+      result.max
+    );
+  }
+
+  /* ===== التصنيف بالسحب والإفلات ===== */
+  function initClassify(card) {
+    const chips = $$('.drug-chip', card);
+    const zones = $$('.dnd-zone, .chip-pool', card);
+    let picked = null;
+
+    chips.forEach((chip, index) => {
+      chip.dataset.idx = String(index);
+      chip.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (picked === chip) {
+          chip.classList.remove('is-picked');
+          picked = null;
+          return;
+        }
+        if (picked) picked.classList.remove('is-picked');
+        picked = chip;
+        chip.classList.add('is-picked');
+      });
+      chip.addEventListener('dragstart', (event) => {
+        picked = chip;
+        chip.classList.add('is-picked');
+        try {
+          event.dataTransfer.setData('text/plain', 'chip');
+          event.dataTransfer.effectAllowed = 'move';
+        } catch (err) { /* تجاهل */ }
+      });
+      chip.addEventListener('dragend', () => {
+        chip.classList.remove('is-picked');
+        picked = null;
+        $$('.dnd-zone, .chip-pool', card).forEach((zone) => zone.classList.remove('drop-hover'));
+      });
+    });
+
+    zones.forEach((zone) => {
+      zone.addEventListener('click', () => {
+        if (!picked) return;
+        moveChip(card, picked, zone);
+        picked = null;
+      });
+      zone.addEventListener('keydown', (event) => {
+        if ((event.key === 'Enter' || event.key === ' ') && picked) {
+          event.preventDefault();
+          moveChip(card, picked, zone);
+          picked = null;
+        }
+      });
+      zone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        zone.classList.add('drop-hover');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drop-hover'));
+      zone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        zone.classList.remove('drop-hover');
+        if (picked) {
+          moveChip(card, picked, zone);
+          picked = null;
+        }
+      });
+    });
+  }
+
+  function moveChip(card, chip, zone) {
+    const holder = $('.zone-body', zone) || zone;
+    holder.appendChild(chip);
+    chip.classList.remove('is-picked', 'ok', 'bad');
+    $$('.drug-chip', card).forEach((item) => item.classList.remove('is-picked'));
+    $$('.dnd-zone, .chip-pool', card).forEach((item) => item.classList.remove('drop-hover'));
+    clearResultMarks(card);
+  }
+
+  function checkClassify(card) {
+    const chips = $$('.drug-chip', card);
+    if (chips.some((chip) => !chip.closest('.dnd-zone'))) {
+      need(card, 'ضع جميع المركبات في أحد الأعمدة أولًا.');
+      return;
+    }
+    let score = 0;
+    chips.forEach((chip) => {
+      const zone = chip.closest('.dnd-zone');
+      const isGood = Boolean(zone && zone.dataset.zone === chip.dataset.correct);
+      chip.classList.toggle('ok', isGood);
+      chip.classList.toggle('bad', !isGood);
+      if (isGood) score++;
+    });
+    const max = chips.length;
+    const result = recordResult(card, score);
+    setFeedback(
+      card,
+      score === max,
+      score === max ? 'تصنيف صحيح بالكامل — أحسنت.' : 'بعض المركبات في العمود غير الصحيح. راجع التظليل ثم أعد المحاولة.',
+      score,
+      result.max
+    );
+  }
+
+  /* ===== الترتيب ===== */
+  function syncOrderList(list) {
+    const items = $$('.order-item', list);
+    items.forEach((item, index) => {
+      const num = $('.oi-num', item);
+      if (num) num.textContent = String(index + 1);
+      const up = $('[data-move="up"]', item);
+      const down = $('[data-move="down"]', item);
+      if (up) up.disabled = index === 0;
+      if (down) down.disabled = index === items.length - 1;
+    });
+  }
+
+  function initOrder(card) {
+    const list = $('.order-list', card);
+    if (!list) return;
+    syncOrderList(list);
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-move]');
+      if (!button) return;
+      const item = button.closest('.order-item');
+      if (!item) return;
+      if (button.dataset.move === 'up') {
+        const previous = item.previousElementSibling;
+        if (previous) list.insertBefore(item, previous);
+      } else {
+        const next = item.nextElementSibling;
+        if (next) list.insertBefore(next, item);
+      }
+      syncOrderList(list);
+      clearResultMarks(card);
+    });
+  }
+
+  function checkOrder(card) {
+    const list = $('.order-list', card);
+    if (!list) return;
+    const items = $$('.order-item', list);
+    const correct = (card.dataset.correctOrder || '').split(',').filter(Boolean);
+    let score = 0;
+    items.forEach((item, index) => {
+      const isGood = item.dataset.step === correct[index];
+      item.classList.toggle('ok', isGood);
+      item.classList.toggle('bad', !isGood);
+      if (isGood) score++;
+    });
+    const max = correct.length || items.length;
+    const result = recordResult(card, score);
+    setFeedback(
+      card,
+      score === max,
+      score === max
+        ? 'الترتيب صحيح بالكامل — أحسنت.'
+        : 'الخطوات في موضعها الصحيح: ' + score + ' من ' + max + '. راجع الترتيب الصحيح أدناه.',
+      score,
+      result.max
+    );
+  }
+
+  /* ===== البطاقات التعليمية ===== */
+  function initFlash(card) {
+    const flashcard = $('.flashcard', card);
+    const flipButton = $('[data-flip]', card);
+    if (!flashcard) return;
+    const front = $('.front', flashcard);
+    const back = $('.back', flashcard);
+    if (back) back.setAttribute('aria-hidden', 'true');
+    if (front) front.setAttribute('aria-hidden', 'false');
+    const toggle = () => toggleFlash(card);
+    flashcard.addEventListener('click', toggle);
+    flashcard.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggle();
+      }
+    });
+    if (flipButton) {
+      flipButton.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggle();
+      });
+    }
+  }
+
+  function toggleFlash(card) {
+    const flashcard = $('.flashcard', card);
+    if (!flashcard) return;
+    const flipButton = $('[data-flip]', card);
+    const front = $('.front', flashcard);
+    const back = $('.back', flashcard);
+    const flipped = flashcard.classList.toggle('is-flipped');
+    flashcard.setAttribute('aria-pressed', String(flipped));
+    if (front) front.setAttribute('aria-hidden', String(flipped));
+    if (back) back.setAttribute('aria-hidden', String(!flipped));
+    if (flipButton) {
+      flipButton.innerHTML = '<svg class="icon"><use href="#i-rotate"></use></svg> ' +
+        (flipped ? 'أعد السؤال' : 'اقلب البطاقة');
+    }
+    if (flipped) {
+      recordResult(card, 1);
+      setFeedback(card, true, 'راجعت البطاقة — تأكد من استدعاء الإجابة قبل القلب في المرة القادمة.', 1, 1);
+    } else {
+      const feedback = $('.quiz-feedback', card);
+      if (feedback) feedback.hidden = true;
+    }
+  }
+
+  /* ===== إعادة المحاولات ===== */
+  function resetQuiz(card) {
+    const type = card.dataset.type;
+    clearResultMarks(card);
+    $$('input[type="radio"]', card).forEach((input) => { input.checked = false; });
+    $$('.option, .tf-opt', card).forEach((el) => el.classList.remove('is-selected', 'is-correct', 'is-wrong'));
+    $$('select', card).forEach((select) => {
+      select.value = '';
+      select.classList.remove('ok', 'bad');
+      const cell = select.closest('td');
+      if (cell) {
+        const hint = $('.inline-correct', cell);
+        if (hint) hint.remove();
+      }
+    });
+    if (type === 'classify') {
+      const pool = $('.chip-pool', card);
+      if (pool) {
+        $$('.drug-chip', card)
+          .sort((a, b) => Number(a.dataset.idx) - Number(b.dataset.idx))
+          .forEach((chip) => {
+            chip.classList.remove('is-picked', 'ok', 'bad');
+            pool.appendChild(chip);
+          });
+      }
+    }
+    if (type === 'order') {
+      const list = $('.order-list', card);
+      if (list) {
+        $$('.order-item', list)
+          .sort((a, b) => Number(a.dataset.initial) - Number(b.dataset.initial))
+          .forEach((item) => {
+            item.classList.remove('ok', 'bad');
+            list.appendChild(item);
+          });
+        syncOrderList(list);
+      }
+    }
+    if (type === 'flash') {
+      const flashcard = $('.flashcard', card);
+      if (flashcard) {
+        flashcard.classList.remove('is-flipped');
+        flashcard.setAttribute('aria-pressed', 'false');
+        const front = $('.front', flashcard);
+        const back = $('.back', flashcard);
+        if (front) front.setAttribute('aria-hidden', 'false');
+        if (back) back.setAttribute('aria-hidden', 'true');
+      }
+      const flipButton = $('[data-flip]', card);
+      if (flipButton) flipButton.innerHTML = '<svg class="icon"><use href="#i-rotate"></use></svg> اقلب البطاقة';
+    }
+  }
+
+  function checkQuiz(card) {
+    switch (card.dataset.type) {
+      case 'mcq': checkMcq(card); break;
+      case 'tf': checkTf(card); break;
+      case 'match': checkMatch(card); break;
+      case 'classify': checkClassify(card); break;
+      case 'order': checkOrder(card); break;
+      default: break;
+    }
+  }
+
+  /* ===== المزامنة والتهيئة ===== */
+  function syncSelection(card) {
+    $$('.option, .tf-opt', card).forEach((label) => {
+      const input = $('input[type="radio"]', label);
+      if (input) label.classList.toggle('is-selected', input.checked);
+    });
+  }
+
+  document.addEventListener('change', (event) => {
+    const input = event.target;
+    if (!input || input.type !== 'radio') return;
+    const card = input.closest('.test-card');
+    if (!card) return;
+    clearResultMarks(card);
+    syncSelection(card);
+  });
+
+  buildTestIndex();
+
+  $$('.test-card').forEach((card) => {
+    const type = card.dataset.type;
+    if (type === 'classify') initClassify(card);
+    if (type === 'order') initOrder(card);
+    if (type === 'flash') initFlash(card);
+    syncSelection(card);
+
+    $$('[data-check]', card).forEach((button) => {
+      button.addEventListener('click', () => checkQuiz(card));
+    });
+    $$('[data-reset]', card).forEach((button) => {
+      button.addEventListener('click', () => {
+        resetQuiz(card);
+        toast('تمت إعادة تعيين هذا الاختبار.');
+      });
+    });
+  });
+
+  const resetProgressBtn = $('#resetProgress');
+  if (resetProgressBtn) {
+    resetProgressBtn.addEventListener('click', () => {
+      if (!window.confirm('هل تريد إعادة ضبط تقدم جميع الاختبارات المحفوظ في هذا المتصفح؟')) return;
+      progress = {};
+      try { localStorage.removeItem(STORE_KEY); } catch (err) { /* تجاهل */ }
+      $$('.test-card').forEach((card) => resetQuiz(card));
+      updateProgressUI();
+      toast('تمت إعادة ضبط التقدم بالكامل.');
+    });
+  }
+
+  updateProgressUI();
+  route(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
